@@ -1,0 +1,34 @@
+{
+  "product_categories": [
+    "chăm sóc da",
+    "chăm sóc tóc",
+    "mẹ và bé",
+    "thực phẩm chức năng",
+    "chăm sóc cá nhân",
+    "dược phẩm không kê đơn"
+  ],
+  "issue_topics": [
+    "giao hàng trễ",
+    "sản phẩm lỗi/hết hạn",
+    "thái độ nhân viên",
+    "giá cả",
+    "đóng gói",
+    "chương trình khuyến mãi",
+    "chất lượng sản phẩm",
+    "quy trình đổi trả",
+    "website/app lỗi"
+  ],
+  "intents": [
+    "khiếu nại",
+    "khen ngợi",
+    "hỏi đáp",
+    "yêu cầu đổi trả",
+    "so sánh đối thủ"
+  ],
+  "store_branches": [
+    "Guardian Vincom Đồng Khởi",
+    "Guardian Aeon Tân Phú",
+    "Guardian Vincom Landmark 81",
+    "Guardian Crescent Mall"
+  ]
+}

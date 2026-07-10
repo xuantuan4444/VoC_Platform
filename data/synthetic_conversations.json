@@ -1,0 +1,2824 @@
+[
+  {
+    "feedback_id": "chat_00000",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 95,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 1.6,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Srm Guardian, e mua kem chống nắng hôm qua mà dùng bị kích ứng, da đỏ hết r. Cho e hỏi có đổi đc k ạ?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ em, chị xin lỗi vì sự bất tiện này. Em cho chị xin mã đơn hàng để chị check giúp em nha.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn #12345 á chị.",
+        "timestamp_offset_sec": 23
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Chị thấy rồi. Em yên tâm, sản phẩm còn hạn đổi trả trong 7 ngày. Chị hướng dẫn em mang hàng kèm hóa đơn ra cửa hàng gần nhất để đổi sản phẩm khác nha. Có gì em nhắn chị thêm.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ok chị, em cảm ơn. Thế có sp nào dịu nhẹ hơn k chị?",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, bên em có dòng La Roche-Posay cho da nhạy cảm đó em. Em qua shop thử, nhân viên sẽ tư vấn cụ thể.",
+        "timestamp_offset_sec": 65
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-05-27T17:35:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00001",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 12.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi vừa nhận được sản phẩm nhưng muốn đổi size. Xin hỏi quy trình đổi trả như thế nào? Cảm ơn.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, Guardian xin cảm ơn đã liên hệ. Về việc đổi trả, quý khách vui lòng mang sản phẩm còn nguyên tem mạc và hóa đơn đến cửa hàng gần nhất trong vòng 7 ngày kể từ ngày mua. Chúng tôi sẽ hỗ trợ đổi sản phẩm tương đương. Xin lưu ý sản phẩm đã qua sử dụng không được áp dụng. Trân trọng.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Cảm ơn. Tôi muốn đổi sang size L, có mất phí không?",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, nếu sản phẩm cùng giá trị thì không mất phí. Trường hợp chênh lệch, quý khách vui lòng thanh toán thêm hoặc được hoàn lại tiền. Chi tiết nhân viên cửa hàng sẽ báo cụ thể ạ.",
+        "timestamp_offset_sec": 65
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Rõ rồi, cảm ơn bạn.",
+        "timestamp_offset_sec": 90
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-05-28T19:29:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00002",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 90,
+    "resolved": false,
+    "escalated": false,
+    "csat_score": 1,
+    "handling_time_minutes": 1.5,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Ê, web Guardian bị lỗi gì vậy? Tôi thêm hàng vô giỏ là nó báo lỗi, không mua được.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị xin lỗi vì sự cố này. Em thử clear cache hoặc đổi trình duyệt xem sao ạ? Nếu vẫn lỗi, em cho chị xin thêm thông tin để chị báo bộ phận kỹ thuật.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Thử rồi, vẫn vậy. Dùng Chrome á.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, chị ghi nhận vấn đề. Chị sẽ chuyển cho team IT xử lý. Em để lại số điện thoại hoặc email để chị thông báo khi fix xong nha. Hoặc em có thể đặt hàng qua hotline 1900... ạ.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ok, email là abc@gmail.com. Làm nhanh giùm tôi.",
+        "timestamp_offset_sec": 60
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-05-29T10:24:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00003",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 7.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi mới đến mua hàng tại Guardian chi nhánh Lê Văn Lương, nhân viên tên Hà thái độ rất khó chịu, không tư vấn gì, nói năng cộc lốc. Mong Guardian xem xét.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, Guardian xin ghi nhận phản hồi của quý khách. Chúng tôi rất lấy làm tiếc về trải nghiệm lần này. Bộ phận CSKH sẽ làm việc lại với cửa hàng và có phản hồi đến quý khách trong 48h. Xin quý khách cho biết thời gian mua hàng và mã đơn (nếu có) ạ.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi mua chiều qua khoảng 14h, không có mã đơn vì mua trực tiếp.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, cảm ơn quý khách. Guardian sẽ kiểm tra camera và nhắc nhở nhân viên. Chúng tôi xin gửi lời xin lỗi và mong quý khách tiếp tục ủng hộ. Trân trọng.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Mong sớm có phản hồi. Cảm ơn.",
+        "timestamp_offset_sec": 95
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": false,
+    "timestamp": "2026-05-29T17:47:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00004",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 2,
+    "handling_time_minutes": 7.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi tham gia chương trình khuyến mãi 'Mua 2 tặng 1' của Guardian, nhưng khi nhận hàng chỉ có 2 sản phẩm, thiếu 1. Tôi đã gọi tổng đài nhưng chưa được giải quyết. Rất thất vọng.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính gửi quý khách, chúng tôi xin lỗi vì sự cố này. Quý khách vui lòng cung cấp mã đơn hàng để chúng tôi kiểm tra và hỗ trợ gửi bổ sung sản phẩm còn thiếu.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn #98765, đặt ngày 1/11. Tôi đã chờ 3 ngày rồi.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, chúng tôi đã kiểm tra và xác nhận đơn hàng thiếu sản phẩm khuyến mãi. Tuy nhiên, do số lượng hàng khuyến mãi đã hết, chúng tôi xin phép chuyển vấn đề lên cấp trên để xem xét phương án bồi thường. Sẽ có nhân viên liên hệ quý khách trong 24h tới. Trân trọng.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Đề nghị giải quyết nhanh, tôi không muốn chờ lâu.",
+        "timestamp_offset_sec": 85
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": false,
+    "timestamp": "2026-05-30T16:13:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00005",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 122,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 2.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, tôi mua kem chống nắng ở Guardian tuần trước, về mở ra thấy hạn sử dụng là tháng trước rồi. Tôi muốn đổi trả.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, em xin lỗi chị vì sự bất tiện này. Chị vui lòng cho em xin số hóa đơn hoặc mã đơn hàng để em kiểm tra ạ.",
+        "timestamp_offset_sec": 12
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Số hóa đơn là INV12345. Tôi mua ở cửa hàng Lê Văn Sỹ.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em kiểm tra rồi. Sản phẩm bị hết hạn, cửa hàng sẽ đổi mới cho chị. Chị có thể mang sản phẩm và hóa đơn đến quầy để đổi, hoặc em hỗ trợ gửi bưu điện nếu chị ở xa ạ.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Tôi muốn đổi qua bưu điện, gửi về nhà được không?",
+        "timestamp_offset_sec": 58
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ được ạ. Em sẽ gửi hướng dẫn qua email cho chị, phí vận chuyển Guardian chi trả. Chị chỉ cần gửi hàng về kho là xong ạ.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Được, cảm ơn em.",
+        "timestamp_offset_sec": 85
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Dạ không có gì ạ. Chị để ý email nhé, chúc chị buổi chiều vui vẻ ạ.",
+        "timestamp_offset_sec": 92
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-05-30T22:02:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00006",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 75,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 1.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "a ơi, web guardian đang lỗi kìa, e ko vào đc",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ bạn ơi, web đang bị lỗi tạm thời, tụi mình đang fix. Bạn thử lại sau 30p nha.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "có lâu ko a, e cần đặt gấp",
+        "timestamp_offset_sec": 18
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Tụi mình đang xử lý gấp, chắc tầm 30p là ổn. Hoặc bạn có thể đặt qua app Guardian cũng được.",
+        "timestamp_offset_sec": 28
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "ok để e thử app",
+        "timestamp_offset_sec": 38
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, nếu app cũng lỗi thì báo lại mình nha. Cảm ơn bạn!",
+        "timestamp_offset_sec": 45
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-05-31T21:14:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00007",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 90,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 1.5,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "mình mua serum ở guardian, về thấy có mùi lạ, có thể bị hỏng k?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Bạn cho mình xin mã đơn hàng để check nha. Serum thường có mùi đặc trưng, nhưng nếu khác lạ thì mình hỗ trợ đổi.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "đơn ORD6789. mình mua được 2 hôm thôi",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, sản phẩm này hsd còn dài, nhưng bạn có thể mang ra cửa hàng để kiểm tra, nếu lỗi sẽ đổi mới.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "ở xa quá, ko tiện ra. có gửi lại đc k?",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Được ạ, bạn gửi hàng về địa chỉ kho, tụi mình sẽ gửi hàng mới. Phí ship mình chịu.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "cảm ơn nhé",
+        "timestamp_offset_sec": 60
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-05-31T22:48:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00008",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 1,
+    "handling_time_minutes": 7.5,
+    "is_followup_of": "chat_00047",
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi đã gửi email khiếu nại về chương trình khuyến mãi 'Mua 2 tặng 1' nhưng không thấy hồi âm. Lần này tôi gọi lại để yêu cầu giải quyết ngay.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, em xin lỗi anh/chị vì sự chậm trễ. Em kiểm tra lại ticket trước, xin anh/chị vui lòng chờ ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đã hơn 1 tuần rồi! Các anh chị làm việc kiểu gì vậy?",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em xin lỗi, bên em đang gặp lượng ticket lớn. Em sẽ chuyển vấn đề của anh/chị lên cấp trên để ưu tiên xử lý trong hôm nay ạ.",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi chờ. Nhưng nếu không thấy phản hồi thì tôi sẽ phản ánh lên cơ quan quản lý.",
+        "timestamp_offset_sec": 62
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ em hiểu, em đã ghi nhận và chuyển lên cấp trên. Chậm nhất trong 24h tới sẽ có nhân viên liên hệ lại ạ.",
+        "timestamp_offset_sec": 75
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-06-02T16:13:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00009",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 11.3,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi có thắc mắc về chương trình khuyến mãi tháng này. Khi tôi mua 2 sản phẩm dưỡng da, tôi không thấy áp dụng mã giảm giá. Xin vui lòng kiểm tra.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, chúng tôi xin kiểm tra và phản hồi trong thời gian sớm nhất. Xin quý khách vui lòng cung cấp mã đơn hàng hoặc số hóa đơn để được hỗ trợ.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn hàng của tôi là #OD9999. Tôi đã thanh toán đầy đủ nhưng không thấy giảm giá.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Cảm ơn quý khách, chúng tôi xác nhận đơn hàng của quý khách thuộc diện khuyến mãi. Do lỗi hệ thống, mã giảm chưa được áp dụng. Chúng tôi sẽ hoàn tiền chênh lệch vào tài khoản của quý khách trong 3-5 ngày làm việc.",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Vâng, cảm ơn. Tôi sẽ kiểm tra lại.",
+        "timestamp_offset_sec": 75
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Rất hân hạnh được phục vụ quý khách. Trân trọng.",
+        "timestamp_offset_sec": 85
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-06-02T18:56:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00010",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 12.3,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào Guardian, tôi mua sản phẩm kem chống nắng hồi tháng trước, hôm qua dùng thấy bị vón cục và có mùi lạ. Hạn sử dụng ghi trên bao bì là còn hạn, nhưng tôi nghi ngờ sản phẩm bị hư hỏng do bảo quản. Tôi có thể đổi được không?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính gửi Quý khách, cảm ơn bạn đã liên hệ. Chúng tôi rất tiếc về trải nghiệm không tốt này. Vui lòng cung cấp mã đơn hàng hoặc ảnh chụp sản phẩm lỗi để chúng tôi kiểm tra và hỗ trợ đổi trả theo chính sách.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn hàng là GDN123456, tôi có chụp ảnh sản phẩm kèm theo email này. Xin hãy xử lý sớm.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Đã nhận được thông tin. Sau khi kiểm tra, sản phẩm bị lỗi do bảo quản không đúng cách trong quá trình vận chuyển. Chúng tôi sẽ đổi sản phẩm mới cho bạn miễn phí và gửi vào địa chỉ cũ. Thời gian giao hàng dự kiến 3-5 ngày làm việc.",
+        "timestamp_offset_sec": 120
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn bạn, tôi đồng ý với phương án này. Mong sớm nhận được hàng.",
+        "timestamp_offset_sec": 150
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Rất vui được hỗ trợ. Chúng tôi sẽ gửi email xác nhận đơn đổi hàng trong ngày. Nếu cần thêm thông tin, bạn vui lòng phản hồi email này. Trân trọng.",
+        "timestamp_offset_sec": 180
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-03T18:30:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00011",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 130,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 2.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "a ơi em mua serum retinol của Guardian ma thấy hơi khác vs mấy chai trc, màu đậm hơn vs mùi hơi hắc, ko bít có phải hàng thật ko?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Chào bạn, cảm ơn bạn đã phản ánh. Sản phẩm serum retinol của mình có thể thay đổi màu sắc nhẹ do thành phần tự nhiên, nhưng mùi hắc bất thường thì cần kiểm tra. Bạn cho em xin mã lô sản phẩm (batch code) để check nha.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đây ạ: Lô 2405A, hsd 05/2026. Chị check giúp em.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Em check rồi, lô này là hàng chính hãng, còn hạn. Tuy nhiên do công thức cập nhật mới nên màu có thể đậm hơn, còn mùi hắc có thể do bạn mới dùng chưa quen. Bạn thử dùng 1-2 ngày xem, nếu kích ứng thì ngưng nha.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ok, để em dùng thử. Cảm ơn chị nha.",
+        "timestamp_offset_sec": 80
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, không có gì. Nếu có vấn đề gì ib em nhé.",
+        "timestamp_offset_sec": 100
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-06T09:38:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00012",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 120,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 2.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào em, chị nhận được đơn hàng kem dưỡng da mà hộp bị bẹp dúm, bên trong lọ kem cũng bể mất một góc, kem chảy ra ngoài. Chị rất thất vọng về cách đóng gói của Guardian.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị, em thành thật xin lỗi vì sự cố này. Em sẽ hỗ trợ chị đổi sản phẩm mới. Chị vui lòng cho em xin mã đơn hàng và ảnh chụp tình trạng sản phẩm để em gửi lên bộ phận xử lý ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn DH09876, chị gửi hình đây. Các em cần cải thiện khâu đóng gói, chứ như thế này thì ai dám mua online nữa.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em ghi nhận góp ý của chị và sẽ phản ánh lên bộ phận kho. Hiện tại em đã tạo yêu cầu đổi hàng, bên giao hàng sẽ qua thu hồi sản phẩm lỗi và giao sản phẩm mới trong 2-3 ngày tới ạ.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, nhưng lần này chị yêu cầu đóng gói kỹ hơn, thêm xốp bảo vệ.",
+        "timestamp_offset_sec": 65
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ vâng, em sẽ ghi chú đặc biệt vào đơn hàng. Một lần nữa xin lỗi chị vì sự bất tiện này. Chị có thắc mắc gì thêm không ạ?",
+        "timestamp_offset_sec": 80
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Không, cảm ơn em.",
+        "timestamp_offset_sec": 90
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-06-08T18:31:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00013",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 115,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 1.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "a ơi cho e hỏi quy trình đổi trả hàng bên mình ntn ạ? e mua máy rửa mặt về dùng 2 bữa thấy ko hợp da muốn đổi.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chào bạn, bên em có chính sách đổi hàng trong 30 ngày với điều kiện sản phẩm còn nguyên vẹn, chưa qua sử dụng nhiều. Máy rửa mặt đã dùng rồi thì khó đổi lắm bạn ơi. Bạn xem lại giúp em nha.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Vậy hả? E mới dùng có 2 lần thôi mà. Có cách nào đổi đc ko a?",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, nếu bạn mua online thì được đổi trong 7 ngày kể từ khi nhận hàng, nhưng sản phẩm phải còn seal và chưa bật. Trường hợp của bạn đã bật máy rồi nên không thuộc diện đổi trả. Bạn thông cảm nha.",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Vậy e bán lại thì có đc ko? Hay a có cách nào khác ko?",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ bên em không hỗ trợ mua lại hàng đã sử dụng. Bạn có thể tham khảo các group thanh lý mỹ phẩm trên Facebook. Hoặc nếu sản phẩm bị lỗi kỹ thuật thì bên em sẽ đổi, nhưng da ko hợp không phải lỗi. Rất tiếc ạ.",
+        "timestamp_offset_sec": 75
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Ok, cảm ơn a đã tư vấn.",
+        "timestamp_offset_sec": 85
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-08T20:21:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00014",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 6.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi mua sản phẩm tinh chất dưỡng trắng (Vitamin C) tại cửa hàng Quận 1 vào ngày 20/10. Khi mở nắp, tôi thấy dung dịch có màu vàng sậm và mùi khét, khác hẳn so với lần mua trước. Xin hỏi sản phẩm còn chất lượng không?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính gửi Quý khách, cảm ơn bạn đã phản ánh. Sản phẩm Vitamin C thường có màu vàng nhạt và mùi cam nhẹ. Màu vàng sậm và mùi khét có thể là dấu hiệu oxy hóa. Chúng tôi đề nghị bạn mang sản phẩm đến cửa hàng gần nhất để được kiểm tra và đổi mới nếu cần.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi ở xa cửa hàng, có thể gửi hình ảnh qua email và yêu cầu đổi trực tuyến được không?",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Vâng, bạn vui lòng gửi ảnh sản phẩm (mặt trước, mặt sau, mã lô) và mã đơn hàng hoặc hóa đơn. Chúng tôi sẽ xử lý đổi hàng qua đường bưu điện. Phí vận chuyển do Guardian chi trả.",
+        "timestamp_offset_sec": 90
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Đã gửi hình và hóa đơn đính kèm. Mong sớm nhận được hàng mới.",
+        "timestamp_offset_sec": 120
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Đã nhận được. Sau khi xem xét, sản phẩm đã bị oxy hóa do lưu kho. Chúng tôi xác nhận đổi sản phẩm mới và sẽ gửi hàng trong 3-5 ngày. Bạn vui lòng gửi lại sản phẩm cũ sau khi nhận hàng mới theo hướng dẫn kèm theo. Trân trọng.",
+        "timestamp_offset_sec": 150
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-08T22:34:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00015",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 145,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 2.4,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào chị, em muốn phàn nàn về thái độ của nhân viên ở cửa hàng Guardian trên đường Nguyễn Huệ. Hôm qua em đến mua hàng, nhân viên ở đó nói chuyện rất cộc lốc, không thèm nhìn mặt em.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ em xin lỗi vì trải nghiệm không tốt của chị. Chị cho em xin thêm thông tin về thời gian cụ thể và tên nhân viên (nếu có) để em kiểm tra lại ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Khoảng 7h tối, em không nhớ tên, nhưng là một bạn nữ mặc đồng phục xanh, để tóc dài.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em cảm ơn chị. Em sẽ ghi nhận phản hồi này và báo lại với quản lý cửa hàng để nhắc nhở nhân viên. Em xin thay mặt cửa hàng gửi lời xin lỗi chân thành đến chị ạ.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn em. Mong là lần sau sẽ không gặp tình trạng này nữa.",
+        "timestamp_offset_sec": 95
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ chị yên tâm, bọn em sẽ chấn chỉnh lại. Nếu có vấn đề gì khác chị cứ liên hệ em ạ. Chúc chị một ngày tốt lành!",
+        "timestamp_offset_sec": 115
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-06-09T15:37:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00016",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 145,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 2.4,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào em, chị đang đặt hàng trên website Guardian nhưng bị lỗi không thanh toán được. Nó cứ hiện thông báo lỗi hệ thống.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em hỏi chị đang sử dụng trình duyệt gì và có thử làm mới trang chưa ạ?",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Chị dùng Chrome trên điện thoại. Đã thử refresh mấy lần rồi mà vẫn vậy.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ chị thử xóa cache và cookies, hoặc đổi sang trình duyệt khác như Safari thử xem ạ. Nếu vẫn không được thì chị có thể đặt hàng qua app Guardian hoặc gọi điện trực tiếp cho em ạ.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Để chị thử. Ừ, xóa cache xong nó chạy được rồi. Cảm ơn em.",
+        "timestamp_offset_sec": 85
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ không có gì ạ. Chị có cần hỗ trợ gì thêm không ạ?",
+        "timestamp_offset_sec": 105
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Không, thế thôi. Cảm ơn em.",
+        "timestamp_offset_sec": 115
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-09T21:02:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00017",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 190,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 3.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào em, chị thấy trên web Guardian có chương trình mua 1 tặng 1 cho dòng sản phẩm dưỡng da, nhưng khi chị đến cửa hàng thì nhân viên bảo không có chương trình đó. Sao lại thế?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin mã đơn hàng hoặc link sản phẩm chị đã xem để em kiểm tra lại chương trình ạ.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Chị không có mã đơn, chỉ thấy trên web thôi. Sản phẩm là kem dưỡng Cerave màu xanh.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em kiểm tra thì chương trình mua 1 tặng 1 cho Cerave đã kết thúc từ hôm qua ạ. Có thể web chưa cập nhật kịp. Em xin lỗi chị vì sự nhầm lẫn này.",
+        "timestamp_offset_sec": 75
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Trời, vậy à? Chị tưởng còn nên mới qua. Mất công quá.",
+        "timestamp_offset_sec": 100
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ em rất xin lỗi. Em sẽ gửi phản hồi lên bộ phận web để cập nhật thông tin chính xác hơn. Để bù đắp, em có thể tặng chị mã giảm giá 10% cho lần mua tiếp theo ạ.",
+        "timestamp_offset_sec": 120
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Ừ, được. Gửi mã đi.",
+        "timestamp_offset_sec": 145
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Dạ em gửi mã vào số điện thoại của chị ngay ạ. Cảm ơn chị đã thông cảm.",
+        "timestamp_offset_sec": 160
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-10T10:29:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00018",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 5.4,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi vừa nhận được đơn hàng #12345, nhưng sản phẩm bị đổ vỡ do đóng gói không cẩn thận. Tôi rất thất vọng về chất lượng dịch vụ.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào Quý khách, chúng tôi rất lấy làm tiếc về sự cố này. Xin Quý khách vui lòng cung cấp hình ảnh sản phẩm bị hư hỏng và mã đơn hàng để chúng tôi có thể xử lý nhanh chóng.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi đã chụp ảnh và đính kèm trong email này. Mong sớm được giải quyết.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Cảm ơn Quý khách đã cung cấp thông tin. Chúng tôi sẽ tiến hành đổi trả sản phẩm mới và gửi lại cho Quý khách trong vòng 3-5 ngày làm việc. Phí vận chuyển do chúng tôi chịu.",
+        "timestamp_offset_sec": 90
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi chờ. Hy vọng lần này đóng gói cẩn thận hơn.",
+        "timestamp_offset_sec": 115
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Chúng tôi đã ghi nhận và sẽ cải thiện quy trình đóng gói. Xin lỗi Quý khách một lần nữa.",
+        "timestamp_offset_sec": 135
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-10T11:12:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00019",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 58,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 1.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Ad cho mình hỏi đặt hàng online có được đóng gói kỹ ko? Mình hay mua nước hoa, sợ vỡ lắm.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Bạn yên tâm, bên mình đóng gói rất cẩn thận, có xốp chống sốc và bọc bong bóng nha.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Ok, cảm ơn. Mình đặt thử vài món.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ bạn đặt đi, nếu có vấn đề gì ib lại mình hỗ trợ liền ạ.",
+        "timestamp_offset_sec": 28
+      }
+    ],
+    "product_category": "thực phẩm chức năng",
+    "is_spike_event": false,
+    "timestamp": "2026-06-10T13:18:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00020",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 100,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 1.7,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "alo, shp Guardian hả? Tau mới nhận đc hàng mà mở ra thấy sản phẩm bị hư hỏng nặng, đóng gói kiểu gì vậy?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chào chị, em xin lỗi vì sự cố này. Chị cho em xin mã đơn hàng để em kiểm tra ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn #12345 đó. Mày xem lại cách đóng gói đi, hộp bị móp méo, sản phẩm vỡ mất rồi.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em rất xin lỗi. Em sẽ ghi nhận và cho chị đổi trả miễn phí. Bên em sẽ gửi hàng mới thay thế trong 2-3 ngày ạ.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ok, nhớ gửi nhanh nha. Mà lần sau đóng gói cẩn thận hơn đó.",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ chị yên tâm, em đã feedback cho bộ phận đóng gói. Cảm ơn chị đã góp ý ạ.",
+        "timestamp_offset_sec": 70
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-10T21:59:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00021",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 110,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 1,
+    "handling_time_minutes": 1.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "T mua đồ bên Guardian mà giờ muốn đổi trả, quy trình như nào?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chào bạn, bạn vui lòng cho em xin mã đơn hàng để em hỗ trợ ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã #67890. Mà t thấy trên web hướng dẫn loằng ngoằng quá.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, với đơn này, bạn cần liên hệ lại trong vòng 7 ngày và sản phẩm chưa sử dụng. Tuy nhiên, trường hợp của bạn hơi đặc biệt, em cần lên cấp trên xin duyệt ạ.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Sao rắc rối vậy? T chỉ muốn đổi thôi mà.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ em xin lỗi, vì sản phẩm đã mở seal nên theo quy định hơi khó. Em sẽ chuyển lên cấp trên xử lý, trong 24h sẽ có kết quả ạ.",
+        "timestamp_offset_sec": 65
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Nhanh nha! T gọi lại sau.",
+        "timestamp_offset_sec": 80
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": false,
+    "timestamp": "2026-06-14T11:03:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00022",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 115,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 2,
+    "handling_time_minutes": 1.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Sao giá kem chống nắng này trên web là 300k mà trong store báo 350k vậy?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin link sản phẩm để em kiểm tra ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Link đây: guardian.vn/...",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em thấy giá online là 300k nhưng do chương trình flash sale, còn giá store là niêm yết. Tuy nhiên, em sẽ ghi nhận và chuyển lên cấp trên xem xét điều chỉnh giá cho chị ạ.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Vậy bây giờ tôi mua online hay store có lợi hơn?",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ hiện tại mua online vẫn rẻ hơn ạ. Em xin lỗi vì sự nhầm lẫn, em đã ghi nhận và sẽ chuyển lên quản lý để có chính sách giá đồng bộ hơn. Cảm ơn chị đã phản ánh.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Ok vậy tôi mua online.",
+        "timestamp_offset_sec": 85
+      }
+    ],
+    "product_category": "thực phẩm chức năng",
+    "is_spike_event": false,
+    "timestamp": "2026-06-15T22:16:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00023",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 120,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 2,
+    "handling_time_minutes": 2.0,
+    "is_followup_of": "chat_00028",
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, tôi là khách hàng đã gọi hôm qua về vụ đổi trả, mã #00028. Đã 24h rồi mà chưa thấy ai liên hệ lại. Tôi rất bực mình!",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin lỗi vì sự chậm trễ. Em có check lại lịch sử và thấy yêu cầu của chị đã được chuyển lên cấp trên. Em sẽ đôn đốc ngay ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đã hứa 24h mà giờ chưa có kết quả. Dịch vụ của Guardian tệ quá! Đây là lần thứ 2 tôi gọi rồi đấy.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em rất xin lỗi vì trải nghiệm không tốt. Em sẽ ưu tiên xử lý và gọi lại cho chị trong vòng 1 giờ tới với kết quả cụ thể ạ.",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi chờ. Nhớ gọi chính xác giờ nhé!",
+        "timestamp_offset_sec": 75
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ chị yên tâm, em sẽ gọi lại trước 10h sáng nay. Cảm ơn chị đã kiên nhẫn.",
+        "timestamp_offset_sec": 90
+      }
+    ],
+    "product_category": "thực phẩm chức năng",
+    "is_spike_event": false,
+    "timestamp": "2026-06-17T11:03:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00024",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 110,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 1.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào em, chị muốn phản ánh về thái độ của nhân viên ở cửa hàng Guardian quận 1.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin thông tin cụ thể để em ghi nhận ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Hôm qua chị đến mua, nhân viên tên Linh (số hiệu 123) nói chuyện rất cộc lốc, không tư vấn nhiệt tình, còn tỏ ra khó chịu khi chị hỏi nhiều.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em xin lỗi chị vì trải nghiệm không tốt. Em sẽ ghi nhận phản ánh và cho quản lý cửa hàng nhắc nhở nhân viên. Cảm ơn chị đã góp ý ạ.",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Mong Guardian có biện pháp, vì chị là khách quen mà gặp tình trạng này thấy thất vọng.",
+        "timestamp_offset_sec": 65
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ em xin cam kết sẽ báo cáo và có điều chỉnh. Nếu có dịp, mời chị ghé lại để trải nghiệm dịch vụ tốt hơn ạ.",
+        "timestamp_offset_sec": 80
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-17T14:26:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00025",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 11.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi mua hàng trong chương trình giảm giá 30% nhưng khi thanh toán lại không được áp dụng. Tôi rất thất vọng.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, em xin lỗi về sự bất tiện này. Em sẽ kiểm tra lại chương trình khuyến mãi và thông tin đơn hàng của mình ạ.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi đã chụp lại màn hình quảng cáo và hóa đơn. Mong sớm được giải quyết.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em đã xác nhận lỗi từ hệ thống. Em sẽ hoàn tiền chênh lệch 30% vào tài khoản của mình trong vòng 3 ngày làm việc ạ. Xin lỗi quý khách nhiều.",
+        "timestamp_offset_sec": 90
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn bạn, tôi sẽ chờ.",
+        "timestamp_offset_sec": 120
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-18T13:13:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00026",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 3,
+    "handling_time_minutes": 8.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi nhận được hàng nhưng hộp kem dưỡng bị méo, nắp hở. Rất tệ!",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, em rất xin lỗi về sự cố này. Em sẽ ghi nhận và chuyển lên bộ phận đóng gói để xử lý ạ.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi muốn đổi sản phẩm mới ngay lập tức.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em hiểu. Em xin phép chuyển trường hợp này lên quản lý để được ưu tiên xử lý. Quản lý sẽ liên hệ lại trong 24h tới ạ.",
+        "timestamp_offset_sec": 80
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi chờ. Làm nhanh giúp tôi.",
+        "timestamp_offset_sec": 105
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Vâng ạ, em đã chuyển lên cấp trên và sẽ theo dõi sát sao. Xin lỗi quý khách nhiều.",
+        "timestamp_offset_sec": 130
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-06-18T15:57:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00027",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 11.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Đơn hàng 12345 của tôi giao thiếu 1 tuýp kem chống nắng. Kiểm tra giúp tôi.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, em xin lỗi vì sự cố. Em sẽ kiểm tra kho hàng và xác nhận lại ạ.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi đã quay video mở hộp, có bằng chứng rõ ràng.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em cảm ơn thông tin. Em xác nhận lỗi từ kho. Em sẽ gửi bổ sung sản phẩm còn thiếu trong 2 ngày tới, kèm quà tặng xin lỗi ạ.",
+        "timestamp_offset_sec": 65
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn bạn, mong sớm nhận được.",
+        "timestamp_offset_sec": 85
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-22T19:46:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00028",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 4,
+    "handling_time_minutes": 6.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi mua hàng online thấy quảng cáo tặng kèm serum, nhưng nhận hàng không có. Lừa đảo à?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, em xin lỗi vì hiểu lầm. Em kiểm tra lại chương trình và thấy serum tặng kèm chỉ áp dụng cho đơn từ 500k, đơn của mình 450k nên không được ạ.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Quảng cáo ghi mơ hồ, tôi không thấy điều kiện. Tôi muốn khiếu nại.",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Em hiểu sự thất vọng của mình. Em xin phép chuyển trường hợp này lên bộ phận marketing để xem xét và có hướng giải quyết thỏa đáng ạ.",
+        "timestamp_offset_sec": 85
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi cần câu trả lời sớm.",
+        "timestamp_offset_sec": 105
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Vâng, em sẽ chuyển lên cấp trên và họ sẽ liên hệ trong 1-2 ngày tới. Xin lỗi quý khách nhiều.",
+        "timestamp_offset_sec": 130
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-24T08:46:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00029",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 110,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 1.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "b nhân viên của guardian ở quận 1 hôm wa thái độ quá tệ :(( mình hỏi sp mà cứ lơ",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "dạ em xin lỗi vì trải nghiệm ko tốt của chị, cho em xin thêm thông tin chi tiết để em phản ánh ạ",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "cửa hàng số 10 Nguyễn Huệ, quận 1, lúc 7h tối, nhân viên nữ cao ốm",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "dạ cảm ơn chị, em sẽ báo lại quản lý cửa hàng để nhắc nhở và đào tạo lại tụi em ạ, mong chị thông cảm",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "ok, cám ơn bạn, mong sẽ cải thiện",
+        "timestamp_offset_sec": 80
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": false,
+    "timestamp": "2026-06-24T13:59:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00030",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 65,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 1.1,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Có thể cho mình hỏi quy trình đổi trả hàng như nào không? Mình mua kem chống nắng nhưng xài bị kích ứng.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, bạn cho mình xin mã đơn hàng để check thông tin trước nhé.",
+        "timestamp_offset_sec": 5
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đây: DH123456",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Cảm ơn bạn. Mình thấy đơn mua ngày 10/06, còn trong hạn đổi trả 30 ngày. Bạn có thể mang sản phẩm kèm hóa đơn ra cửa hàng gần nhất để đổi hoặc trả lại.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ủa nhưng mình mua online, giờ ra cửa hàng hơi xa. Có cách nào gửi bưu điện ko?",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ được ạ. Bạn vui lòng gửi hàng về kho của Guardian theo địa chỉ: 123 Nguyễn Huệ, Q1, TP.HCM. Bên mình sẽ xử lý hoàn tiền sau khi nhận được hàng.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Ok, vậy mình ship. Nhưng phí ship ai chịu?",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Bên mình hỗ trợ phí ship tối đa 30k nha bạn. Bạn giữ lại biên lai gửi hàng, mình sẽ bù.",
+        "timestamp_offset_sec": 35
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": false,
+    "timestamp": "2026-06-27T15:05:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00031",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 3,
+    "handling_time_minutes": 10.7,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi mua son dưỡng tại chi nhánh Vincom, về mở ra thì son bị chảy nước và có mùi lạ, hạn sử dụng còn 3 tháng nhưng tôi nghĩ hàng đã hết hạn hoặc bị lỗi.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, cảm ơn đã phản ánh. Chúng tôi rất tiếc về trải nghiệm này. Quý khách vui lòng cung cấp mã hóa đơn để tra cứu.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Hóa đơn số INV-2024-05678, mua ngày 05/05/2024.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, chúng tôi đã tra cứu. Sản phẩm được sản xuất tháng 01/2024, hạn 01/2025. Tuy nhiên, có thể do quá trình bảo quản. Chúng tôi sẽ đổi sản phẩm mới cho quý khách.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Tôi không muốn đổi, tôi yêu cầu hoàn tiền vì sản phẩm lỗi rõ ràng.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Chúng tôi hiểu. Tuy nhiên, chính sách của Guardian là ưu tiên đổi hàng. Nếu quý khách không đồng ý, tôi xin phép chuyển yêu cầu lên bộ phận cấp cao hơn để xem xét hoàn tiền.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Được, tôi chờ. Nhưng đề nghị giải quyết nhanh.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Vâng, chúng tôi sẽ chuyển ticket lên và phản hồi trong 24h tới. Trân trọng.",
+        "timestamp_offset_sec": 65
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-06-27T22:54:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00032",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 9.4,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi muốn hỏi về giá sản phẩm dầu gội Rejoice 650ml trên website đang là 89.000đ, nhưng ở cửa hàng lại bán 99.000đ. Xin giải thích.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, cảm ơn đã quan tâm. Giá website và giá cửa hàng có thể chênh lệch do chương trình khuyến mãi online riêng. Quý khách vui lòng cho biết cửa hàng đã mua để chúng tôi kiểm tra.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Cửa hàng ở 30 Lê Lợi, Q1.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, chúng tôi xác nhận giá niêm yết tại cửa hàng là 99.000đ. Tuy nhiên, nếu quý khách mua online, sẽ được giảm 10% và miễn phí ship. Hoặc quý khách có thể mang hóa đơn online đến cửa hàng để được áp dụng giá 89.000đ.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Vậy nếu tôi đã mua ở cửa hàng với giá 99.000đ thì có được hoàn lại tiền chênh lệch không?",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Rất tiếc, Guardian không có chính sách hoàn tiền chênh lệch sau khi mua. Nhưng lần sau quý khách có thể tham khảo giá online trước khi mua để tiết kiệm.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Được rồi, cảm ơn bạn.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Cảm ơn quý khách, chúc quý khách một ngày tốt lành.",
+        "timestamp_offset_sec": 75
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": false,
+    "timestamp": "2026-06-28T22:00:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00033",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 5.7,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi mua máy rửa mặt nhưng không ưng, muốn đổi trả. Xin hướng dẫn.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, Guardian hỗ trợ đổi trả trong 30 ngày kể từ ngày mua, sản phẩm còn nguyên tem, hộp. Quý khách vui lòng mang hóa đơn đến cửa hàng gần nhất.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi mua online nhưng đã mở hộp dùng thử, có được đổi không?",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Theo chính sách, sản phẩm đã qua sử dụng không được đổi trả. Tuy nhiên, nếu sản phẩm bị lỗi kỹ thuật, chúng tôi sẽ hỗ trợ.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Máy vẫn chạy tốt, chỉ là tôi không thích. Vậy không được đổi?",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Rất tiếc, không được ạ. Nhưng quý khách có thể bán lại hoặc tặng. Hoặc nếu quý khách mua thêm sản phẩm khác, tôi có thể xin mã giảm giá 10% cho lần mua kế tiếp.",
+        "timestamp_offset_sec": 48
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Thôi được, tôi sẽ mua lần sau. Cảm ơn.",
+        "timestamp_offset_sec": 58
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Dạ, cảm ơn quý khách. Mã giảm giá sẽ gửi qua email. Trân trọng.",
+        "timestamp_offset_sec": 63
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-06-30T12:59:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00034",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 3,
+    "handling_time_minutes": 12.4,
+    "is_followup_of": "chat_00042",
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, tôi là khách hàng đã gửi ticket về sản phẩm serum hết hạn từ tuần trước mà chưa thấy giải quyết. Số ticket là 00042. Tôi rất bức xúc!",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, chị cho em xin lỗi vì sự chậm trễ. Em xin kiểm tra lại ticket ạ.",
+        "timestamp_offset_sec": 8
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Kiểm tra nhanh giùm, tôi đợi lâu quá rồi.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em thấy ticket đã được chuyển lên bộ phận chất lượng nhưng chưa có phản hồi. Em xin lỗi chị nhiều.",
+        "timestamp_offset_sec": 22
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Lỗi là do bên em chứ đâu phải do tôi. Tôi muốn được hoàn tiền ngay lập tức!",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Chị bình tĩnh giúp em. Em sẽ chuyển yêu cầu lên cấp trên và ưu tiên xử lý trong hôm nay. Em sẽ gọi lại cho chị trong vòng 2 giờ nữa ạ.",
+        "timestamp_offset_sec": 38
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Được, tôi chờ. Nhưng nếu không giải quyết được, tôi sẽ phản ánh lên báo đài.",
+        "timestamp_offset_sec": 48
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Dạ, em hiểu. Chị yên tâm, em sẽ đôn đốc gấp. Em cảm ơn chị đã thông cảm.",
+        "timestamp_offset_sec": 55
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-06-30T22:54:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00035",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 55,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 4,
+    "handling_time_minutes": 0.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "ad ơi, hnay e nhận đc hàng mà thấy hộp ko đc đẹp lắm, méo 1 góc, có sao ko ạ?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin mã đơn hàng để check giúp chị ạ.",
+        "timestamp_offset_sec": 5
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "đây ạ: DH123456",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Em check rồi, bên em xin lỗi vì sơ suất. Chị có muốn đổi hàng ko ạ? Em sẽ báo lên cấp trên xử lý ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "thôi ko cần đâu, chỉ hỏi thôi, cảm ơn ad",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ vâng, em cảm ơn chị. Em sẽ chuyển feedback lên bộ phận đóng gói để cải thiện ạ.",
+        "timestamp_offset_sec": 25
+      }
+    ],
+    "product_category": "thực phẩm chức năng",
+    "is_spike_event": false,
+    "timestamp": "2026-07-01T17:30:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00036",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 11.6,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi bộ phận CSKH, Tôi gặp lỗi khi đặt hàng trên website. Khi click vào giỏ hàng, trang báo lỗi 500. Mong hỗ trợ.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào Quý khách, Chúng tôi đã nhận được phản ánh. Xin quý khách vui lòng thử xóa cache trình duyệt hoặc dùng trình duyệt khác. Chúng tôi sẽ kiểm tra và khắc phục ngay.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi đã thử nhưng vẫn không được. Vui lòng xử lý sớm.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ vâng, chúng tôi đã báo kỹ thuật và sẽ sửa trong 1-2 giờ tới. Xin lỗi vì sự bất tiện.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn. Tôi sẽ chờ.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Kính chào, lỗi đã được khắc phục. Quý khách vui lòng đặt hàng lại ạ. Xin cảm ơn.",
+        "timestamp_offset_sec": 50
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-07-02T14:57:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00037",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 9.3,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi muốn đổi sản phẩm đã mua, cho hỏi quy trình thế nào?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào Quý khách, Guardian có chính sách đổi trả trong 30 ngày. Quý khách vui lòng mang sản phẩm và hóa đơn ra cửa hàng gần nhất để được hỗ trợ ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi mua online thì có đổi được không?",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ được ạ. Quý khách vui lòng liên hệ hotline để được hướng dẫn gửi hàng về kho. Phí ship do Guardian chi trả ạ.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn, tôi sẽ liên hệ.",
+        "timestamp_offset_sec": 40
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": false,
+    "timestamp": "2026-07-02T17:02:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00038",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 55,
+    "resolved": false,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 0.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, em ơi chị nhận được hàng mà thấy hộp bị bẹp, sản phẩm bên trong có bị sao không?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ chị cho em xin mã đơn hàng ạ. Em xin lỗi vì sự cố này.",
+        "timestamp_offset_sec": 5
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "DH654321. Chị chưa mở ra kiểm tra.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em khuyên chị nên mở kiểm tra. Nếu sản phẩm bị hư, bên em sẽ đổi lại ạ.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ừ, để chị kiểm tra rồi gọi lại sau.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ vâng, chị cứ gọi lại bất cứ lúc nào ạ.",
+        "timestamp_offset_sec": 25
+      }
+    ],
+    "product_category": "thực phẩm chức năng",
+    "is_spike_event": false,
+    "timestamp": "2026-07-03T09:24:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00039",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 13.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Tôi mua kem dưỡng da của Guardian, dùng bị kích ứng. Yêu cầu được giải quyết.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào Quý khách, chúng tôi rất tiếc về trải nghiệm này. Quý khách vui lòng cho biết mã lô sản phẩm để kiểm tra chất lượng ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Lô 202305. Tôi muốn được hoàn tiền.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, chúng tôi xác nhận lô này đạt chuẩn. Tuy nhiên, để đảm bảo quyền lợi, chúng tôi sẽ hoàn tiền và thu hồi sản phẩm. Xin lỗi Quý khách.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi sẽ gửi lại hàng. Cảm ơn.",
+        "timestamp_offset_sec": 40
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": false,
+    "timestamp": "2026-07-05T12:53:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00040",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 105,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 1.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào em, chị mua tuýp kem chống nắng ở Guardian về dùng bị kích ứng, da đỏ rát. Chị muốn đổi trả.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ em xin lỗi chị vì sự bất tiện này. Chị cho em xin số đơn hàng và tên sản phẩm cụ thể để em kiểm tra ạ.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn hàng #12345, kem chống nắng dạng gel SPF50.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ em xác nhận sản phẩm chị mua thuộc lô hàng mới. Em sẽ hướng dẫn chị mang sản phẩm và hóa đơn ra cửa hàng gần nhất để được đổi trả ạ.",
+        "timestamp_offset_sec": 40
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, chị ra chi nhánh Quận 1. Cảm ơn em.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ không có gì ạ. Chị ra đó nhân viên sẽ hỗ trợ chị. Chúc chị sức khỏe ạ.",
+        "timestamp_offset_sec": 75
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": false,
+    "timestamp": "2026-07-05T17:56:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00041",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 108,
+    "resolved": false,
+    "escalated": false,
+    "csat_score": 2,
+    "handling_time_minutes": 1.8,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Mn ơi, e đặt đơn hàng từ tuần trc r mà chưa thấy đâu. Làm ơn check dùm e vs",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ e xin lỗi vì sự chậm trễ. E xin mã đơn hàng để check ạ",
+        "timestamp_offset_sec": 8
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn #6789 á",
+        "timestamp_offset_sec": 18
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ e check thấy đơn đã được giao cho bên vận chuyển hôm qua. E sẽ nhắc họ giao sớm nhất ạ",
+        "timestamp_offset_sec": 28
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Mà e chờ lâu quá r, có đc bồi thường k?",
+        "timestamp_offset_sec": 42
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ trường hợp này e xin lỗi, e sẽ ghi nhận feedback để cải thiện dịch vụ ạ. Mong a/chị thông cảm",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "V thôi, nhung nhanh nha",
+        "timestamp_offset_sec": 68
+      },
+      {
+        "turn": 8,
+        "role": "agent",
+        "text": "Dạ vâng ạ. E sẽ update khi có thông tin mới. Cảm ơn a/chị",
+        "timestamp_offset_sec": 78
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": true,
+    "timestamp": "2026-07-07T08:35:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00042",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 95,
+    "resolved": false,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 1.6,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Cho hỏi đặt hàng 5 7 ngày r mà chưa thấy gì là sao???",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ e xin lỗi vì sự chậm trễ. Cho e xin mã đơn để check ạ",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn #1111",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ e check thấy đơn đang ở trạng thái chờ xử lý. E sẽ đẩy lên kho để ưu tiên giao ạ",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ưu tiên kiểu gì? Có hẹn ngày giao ko?",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ e sẽ cố gắng hỗ trợ giao trong 1-2 ngày tới ạ",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Ok",
+        "timestamp_offset_sec": 65
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": true,
+    "timestamp": "2026-07-07T14:02:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00043",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 102,
+    "resolved": false,
+    "escalated": true,
+    "csat_score": 3,
+    "handling_time_minutes": 1.7,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Sao đặt hàng cả tuần ko thấy ship? Các bạn làm ăn kiểu gì vậy?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ e xin lỗi vì sự chậm trễ. Cho e xin số đơn để check ạ",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn #2222",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ e thấy đơn đã giao cho vận chuyển nhưng chưa cập nhật. E sẽ liên hệ họ",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Gọi liên hệ rồi mà ko thấy. Có ai giải quyết đc ko?",
+        "timestamp_offset_sec": 45
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ e xin lỗi, trường hợp này e xin phép chuyển lên bộ phận cấp trên để giải quyết ạ",
+        "timestamp_offset_sec": 58
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Đc, nhanh nhanh nha",
+        "timestamp_offset_sec": 72
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": true,
+    "timestamp": "2026-07-07T18:07:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00044",
+    "source": "live_chat",
+    "channel_type": "chat_transcript",
+    "duration_sec": 97,
+    "resolved": false,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 1.6,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, đơn hàng t đặt 5 6 ngày r mà del thấy đâu, có làm ăn đc ko?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ e xin lỗi a/chị. Cho e xin mã đơn để check ạ",
+        "timestamp_offset_sec": 8
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Đơn #3333",
+        "timestamp_offset_sec": 18
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ e thấy đơn đang trong kho chờ xuất. E sẽ nhắn bên kho xử lý sớm ạ",
+        "timestamp_offset_sec": 28
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Sớm là bao lâu? Ko có thời gian cụ thể à?",
+        "timestamp_offset_sec": 42
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ e sẽ cập nhật lại sau 24h ạ. Mong a/chị thông cảm",
+        "timestamp_offset_sec": 55
+      },
+      {
+        "turn": 7,
+        "role": "customer",
+        "text": "Thôi đc",
+        "timestamp_offset_sec": 67
+      }
+    ],
+    "product_category": "chăm sóc da",
+    "is_spike_event": true,
+    "timestamp": "2026-07-07T19:06:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00045",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 55,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 0.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Alo, em ơi, chị đặt đơn hàng bên Guardian từ 5 ngày trước mà giờ chưa thấy giao. Chị đang gấp lắm!",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, chị cho em xin số điện thoại hoặc mã đơn hàng để em kiểm tra ạ.",
+        "timestamp_offset_sec": 5
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Số điện thoại của chị là 0987654321.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em thấy đơn của chị đã được giao cho đơn vị vận chuyển. Em sẽ liên hệ để đôn đốc và gọi lại cho chị trong 30 phút nữa ạ. Chị thông cảm chờ em chút nhé!",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ừ, nhanh giúp chị nha.",
+        "timestamp_offset_sec": 20
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, em cảm ơn chị.",
+        "timestamp_offset_sec": 25
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": true,
+    "timestamp": "2026-07-08T09:13:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00046",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 65,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 1.1,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "A lô, các em làm ăn kiểu gì vậy? Tôi đặt hàng cả tuần rồi chưa thấy đâu.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, em xin lỗi anh/chị vì sự bất tiện này. Anh/chị vui lòng cho em xin mã đơn hàng để em kiểm tra ạ.",
+        "timestamp_offset_sec": 8
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn là DH123456.",
+        "timestamp_offset_sec": 15
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em thấy đơn hàng đã ở trạng thái đang giao. Em sẽ liên hệ bên vận chuyển ưu tiên xử lý và sẽ gọi lại cho anh/chị trong 1 tiếng nữa ạ.",
+        "timestamp_offset_sec": 22
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Nhanh nhé, không thì tôi hủy đơn.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, em sẽ cố gắng hết sức ạ. Em xin lỗi và cảm ơn anh/chị.",
+        "timestamp_offset_sec": 35
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": true,
+    "timestamp": "2026-07-08T19:17:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00047",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 60,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 5,
+    "handling_time_minutes": 1.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Em ơi, chị đặt hàng từ 7 ngày trước, gọi mãi không thấy giao. Có chuyện gì vậy?",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Dạ, chị cho em xin mã đơn để em kiểm tra ạ.",
+        "timestamp_offset_sec": 6
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "DH789012.",
+        "timestamp_offset_sec": 10
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em thấy đơn bị chậm do đơn vị vận chuyển gặp sự cố. Em sẽ chuyển việc này lên bộ phận cấp trên để ưu tiên xử lý và bồi thường cho chị ạ. Chị để em giải quyết trong vòng 24h nhé?",
+        "timestamp_offset_sec": 16
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Ừ, chị chờ. Nếu không được chị sẽ phản ánh lên đâu đó.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Dạ, em hiểu. Em sẽ ghi nhận và gọi lại cho chị sớm nhất ạ.",
+        "timestamp_offset_sec": 30
+      }
+    ],
+    "product_category": "mẹ và bé",
+    "is_spike_event": true,
+    "timestamp": "2026-07-08T19:41:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00048",
+    "source": "call_center",
+    "channel_type": "chat_transcript",
+    "duration_sec": 55,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 0.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Anh ơi, em đặt hàng bên Guardian mấy hôm trước, sao giờ chưa thấy giao vậy? Em cần gấp lắm.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Chào em, anh xin lỗi vì sự chậm trễ. Em cho anh xin mã đơn hàng để kiểm tra nhé.",
+        "timestamp_offset_sec": 7
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Mã đơn là DH345678.",
+        "timestamp_offset_sec": 12
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, anh thấy đơn đã được giao cho đối tác vận chuyển. Anh sẽ liên hệ đôn đốc và báo lại em trong 30 phút nữa. Có được không em?",
+        "timestamp_offset_sec": 18
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Dạ được, em cảm ơn anh.",
+        "timestamp_offset_sec": 25
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": true,
+    "timestamp": "2026-07-08T19:57:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00049",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": true,
+    "csat_score": 4,
+    "handling_time_minutes": 14.4,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi đã đặt hàng từ ngày 15/8 với mã đơn DH901234, đến nay vẫn chưa nhận được. Đề nghị hỗ trợ gấp.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào Quý khách, chúng tôi đã nhận được phản ánh về đơn hàng DH901234. Rất xin lỗi về sự chậm trễ. Chúng tôi đã chuyển thông tin lên bộ phận cấp trên để ưu tiên xử lý và sẽ phản hồi trong 24 giờ tới.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi đã chờ rất lâu, mong sớm giải quyết. Nếu không, tôi sẽ hủy đơn.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Chúng tôi hiểu sự bất tiện này và đang làm việc với đơn vị vận chuyển. Trường hợp quá hạn, chúng tôi sẽ hỗ trợ bồi thường. Rất mong Quý khách thông cảm.",
+        "timestamp_offset_sec": 90
+      }
+    ],
+    "product_category": "chăm sóc tóc",
+    "is_spike_event": true,
+    "timestamp": "2026-07-09T09:37:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00050",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 3,
+    "handling_time_minutes": 12.2,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi Guardian, tôi đặt đơn hàng số #12345 từ 7 ngày trước mà vẫn chưa nhận được. Mong quý công ty kiểm tra giúp.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, em xin lỗi vì sự chậm trễ. Em sẽ kiểm tra ngay đơn hàng và phản hồi trong vòng 24h.",
+        "timestamp_offset_sec": 30
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Cảm ơn, tôi đã chờ rất lâu và cần hàng gấp. Mong được ưu tiên xử lý.",
+        "timestamp_offset_sec": 60
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ vâng, em đã ghi nhận và chuyển thông tin lên bộ phận vận chuyển. Trong 1-2 ngày tới đơn hàng sẽ được giao đến quý khách. Em xin lỗi một lần nữa.",
+        "timestamp_offset_sec": 90
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Được, tôi chờ thêm 2 ngày. Nếu không có hàng thì tôi sẽ hủy đơn.",
+        "timestamp_offset_sec": 120
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Chúng tôi cam kết sẽ giao hàng trong thời gian sớm nhất. Nếu có vấn đề gì, quý khách vui lòng liên hệ lại. Xin cảm ơn.",
+        "timestamp_offset_sec": 150
+      }
+    ],
+    "product_category": "dược phẩm không kê đơn",
+    "is_spike_event": true,
+    "timestamp": "2026-07-09T11:08:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00051",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 5,
+    "handling_time_minutes": 8.0,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Chào bạn, đơn hàng #67890 của tôi đặt 5 ngày trước mà chưa thấy giao. Làm ơn check giúp.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Chào bạn, em xin lỗi vì sự bất tiện. Em sẽ kiểm tra ngay và báo lại trong ngày.",
+        "timestamp_offset_sec": 25
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "OK, tôi cần gấp lắm, sản phẩm dưỡng da sắp hết rồi.",
+        "timestamp_offset_sec": 50
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, em hiểu. Em vừa kiểm tra, đơn hàng đang được vận chuyển và sẽ giao trong ngày mai. Em xin lỗi vì sự chậm trễ.",
+        "timestamp_offset_sec": 75
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Vậy ạ? Cảm ơn bạn. Nhớ giao sớm nhé.",
+        "timestamp_offset_sec": 100
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Vâng, chắc chắn ạ. Nếu có thắc mắc gì bạn cứ liên hệ. Chúc bạn một ngày tốt lành.",
+        "timestamp_offset_sec": 125
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": true,
+    "timestamp": "2026-07-09T16:26:00+07:00"
+  },
+  {
+    "feedback_id": "chat_00052",
+    "source": "cskh_ticket",
+    "channel_type": "ticket",
+    "duration_sec": null,
+    "resolved": true,
+    "escalated": false,
+    "csat_score": 4,
+    "handling_time_minutes": 11.9,
+    "is_followup_of": null,
+    "transcript": [
+      {
+        "turn": 1,
+        "role": "customer",
+        "text": "Kính gửi bộ phận CSKH, tôi đã đặt hàng từ 6 ngày trước, mã đơn #11111, nhưng chưa nhận được. Đề nghị giải quyết sớm.",
+        "timestamp_offset_sec": 0
+      },
+      {
+        "turn": 2,
+        "role": "agent",
+        "text": "Kính chào quý khách, chúng tôi rất lấy làm tiếc về sự chậm trễ. Chúng tôi sẽ ưu tiên xử lý đơn hàng của quý khách ngay lập tức.",
+        "timestamp_offset_sec": 35
+      },
+      {
+        "turn": 3,
+        "role": "customer",
+        "text": "Tôi cần biết lý do vì sao trễ và thời gian giao hàng cụ thể.",
+        "timestamp_offset_sec": 70
+      },
+      {
+        "turn": 4,
+        "role": "agent",
+        "text": "Dạ, do đơn hàng tăng cao dịp lễ nên vận chuyển chậm hơn dự kiến. Chúng tôi sẽ giao trong vòng 1-2 ngày tới và tặng quý khách mã giảm giá 10% cho đơn tiếp theo.",
+        "timestamp_offset_sec": 105
+      },
+      {
+        "turn": 5,
+        "role": "customer",
+        "text": "Cảm ơn, tôi chấp nhận. Mong sớm nhận hàng.",
+        "timestamp_offset_sec": 135
+      },
+      {
+        "turn": 6,
+        "role": "agent",
+        "text": "Xin cảm ơn quý khách đã thông cảm. Chúng tôi sẽ cập nhật trạng thái đơn hàng qua email. Trân trọng.",
+        "timestamp_offset_sec": 165
+      }
+    ],
+    "product_category": "chăm sóc cá nhân",
+    "is_spike_event": true,
+    "timestamp": "2026-07-09T16:38:00+07:00"
+  }
+]

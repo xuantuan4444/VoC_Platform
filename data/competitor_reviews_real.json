@@ -1,0 +1,1502 @@
+[
+  {
+    "feedback_id": "hasaki_00044",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói kỹ lưỡng lắm, có bọc bong bóng vs thùng carton chắc chắn. 10đ cho khâu này!",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-20T18:53:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00024",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đặt giao nhanh bất ngờ luôn, sáng đặt chiều nhận, ok nha.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-13T19:08:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00008",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Chương trình khuyến mãi đỉnh thật, mua 1 tặng 1 tiết kiệm phát biết luôn 🎉",
+    "rating": 4,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-11T21:05:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00013",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "App dạo này lag khủng khiếp, toàn báo lỗi thanh toán. Nhưng may đặt lại được, hàng vẫn ổn.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-11T16:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00038",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Chương trình khuyến mãi siêu đã, mua 1 tặng 1 nên tôi mua dự trữ luôn.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-22T16:00:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00008",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Khuyến mãi nhưng toàn đồ tồn kho, mua về xài không ưng, chả đáng đồng tiền.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-19T12:59:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00027",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Dù ship hơi trễ nhưng mà chất lượng sản phẩm tốt, lại còn được tặng quà nữa, thích ghê.",
+    "rating": 5,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-05-29T10:24:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00029",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Sản phẩm chính hãng, chất lượng tốt, mng nên mua nha.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-05-31T10:15:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00031",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Mua kem chống nắng về xài bị kích ứng, hơi thất vọng về chất lượng sản phẩm.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-21T18:37:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00040",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đổi trả ở Watsons khó ơi là khó, mất cả buổi chiều mà chưa xong. Chán vãi!",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-12T16:08:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00038",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Hàng đóng gói chắc chắn, không bị vỡ vỡ. 4 sao nhé.",
+    "rating": 4,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-05-28T15:05:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00001",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đặt hàng cả tuần mới giao, delay hoài à 😤",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-12T15:04:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00031",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giá cả mắc ơi là mắc, mua ít món mà hết gần 500k. Không bù lại được chất lượng.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-09T22:16:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00030",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên Watsons thân thiện dã man, tư vấn nhiệt tình lắm. Điểm 10 nha!",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-25T12:02:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00015",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nước tẩy trang dùng rất êm, không bị kích ứng, đỉnh nha.",
+    "rating": 5,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-12T13:54:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00043",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói sơ sài, hộp mỹ phẩm bị móp méo hết. Giao hàng lâu nữa chứ.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-05-27T18:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00044",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đóng gói cũng tạm ổn, không bị hư hại gì. 3 sao.",
+    "rating": 3,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-16T22:50:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00007",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Bao bì đẹp lung linh, tặng bạn bè cũng sang 😍",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-11T14:20:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00004",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Hộp đẹp quá trời, mở ra là mê luôn, đóng gói 5 sao 🌟",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-25T08:22:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00010",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Quy trình đổi trả của Watsons khó ưa vãi, mất cả tuần mới xong, chán.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-24T19:16:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00019",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói ko có chống sốc, hàng dễ vỡ. Nhận hàng thất vọng vkl.",
+    "rating": 2,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-18T15:57:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00018",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Muốn đổi hàng mà nhân viên làm khó, không có sách hướng dẫn gì hết.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-21T15:35:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00015",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Mua nước tẩy trang về xài bị kích ứng, đỏ hết da. Hàng fake hay sao á.",
+    "rating": 1,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-14T21:40:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00017",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giá trên app với store khác nhau, chặt chém cc.",
+    "rating": 1,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-12T22:38:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00048",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đợt sale giảm sâu mua đc nhiều thứ ngon, ship nhanh nữa. Thích quá trời!",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-13T16:08:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00003",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ tí nhưng hàng vẫn ngon, giá rẻ nên mình cũng kệ, chờ tí cũng đc :)))",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-22T13:17:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00019",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên nhiệt tình tư vấn, mình mua đồ ưng lắm.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-09T14:44:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00020",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Hasaki sale dữ vậy trời, mua 1 tặng 1 mấy em dưỡng ẩm, đã quá xá à nha! 😍",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-09T17:14:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00026",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Mua son dưỡng về thoa lên môi bị kích ứng, chắc hàng giả rồi, thất vọng.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-05-26T09:59:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00026",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đổi trả khó khăn vkl, mất thgian lằng nhằng, ko muốn mua nữa.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-05-30T17:40:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00012",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhận đc hàng mà hạn sử dụng gần hết, mệt mỏi vcl.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-10T09:44:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00043",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đổi trả gì mà lâu kinh khủng, không recommend đâu.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-25T11:29:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00040",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Hôm trc ra mua mà nhân viên thái độ kiểu như khó chịu ấy, hỏi j cx cọc cằn, chán vãi.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-10T18:06:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00021",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên ở Watsons nhiệt tình lắm, tư vấn kỹ càng, tui rất hài lòng!",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-02T19:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00049",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói cẩu thả, lọ serum bị vỡ khi nhận hàng. Báo lại thì bảo do vận chuyển, chán.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-14T14:35:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00011",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Sản phẩm chất lượng ổn, đóng gói cẩn thận, không có gì phàn nàn.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-05-27T22:19:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00005",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Quà tặng kèm đc gói ghém kĩ, ko bị bể vỡ, cảm ơn shop nhiều nha 💕",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-12T14:31:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00000",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá cả ở Hasaki rẻ hơn mấy chỗ khác nhìu, mua đồ skincare ở đây đỡ tốn kém lắm luôn á.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-02T08:47:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00042",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Mua kem chống nắng về xài bị kích ứng, ko biết hàng fake ko nữa. Thất vọng.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-19T21:02:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00025",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đóng gói kỹ càng, chắc chắn, sản phẩm còn nguyên tem mác, ưng.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-16T10:03:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00009",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên tư vấn nhiệt tình, dễ thương, cho xài thử nữa chứ 🥰",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-05-27T11:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00041",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Sản phẩm chất lượng tuyệt vời, dùng rất thích. Watsons đỉnh!",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-10T19:10:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00014",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Bao bì bị bẹp dúm, tưởng hàng second hand không.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-24T19:09:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00014",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Sale mua 1 tặng 1 đỉnh cao, rinh được nhiều đồ xịn giá rẻ. Hasaki vippro.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-22T10:29:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00009",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Chương trình khuyến mãi của Hasaki quá đỉnh, mua 1 tặng 1 nhiều, thích mê!",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-20T12:04:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00046",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ 2 ngày, không như hẹn. Thất vọng!",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-09T21:49:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00033",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "App của Watsons bị lỗi suốt, không đặt hàng được. Bực mình vãi.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-24T19:19:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00007",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Nhận hàng về mở ra thấy sản phẩm bị hết hạn sử dụng, liên hệ không ai giải quyết, chán vcl.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-18T10:23:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00021",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Chương trình khuyến mãi của Hasaki đỉnh thật sự, vừa rẻ vừa có quà tặng, mình sẽ ủng hộ dài dài.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-16T09:32:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00047",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Kem dưỡng mua về bị tách lớp, hạn sử dụng cx ko rõ. Chất lượng quá tệ.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-16T17:20:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00018",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá cao hơn mấy chỗ khác, đặt sale nhưng tính tiền vẫn mắc. Bực mình.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-11T16:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00030",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá cả hợp lý, thường xuyên có mã giảm giá nữa, mình order mấy lần đều ưng.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-05-30T18:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00002",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Dùng thử serum của Watsons thấy da mịn hẳn, chất lượng xịn xò nha 💯",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-09T14:44:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00035",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Bạn nhân viên tên Hương tư vấn siêu tận tình, dễ thương lắm. Sẽ quay lại.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-05-28T20:48:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00010",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Gói hàng cẩu thả quá, hộp móp méo hết, nhìn ko đẹp tí nào. Thất vọng!",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-20T22:58:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00016",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Order 1 tuần mới giao, mệt mỏi vãi.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-19T13:01:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00032",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Cùng sản phẩm mà Watsons bán đắt hơn nơi khác tới 20%. Chán vãi.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-04T22:17:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00028",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Mua sữa rửa mặt mà hết hạn từ tháng trước, thất vọng, đòi lại tiền.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-22T12:36:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00033",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ có tí nhưng chất lượng vẫn ok, thôi kệ.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-01T09:34:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00023",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Mua kem chống nắng về mở ra thấy hết hạn từ tháng trước, tức muốn xỉu luôn á.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-21T15:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00048",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên thân thiện, dễ thương. Sẽ quay lại.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-24T08:46:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00034",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "App lúc vào lúc không, thấy cũng hơi bực mình nhưng mà thông tin sản phẩm đầy đủ.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-18T12:10:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00042",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Quy trình đổi trả rườm rà, nhân viên còn khó chịu nữa. 2 sao.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-24T09:41:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00020",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giao hàng chậm vl, đặt từ tuần trước giờ mới tới, mệt mỏi luôn ấy.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-17T14:47:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00025",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Nhân viên tư vấn mặt căng ra, hỏi gì cũng càu nhàu, chán vãi.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-24T11:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00022",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói cẩu thả quá, hộp mỹ phẩm bị móp méo hết, không hài lòng tí nào.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-25T11:50:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00003",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đóng gói cẩn thận ghê, bong bóng + thùng carton chắc chắn, sản phẩm ko bị hư hại gì ✨",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-24T14:03:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00041",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá cả ổn áp, so vs mấy chỗ khác rẻ hơn tí. Cũng tạm đc.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-05-27T10:47:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00045",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Chương trình khuyến mãi cũng ok, nhưng mong nhiều ưu đãi hơn.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-25T13:21:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00011",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói sơ sài, sản phẩm bị vỡ bên trong, chán vcđ. Ko bh dám mua lại.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-22T22:37:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00016",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá ổn so vs tiki, ship nhanh hơn tưởng. Tạm chấp nhận.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-26T08:07:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00046",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá đắt hơn mấy chỗ khác mà chất lượng thì ko hơn. Mua 1 lần rồi thôi.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-11T08:45:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00004",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đổi trả ở Hasaki rườm rà quá, gửi mail mãi không thấy hồi âm, mất tgian vcl.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-17T21:22:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00006",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Mua đồ skincare ở Watsons yên tâm vì hàng chính hãng, dùng ok lắm 👍",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-05-27T22:25:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00039",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ nhưng đc tặng thêm voucher, thôi cũng chấp nhận đc.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-04T14:08:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00005",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá trên web thì rẻ mà ship tới nơi lại cao vãi, tính ra chả rẻ hơn mấy, thất vọng.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-13T21:40:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00012",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Bọc có mỗi lớp nilon mỏng, hàng bị ướt do mưa. Đóng gói như shjt.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-04T18:10:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00017",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Nhân viên bitch lắm, hỏi ko thèm trả lời, thái độ khinh người. Ko bh quay lại.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-05-31T19:31:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00032",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Đóng gói sơ sài quá, lọ serum bị vỡ mà không thấy bồi thường gì hết.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-20T10:42:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00024",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ nhưng đc cái tặng voucher bù, nên cũng đỡ ấm ức. :))",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-01T11:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00028",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá ở Hasaki rẻ hơn mấy chỗ khác nhiều, mua đợt sale càng rẻ hơn nữa, 10 điểm.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-26T10:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00049",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giao hàng chậm quá, đặt cả tuần mới nhận. Chán!",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-16T17:44:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00036",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giao hàng chậm kinh khủng, đặt 3 ngày chưa thấy. Không hài lòng.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-22T18:52:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00029",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Nhân viên store mình tới thái độ như ông trời, chắc không muốn bán hàng hay sao á.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-06-25T16:58:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00036",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giao hàng lâu quá, order 2 tuần mới nhận được, nhưng mà hàng vẫn ổn.",
+    "rating": 3,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-08T18:40:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00013",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giao hàng trễ 4 ngày, chờ muốn xỉu luôn.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-18T09:32:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00027",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Quy trình đổi trả rườm rà, phải chờ xác nhận cả tuần, bực cả mình.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-21T17:38:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00006",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Hasaki sale ghê gớm, săn đc đồ xịn giá cực rẻ, 10đ không có điểm trừ!",
+    "rating": 5,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-06-13T09:54:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00037",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên Watsons cực kỳ chu đáo, gói quà cẩn thận. Yêu quá.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "thực phẩm chức năng",
+    "timestamp": "2026-06-01T21:10:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00022",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Đóng gói như lol, hàng bị móp méo hết, nhìn phát chán.",
+    "rating": 1,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-25T12:46:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00001",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Hàng Hasaki giá tốt, so với mấy web cùng mặt hàng thì mình thấy Hasaki rẻ hơn hẳn, sẽ ủng hộ dài dài.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc cá nhân",
+    "timestamp": "2026-05-31T17:27:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00035",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Sản phẩm được gói cẩn thận, có bọc xốp chống sốc nữa, yên tâm lắm luôn!",
+    "rating": 5,
+    "has_image": true,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-06-03T12:07:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00000",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Giá ở Watsons hơi cao so vs mấy chỗ khác, k biết có đáng ko nữa 🥲",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-05T19:55:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00034",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Mua kem dưỡng đã gần hết hạn, nhưng được đổi lại hàng mới nhanh chóng. Cảm ơn shop.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "mẹ và bé",
+    "timestamp": "2026-05-28T22:27:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00002",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Giá cũng ổn nhưng đợt này tăng hơn trước, không rẻ như tưởng tượng, nhưng vẫn chấp nhận đc.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-05-27T16:12:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00047",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Nhân viên siêu nhiệt tình, tư vấn rất kỹ. 5 sao nha!",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-04T15:02:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "watsons_00039",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Sản phẩm được đóng gói rất đẹp, ghi rõ hạn sử dụng. 5 sao luôn.",
+    "rating": 5,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-24T14:03:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00037",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Dù giao hơi trễ nhưng được cái giá rẻ, sản phẩm chất lượng nên vẫn hài lòng.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "dược phẩm không kê đơn",
+    "timestamp": "2026-05-26T13:49:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  },
+  {
+    "feedback_id": "watsons_00023",
+    "source": "competitor_watsons",
+    "channel_type": "review",
+    "raw_text": "Lần nào ra Watsons nhân viên cx vui vẻ, cười tươi chào hỏi, thik ơi là thik.",
+    "rating": 4,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc da",
+    "timestamp": "2026-06-18T10:19:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Watsons"
+    }
+  },
+  {
+    "feedback_id": "hasaki_00045",
+    "source": "competitor_hasaki",
+    "channel_type": "review",
+    "raw_text": "Nhân viên tư vấn như kiểu khách nợ tiền, mặt nặng mày nhẹ. Ko muốn quay lại.",
+    "rating": 2,
+    "has_image": false,
+    "image_caption": null,
+    "product_category": "chăm sóc tóc",
+    "timestamp": "2026-06-22T13:46:00+07:00",
+    "is_spike_event": false,
+    "metadata": {
+      "competitor_name": "Hasaki"
+    }
+  }
+]

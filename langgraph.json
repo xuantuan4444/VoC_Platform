@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "insight_graph": "./graph/insight_graph.py:graph"
+  }
+}
