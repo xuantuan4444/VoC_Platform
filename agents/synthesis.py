@@ -9,6 +9,7 @@ from typing import Any
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from agents.aggregation import aggregate_feedback
+from agents.alert_policy import evaluate_alerts
 from agents.benchmark import analyze_benchmarks
 from agents.common import DeepSeekClient, load_demo_feedbacks, sentiment_counts
 from agents.root_cause import analyze_root_causes
@@ -33,27 +34,6 @@ def _top_topic(items: list[dict[str, Any]]) -> str | None:
     return counter.most_common(1)[0][0] if counter else None
 
 
-def _alerts(trends: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    alerts = []
-    for trend in trends:
-        if trend.get("brand") != "Guardian":
-            continue
-        if float(trend.get("change_pct", 0)) <= 200:
-            continue
-        alerts.append(
-            {
-                "severity": "high" if trend.get("current_count", 0) >= 10 else "medium",
-                "topic": trend.get("topic"),
-                "message": (
-                    f"{trend.get('topic')} tăng {trend.get('change_pct')}% "
-                    f"so với cửa sổ trước ({trend.get('current_count')} phản ánh hiện tại)."
-                ),
-                "evidence_ids": trend.get("evidence_ids", []),
-            }
-        )
-    return alerts
-
-
 def _role_views(
     aggregated: dict[str, Any],
     trends: list[dict[str, Any]],
@@ -61,6 +41,7 @@ def _role_views(
     root_causes: list[dict[str, Any]],
     executive_summary: str,
     kpis: dict[str, Any],
+    alerts: list[dict[str, Any]],
 ) -> dict[str, Any]:
     guardian_trends = [item for item in trends if item.get("brand") == "Guardian"]
     ecommerce_topics = {
@@ -94,6 +75,7 @@ def _role_views(
         "leadership": {
             "executive_summary": executive_summary,
             "kpis": kpis,
+            "alerts": alerts,
         },
     }
 
@@ -152,28 +134,29 @@ def synthesize_insights(
     trends: list[dict[str, Any]],
     root_causes: list[dict[str, Any]],
     benchmarks: list[dict[str, Any]],
+    alerts: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     guardian = _guardian_items(aggregated)
     sentiment_breakdown = sentiment_counts(guardian)
     total = len(guardian)
     negative_pct = round((sentiment_breakdown["negative"] / total) * 100, 1) if total else 0.0
+    active_alerts = alerts if alerts is not None else evaluate_alerts(trends)
     kpis = {
         "total_feedback": total,
         "negative_pct": negative_pct,
         "top_issue": _top_topic(guardian),
-        "open_alerts": len(_alerts(trends)),
+        "open_alerts": len(active_alerts),
     }
     executive_summary = _executive_summary(kpis, trends, root_causes, benchmarks)
-    alerts = _alerts(trends)
     dashboard_data = {
         "kpis": kpis,
-        "alerts": alerts,
+        "alerts": active_alerts,
         "sentiment_summary": sentiment_breakdown,
         "topic_summary": aggregated.get("summary", {}).get("by_topic", []),
         "trend_analysis": trends,
         "root_causes": root_causes,
         "benchmark": benchmarks,
-        "role_views": _role_views(aggregated, trends, benchmarks, root_causes, executive_summary, kpis),
+        "role_views": _role_views(aggregated, trends, benchmarks, root_causes, executive_summary, kpis, active_alerts),
     }
     return {"dashboard_data": dashboard_data, "executive_summary": executive_summary}
 
@@ -184,6 +167,7 @@ if __name__ == "__main__":
     topics = analyze_topics(feedbacks, sentiments)
     aggregated = aggregate_feedback(feedbacks, sentiments, topics)
     trends = analyze_trends(aggregated)
-    root_causes = analyze_root_causes(aggregated, trends)
+    alerts = evaluate_alerts(trends)
+    root_causes = analyze_root_causes(aggregated, trends, alerts)
     benchmarks = analyze_benchmarks(aggregated, trends)
-    print(json.dumps(synthesize_insights(aggregated, trends, root_causes, benchmarks), ensure_ascii=False, indent=2)[:4000])
+    print(json.dumps(synthesize_insights(aggregated, trends, root_causes, benchmarks, alerts), ensure_ascii=False, indent=2)[:4000])

@@ -33,8 +33,12 @@ def _annotate_feedbacks(
         row["sentiment"] = sentiment.get("sentiment", "neutral")
         row["sentiment_confidence"] = sentiment.get("confidence")
         row["sentiment_shift"] = sentiment.get("sentiment_shift")
+        row["sentiment_method"] = sentiment.get("classification_method", "unknown")
+        row["sentiment_model"] = sentiment.get("model")
         row["topics"] = topic.get("topics") or ["chất lượng sản phẩm"]
         row["intent"] = topic.get("intent", "khiếu nại")
+        row["topic_method"] = topic.get("classification_method", "unknown")
+        row["topic_model"] = topic.get("model")
         row["text"] = feedback_text(feedback)
         annotated.append(row)
     return annotated

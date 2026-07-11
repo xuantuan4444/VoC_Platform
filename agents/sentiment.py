@@ -144,6 +144,8 @@ def classify_sentiment(feedback: dict[str, Any], use_llm: bool = True) -> dict[s
                 "sentiment": llm_result["sentiment"],
                 "confidence": float(llm_result.get("confidence", 0.75)),
                 "sentiment_shift": _sentiment_shift(feedback),
+                "classification_method": "llm",
+                "model": client.model,
             }
 
     score = _score_text(text) + _rating_score(feedback.get("rating"))
@@ -153,6 +155,8 @@ def classify_sentiment(feedback: dict[str, Any], use_llm: bool = True) -> dict[s
         "sentiment": sentiment,
         "confidence": round(confidence, 2),
         "sentiment_shift": _sentiment_shift(feedback),
+        "classification_method": "heuristic_fallback",
+        "model": None,
     }
 
 

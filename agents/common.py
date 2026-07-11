@@ -181,7 +181,9 @@ class DeepSeekClient:
         load_env()
         self.api_key = os.getenv("DEEPSEEK_API_KEY", "")
         self.base_url = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
-        self.model = os.getenv("DEEPSEEK_MODEL", model)
+        # Keep model routing explicit per node. A global override would silently make
+        # the root-cause and classification nodes use the same model.
+        self.model = os.getenv("DEEPSEEK_MODEL_OVERRIDE", model)
         self.temperature = temperature
         self.enabled = bool(self.api_key) and os.getenv("VOC_USE_LLM", "").lower() in {"1", "true", "yes"}
 

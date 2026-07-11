@@ -28,7 +28,13 @@ def _post_json(url: str, payload: Any, timeout_sec: int = 60) -> dict[str, Any]:
 def run_batch(url: str, limit: int | None) -> None:
     feedbacks = load_demo_feedbacks(limit=limit)
     response = _post_json(f"{url.rstrip('/')}/api/ingest", {"feedbacks": feedbacks})
-    print(json.dumps({"processed": response.get("processed"), "errors": response.get("errors", [])}, ensure_ascii=False, indent=2))
+    print(json.dumps({
+        "received": response.get("received"),
+        "inserted": response.get("inserted"),
+        "duplicates": response.get("duplicates"),
+        "cumulative_feedback_count": response.get("cumulative_feedback_count"),
+        "errors": response.get("errors", []),
+    }, ensure_ascii=False, indent=2))
 
 
 def run_stream(url: str, limit: int | None, delay_sec: float, spike_delay_sec: float, chunk_size: int) -> None:
@@ -38,7 +44,11 @@ def run_stream(url: str, limit: int | None, delay_sec: float, spike_delay_sec: f
         chunk = feedbacks[index : index + chunk_size]
         response = _post_json(endpoint, {"feedbacks": chunk})
         last_ts = chunk[-1].get("timestamp")
-        print(f"pushed={len(chunk)} total={index + len(chunk)} last_timestamp={last_ts} errors={len(response.get('errors', []))}")
+        print(
+            f"pushed={len(chunk)} inserted={response.get('inserted')} "
+            f"cumulative={response.get('cumulative_feedback_count')} "
+            f"last_timestamp={last_ts} errors={len(response.get('errors', []))}"
+        )
         sleep_for = spike_delay_sec if any(item.get("is_spike_event") for item in chunk) else delay_sec
         time.sleep(sleep_for)
 

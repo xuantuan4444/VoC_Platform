@@ -54,17 +54,20 @@ def _heuristic_hypothesis(topic: str, items: list[dict[str, Any]], source_counts
     return "Có tín hiệu bất thường ở nhóm phản ánh này; cần kiểm tra thêm theo nguồn phát sinh và nhóm sản phẩm liên quan."
 
 
-def analyze_root_causes(aggregated: dict[str, Any], trends: list[dict[str, Any]], use_llm: bool = True) -> list[dict[str, Any]]:
+def analyze_root_causes(
+    aggregated: dict[str, Any],
+    trends: list[dict[str, Any]],
+    alerts: list[dict[str, Any]] | None = None,
+    use_llm: bool = True,
+) -> list[dict[str, Any]]:
     annotated = aggregated.get("annotated_feedbacks", [])
     indexed = _feedback_by_id(annotated)
     client = DeepSeekClient(model="deepseek-v4-pro")
 
+    alert_topics = {item.get("topic") for item in alerts or [] if item.get("brand") == "Guardian"}
     candidates = [
-        trend
-        for trend in trends
-        if trend.get("brand") == "Guardian"
-        and (trend.get("trend") == "rising" or float(trend.get("change_pct", 0)) > 200)
-        and trend.get("current_count", 0) > 0
+        trend for trend in trends
+        if trend.get("brand") == "Guardian" and trend.get("topic") in alert_topics
     ]
 
     results: list[dict[str, Any]] = []
@@ -80,6 +83,7 @@ def analyze_root_causes(aggregated: dict[str, Any], trends: list[dict[str, Any]]
         sample_quotes = [item.get("text", "") for item in items[:5]]
 
         hypothesis = None
+        analysis_method = "heuristic_fallback"
         if use_llm:
             llm_result = client.complete_json(
                 "Bạn là Root Cause Agent. Trả JSON hợp lệ, ngắn gọn, có hypothesis.",
@@ -97,6 +101,8 @@ def analyze_root_causes(aggregated: dict[str, Any], trends: list[dict[str, Any]]
             )
             if llm_result:
                 hypothesis = llm_result.get("root_cause_hypothesis") or llm_result.get("hypothesis")
+                if hypothesis:
+                    analysis_method = "llm"
 
         if not hypothesis:
             hypothesis = _heuristic_hypothesis(topic, items, source_counts)
@@ -110,6 +116,12 @@ def analyze_root_causes(aggregated: dict[str, Any], trends: list[dict[str, Any]]
                 "source_distribution": dict(source_counts.most_common()),
                 "category_distribution": dict(category_counts.most_common()),
                 "followup_count": followup_count,
+                "analysis_method": analysis_method,
+                "model": client.model if analysis_method == "llm" else None,
+                "limitations": (
+                    "Đây là giả thuyết dựa trên tương quan trong feedback; cần đối chiếu dữ liệu vận hành "
+                    "và xác nhận với đội phụ trách trước khi kết luận quan hệ nhân quả."
+                ),
             }
         )
 

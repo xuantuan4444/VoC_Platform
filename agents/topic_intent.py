@@ -90,12 +90,18 @@ def classify_topic_intent(
             intent = llm_result.get("intent")
             if intent not in set(taxonomy.get("intents") or []):
                 intent = _heuristic_intent(text, topics, sentiment_result.get("sentiment") if sentiment_result else None, taxonomy)
-            return {"feedback_id": feedback.get("feedback_id"), "topics": topics, "intent": intent}
+            return {
+                "feedback_id": feedback.get("feedback_id"), "topics": topics, "intent": intent,
+                "classification_method": "llm", "model": client.model,
+            }
 
     topics = _heuristic_topics(text, taxonomy)
     sentiment = sentiment_result.get("sentiment") if sentiment_result else None
     intent = _heuristic_intent(text, topics, sentiment, taxonomy)
-    return {"feedback_id": feedback.get("feedback_id"), "topics": topics, "intent": intent}
+    return {
+        "feedback_id": feedback.get("feedback_id"), "topics": topics, "intent": intent,
+        "classification_method": "heuristic_fallback", "model": None,
+    }
 
 
 def analyze_topics(
