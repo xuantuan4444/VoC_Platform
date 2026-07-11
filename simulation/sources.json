@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "name": "shopee",
+      "display_name": "Shopee",
+      "port": 8101,
+      "csv_path": "data/raw_sources/shopee.csv",
+      "id_column": "feedback_id",
+      "timestamp_column": "timestamp",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    },
+    {
+      "name": "tiktokshop",
+      "display_name": "TikTok Shop",
+      "port": 8102,
+      "csv_path": "data/raw_sources/tiktok.csv",
+      "id_column": "feedback_id",
+      "timestamp_column": "timestamp",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    },
+    {
+      "name": "guardian_ecom",
+      "display_name": "Guardian E-commerce",
+      "port": 8103,
+      "csv_path": "data/raw_sources/website.csv",
+      "id_column": "feedback_id",
+      "timestamp_column": "timestamp",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    },
+    {
+      "name": "chat",
+      "display_name": "Customer Chat",
+      "port": 8104,
+      "csv_path": "data/raw_sources/chat.csv",
+      "id_column": "",
+      "timestamp_column": "",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    },
+    {
+      "name": "competitor",
+      "display_name": "Competitor Reviews",
+      "port": 8105,
+      "csv_path": "data/raw_sources/competitor.csv",
+      "id_column": "",
+      "timestamp_column": "",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    },
+    {
+      "name": "threads",
+      "display_name": "Community Threads",
+      "port": 8106,
+      "csv_path": "data/raw_sources/threads.csv",
+      "id_column": "",
+      "timestamp_column": "",
+      "producer_interval_seconds": 5.0,
+      "producer_batch_size": 1,
+      "crawler_poll_seconds": 60.0,
+      "crawler_page_size": 100
+    }
+  ]
+}

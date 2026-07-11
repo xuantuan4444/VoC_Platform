@@ -1,0 +1,3 @@
+review_id,order_id,sku,review,rating,created_at
+ge_001,ord_001,sku_101,Website dễ sử dụng,5,2026-07-11T09:00:15+07:00
+ge_002,ord_002,sku_102,Thanh toán bị lỗi,1,2026-07-11T09:01:15+07:00

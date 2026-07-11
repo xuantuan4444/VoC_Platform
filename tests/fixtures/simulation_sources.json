@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {"name":"shopee","display_name":"Shopee","port":8101,"csv_path":"tests/fixtures/raw_sources/shopee.csv","id_column":"review_id","timestamp_column":"created_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2},
+    {"name":"tiktokshop","display_name":"TikTok Shop","port":8102,"csv_path":"tests/fixtures/raw_sources/tiktokshop.csv","id_column":"comment_id","timestamp_column":"posted_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2},
+    {"name":"guardian_ecom","display_name":"Guardian E-commerce","port":8103,"csv_path":"tests/fixtures/raw_sources/guardian_ecom.csv","id_column":"review_id","timestamp_column":"created_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2},
+    {"name":"chat","display_name":"Customer Chat","port":8104,"csv_path":"tests/fixtures/raw_sources/chat.csv","id_column":"message_id","timestamp_column":"sent_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2},
+    {"name":"competitor","display_name":"Competitor Reviews","port":8105,"csv_path":"tests/fixtures/raw_sources/competitor.csv","id_column":"review_id","timestamp_column":"created_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2},
+    {"name":"threads","display_name":"Community Threads","port":8106,"csv_path":"tests/fixtures/raw_sources/threads.csv","id_column":"thread_id","timestamp_column":"posted_at","producer_interval_seconds":0.1,"producer_batch_size":1,"crawler_poll_seconds":0.3,"crawler_page_size":2}
+  ]
+}
