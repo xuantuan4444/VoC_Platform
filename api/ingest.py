@@ -6,11 +6,13 @@ from typing import Any
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
 from agents.common import load_demo_feedbacks
-from graph.insight_graph import graph, run_insight_pipeline
+from graph.insight_graph import graph, run_insight_pipeline, run_pipeline_with_graph
 
 
 app = FastAPI(title="VoC Intelligence Platform API")
@@ -23,6 +25,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Serve dashboard UI
+DASHBOARD_DIR = Path(__file__).resolve().parent.parent / "dashboard"
+if DASHBOARD_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(DASHBOARD_DIR)), name="static")
+
+
+@app.get("/", response_class=HTMLResponse)
+def root() -> str:
+    index_path = DASHBOARD_DIR / "index.html"
+    if index_path.exists():
+        return index_path.read_text(encoding="utf-8")
+    return "<h1>VoC Platform API</h1><p>Dashboard not found. API available at /api/ingest</p>"
 
 
 def _extract_feedbacks(payload: Any) -> list[dict[str, Any]]:
@@ -44,27 +59,29 @@ def health() -> dict[str, str]:
 
 
 @app.post("/api/ingest")
-def ingest(payload: Any) -> dict[str, Any]:
+def ingest(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     global LATEST_RESULT
     feedbacks = _extract_feedbacks(payload)
-    result = run_insight_pipeline(feedbacks=feedbacks)
-    LATEST_RESULT = result.get("synthesis", {})
+    state = run_pipeline_with_graph(feedbacks=feedbacks)
+    LATEST_RESULT = state.get("synthesis", {})
     return {
-        "processed": len(feedbacks),
-        "errors": result.get("errors", []),
+        "processed": len(state.get("feedbacks", [])),
+        "errors": state.get("errors", []),
         "result": LATEST_RESULT,
+        "timings": state.get("timings", {}),
     }
 
 
 @app.post("/api/demo/run")
 def run_demo(limit: int | None = None) -> dict[str, Any]:
     global LATEST_RESULT
-    result = run_insight_pipeline(limit=limit)
-    LATEST_RESULT = result.get("synthesis", {})
+    state = run_pipeline_with_graph(limit=limit)
+    LATEST_RESULT = state.get("synthesis", {})
     return {
-        "processed": len(result.get("feedbacks", [])),
-        "errors": result.get("errors", []),
+        "processed": len(state.get("feedbacks", [])),
+        "errors": state.get("errors", []),
         "result": LATEST_RESULT,
+        "timings": state.get("timings", {}),
     }
 
 
@@ -72,8 +89,8 @@ def run_demo(limit: int | None = None) -> dict[str, Any]:
 def dashboard() -> dict[str, Any]:
     global LATEST_RESULT
     if LATEST_RESULT is None:
-        result = run_insight_pipeline()
-        LATEST_RESULT = result.get("synthesis", {})
+        state = run_pipeline_with_graph()
+        LATEST_RESULT = state.get("synthesis", {})
     return LATEST_RESULT
 
 

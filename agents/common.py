@@ -137,12 +137,26 @@ def load_demo_feedbacks(limit: int | None = None) -> list[dict[str, Any]]:
 
 
 def sentiment_counts(items: list[dict[str, Any]]) -> dict[str, int]:
-    counts = Counter(item.get("sentiment", "neutral") for item in items)
+    counts = Counter(item.get("overall_sentiment") or item.get("sentiment", "neutral") for item in items)
     return {
         "positive": int(counts.get("positive", 0)),
         "neutral": int(counts.get("neutral", 0)),
         "negative": int(counts.get("negative", 0)),
     }
+
+
+def topic_names(topic_result: dict[str, Any]) -> list[str]:
+    """Extract flat topic name list from structured topic output.
+
+    Handles both legacy format (list of strings) and new format (list of dicts
+    with 'topic' key).
+    """
+    topics = topic_result.get("topics") or []
+    if not topics:
+        return ["chất lượng sản phẩm"]
+    if isinstance(topics[0], str):
+        return topics
+    return [t.get("topic", "chất lượng sản phẩm") for t in topics if isinstance(t, dict)]
 
 
 def bounded_sample(items: list[Any], limit: int) -> list[Any]:

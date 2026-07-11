@@ -1,0 +1,37 @@
+[
+  {
+    "event": "Đổi đối tác vận chuyển sang GHN",
+    "date": "2026-07-07",
+    "affected_topics": ["giao hàng trễ", "đóng gói"],
+    "relevance": "high",
+    "description": "Guardian chuyển đối tác vận chuyển chính từ SPX sang GHN tại khu vực TP.HCM"
+  },
+  {
+    "event": "Triển khai hệ thống CSKH mới",
+    "date": "2026-06-20",
+    "affected_topics": ["thái độ nhân viên", "quy trình đổi trả"],
+    "relevance": "medium",
+    "description": "Nâng cấp hệ thống ticket management sang Freshdesk, nhân viên đang trong giai đoạn học việc"
+  },
+  {
+    "event": "Flash sale 7.7",
+    "date": "2026-07-07",
+    "affected_topics": ["website/app lỗi", "giao hàng trễ", "chương trình khuyến mãi"],
+    "relevance": "high",
+    "description": "Chương trình khuyến mãi lớn 7.7, lượng đơn hàng tăng 3x so với ngày thường"
+  },
+  {
+    "event": "Cập nhật app mobile v3.2",
+    "date": "2026-07-01",
+    "affected_topics": ["website/app lỗi"],
+    "relevance": "medium",
+    "description": "Release phiên bản app mới với tính năng loyalty program, có bug crash trên Android 13"
+  },
+  {
+    "event": "Thay đổi chính sách đổi trả",
+    "date": "2026-06-15",
+    "affected_topics": ["quy trình đổi trả"],
+    "relevance": "high",
+    "description": "Rút ngắn thời gian đổi trả từ 30 ngày xuống 14 ngày, áp dụng từ 15/06"
+  }
+]

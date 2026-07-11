@@ -1,0 +1,345 @@
+<mxfile host="app.diagrams.net" agent="Claude">
+  <diagram name="VoC Platform Architecture" id="voc-arch">
+    <mxGraphModel dx="674" dy="307" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#1A1A2E;" value="VoC Intelligence Platform — Kiến Trúc Hệ Thống" vertex="1">
+          <mxGeometry height="40" width="800" x="400" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=2;fontColor=#666666;" value="Multi-Agent DAG Pipeline • 16 Agents • 3 Fan-out/Fan-in • 30+ REST Endpoints • 5 Role Views" vertex="1">
+          <mxGeometry height="25" width="800" x="400" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;dashed=1;" value="" vertex="1">
+          <mxGeometry height="130" width="280" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;" value="Legend" vertex="1">
+          <mxGeometry height="22" width="280" x="30" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=10;" value="Agent / Processing Node" vertex="1">
+          <mxGeometry height="25" width="120" x="45" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=9;" value="Fan-out Point" vertex="1">
+          <mxGeometry height="22" width="120" x="45" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=10;" value="API Endpoint / Output" vertex="1">
+          <mxGeometry height="25" width="120" x="45" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=9;" value="LLM Model" vertex="1">
+          <mxGeometry height="25" width="120" x="175" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=9;" value="External Service" vertex="1">
+          <mxGeometry height="25" width="120" x="175" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontSize=9;dashed=1;" value="Statistical / Rule-based" vertex="1">
+          <mxGeometry height="22" width="120" x="175" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="src-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#424242;" value="DATA SOURCES" vertex="1">
+          <mxGeometry height="20" width="120" x="30" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="src1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="Shopee" vertex="1">
+          <mxGeometry height="40" width="70" x="50" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="src2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="Tiki" vertex="1">
+          <mxGeometry height="40" width="70" x="130" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="src3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="Lazada" vertex="1">
+          <mxGeometry height="40" width="70" x="210" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="src4" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="App/Web" vertex="1">
+          <mxGeometry height="40" width="70" x="290" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="src5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="CS Chat" vertex="1">
+          <mxGeometry height="40" width="70" x="370" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="src6" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#FAFAFA;strokeColor=#616161;fontSize=10;" value="Social Media" vertex="1">
+          <mxGeometry height="40" width="70" x="450" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="e-src1" edge="1" parent="1" source="src1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dq-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#424242;" value="PREPROCESSING" vertex="1">
+          <mxGeometry height="20" width="120" x="30" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="data_quality" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=10;verticalAlign=middle;" value="&lt;b&gt;data_quality&lt;/b&gt;&lt;br&gt;Dedup • Normalize • Spam Filter" vertex="1">
+          <mxGeometry height="50" width="200" x="280" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dq-in" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="250" />
+            </Array>
+            <mxPoint x="380" y="260" as="sourcePoint" />
+            <mxPoint x="380" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fanout1-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#E65100;" value="FAN-OUT 1" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="fanout1" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=9;fontStyle=1;" value="Data Quality → 5 Agents Song Song" vertex="1">
+          <mxGeometry height="30" width="180" x="130" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dq-fo1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="320" />
+              <mxPoint x="220" y="320" />
+            </Array>
+            <mxPoint x="380" y="310" as="sourcePoint" />
+            <mxPoint x="220" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sentiment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;sentiment&lt;/b&gt;&lt;br&gt;Aspect • Emotion (8-class)&lt;br&gt;Urgency • Competitor" vertex="1">
+          <mxGeometry height="55" width="150" x="50" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="topic_intent" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;topic_intent&lt;/b&gt;&lt;br&gt;Multi-label Topic&lt;br&gt;Intent • Emerging" vertex="1">
+          <mxGeometry height="55" width="150" x="220" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="conversation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;conversation&lt;/b&gt;&lt;br&gt;Resolution Rate&lt;br&gt;Escalation • Agent Score" vertex="1">
+          <mxGeometry height="55" width="150" x="390" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="multimodal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;multimodal&lt;/b&gt;&lt;br&gt;Image Defect Detection&lt;br&gt;OCR • Expiry Check" vertex="1">
+          <mxGeometry height="55" width="150" x="560" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="embedding" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;embedding&lt;/b&gt;&lt;br&gt;SemanticIndex&lt;br&gt;Cross-source Resolution" vertex="1">
+          <mxGeometry height="55" width="150" x="730" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-sent" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=7;" value="DeepSeek V4 Flash" vertex="1">
+          <mxGeometry height="20" width="120" x="65" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-topic" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=7;" value="Keywords + LLM" vertex="1">
+          <mxGeometry height="20" width="120" x="235" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="tech-emb" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=7;" value="MiniLM-L12-v2" vertex="1">
+          <mxGeometry height="20" width="120" x="745" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin1-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#2E7D32;" value="FAN-IN 1" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin1" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=9;fontStyle=1;rotation=180;" value="sentiment + topic_intent → Aggregation" vertex="1">
+          <mxGeometry height="30" width="200" x="130" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s-fanin" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="125" y="460" />
+              <mxPoint x="200" y="460" />
+            </Array>
+            <mxPoint x="125" y="435" as="sourcePoint" />
+            <mxPoint x="200" y="485" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-t-fanin" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="460" />
+              <mxPoint x="260" y="460" />
+            </Array>
+            <mxPoint x="295" y="435" as="sourcePoint" />
+            <mxPoint x="260" y="485" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aggregation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;aggregation&lt;/b&gt;&lt;br&gt;Annotate Feedbacks • Group by Brand/Source/Category/Topic/Intent&lt;br&gt;Build Action Queue (prioritized) • Summary Statistics" vertex="1">
+          <mxGeometry height="55" width="280" x="240" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fanin-agg" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="522" />
+              <mxPoint x="380" y="522" />
+            </Array>
+            <mxPoint x="230" y="515" as="sourcePoint" />
+            <mxPoint x="380" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="trend-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#424242;" value="STATISTICAL" vertex="1">
+          <mxGeometry height="20" width="120" x="30" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="trend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontSize=9;verticalAlign=middle;dashed=1;" value="&lt;b&gt;trend&lt;/b&gt;&lt;br&gt;Time-series Decomposition&lt;br&gt;Z-score • Spike/Rising/Declining/Stable&lt;br&gt;Forecast 7-day" vertex="1">
+          <mxGeometry height="60" width="200" x="280" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e-agg-trend" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="585" as="sourcePoint" />
+            <mxPoint x="380" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fanout2-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#E65100;" value="FAN-OUT 2" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="fanout2" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=9;fontStyle=1;" value="Trend → Root Cause + Benchmark" vertex="1">
+          <mxGeometry height="30" width="200" x="280" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="e-trend-fo2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="660" as="sourcePoint" />
+            <mxPoint x="380" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="root_cause" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;root_cause&lt;/b&gt;&lt;br&gt;Evidence Triangulation&lt;br&gt;Keyword Convergence&lt;br&gt;Confidence Scoring (Z-score based)&lt;br&gt;Resolution Mapping" vertex="1">
+          <mxGeometry height="70" width="190" x="100" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="benchmark" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;benchmark&lt;/b&gt;&lt;br&gt;Guardian vs Hasaki vs Watsons&lt;br&gt;Welch&#39;s t-test • Cohen&#39;s d&lt;br&gt;Significance Analysis" vertex="1">
+          <mxGeometry height="70" width="190" x="400" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="stat-rc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontSize=7;dashed=1;" value="Statistical + LLM Reasoning" vertex="1">
+          <mxGeometry height="18" width="150" x="120" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="stat-bm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontSize=7;dashed=1;" value="Welch&#39;s t-test • Cohen&#39;s d" vertex="1">
+          <mxGeometry height="18" width="140" x="430" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin2-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#2E7D32;" value="FAN-IN 2" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin2" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=9;fontStyle=1;rotation=180;horizontal=0;textDirection=vertical-lr;verticalAlign=middle;" value="root_cause + benchmark → Alerting" vertex="1">
+          <mxGeometry height="30" width="200" x="280" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="alerting" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;alerting&lt;/b&gt; — Multi-Rule Engine + State Machine&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;font style=&quot;font-size:8px&quot;&gt;R1: Statistical Spike (z&gt;3) | R2: Threshold Breach (neg&gt;60%) | R3: New Topic Emergence&lt;br&gt;R4: Escalation Pattern | R5: Competitor Gap | R6: Urgency Cluster&lt;br&gt;State: CREATED→DEDUPED→ACTIVE→ACK→IN_PROGRESS→RESOLVED&lt;br&gt;Severity: critical/high/medium/low | Route: customer_service / operations&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="560" x="100" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fanin2-alert" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="875" as="sourcePoint" />
+            <mxPoint x="380" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fanout3-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#E65100;" value="FAN-OUT 3" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="fanout3" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=9;fontStyle=1;" value="Alerting → Competitive Intel + Response Suggester" vertex="1">
+          <mxGeometry height="30" width="280" x="240" y="995" as="geometry" />
+        </mxCell>
+        <mxCell id="e-alert-fo3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="975" as="sourcePoint" />
+            <mxPoint x="380" y="995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="competitive" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;competitive_intel&lt;/b&gt;&lt;br&gt;LLM Executive Narrative&lt;br&gt;Strategic Recommendations" vertex="1">
+          <mxGeometry height="55" width="180" x="150" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="response_suggester" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=middle;" value="&lt;b&gt;response_suggester&lt;/b&gt;&lt;br&gt;AI Response Templates&lt;br&gt;CS Auto-reply" vertex="1">
+          <mxGeometry height="55" width="180" x="430" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-comp" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=7;" value="DeepSeek V4 Pro" vertex="1">
+          <mxGeometry height="20" width="130" x="175" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin3-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#2E7D32;" value="FAN-IN 3" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="fanin3" parent="1" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=9;fontStyle=1;rotation=180;" value="competitive_intel + response_suggester → Synthesis" vertex="1">
+          <mxGeometry height="30" width="280" x="240" y="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="synthesis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=#0D1642;fontSize=9;verticalAlign=middle;fontColor=#FFFFFF;" value="&lt;b&gt;synthesis&lt;/b&gt; — Final Orchestration&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;font style=&quot;font-size:8px&quot;&gt;KPIs • Executive Summary (LLM) • Unified dashboard_data&lt;br&gt;5 Role Views: Customer Service | Commercial | Marketing | E-commerce | Leadership&lt;br&gt;Alerts • Trends • Root Causes • Benchmarks • Competitive Narrative&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="500" x="130" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fanin3-syn" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#616161;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="1165" as="sourcePoint" />
+            <mxPoint x="380" y="1180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="output-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#424242;" value="OUTPUTS" vertex="1">
+          <mxGeometry height="20" width="100" x="30" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="role-cs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=8;verticalAlign=middle;" value="&lt;b&gt;Customer Service&lt;/b&gt;&lt;br&gt;Action Queue&lt;br&gt;Root Causes&lt;br&gt;Active Alerts&lt;br&gt;Response Templates" vertex="1">
+          <mxGeometry height="75" width="130" x="50" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="role-com" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=8;verticalAlign=middle;" value="&lt;b&gt;Commercial&lt;/b&gt;&lt;br&gt;Benchmark&lt;br&gt;Sentiment by Category&lt;br&gt;Significance Summary" vertex="1">
+          <mxGeometry height="75" width="130" x="195" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="role-mkt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=8;verticalAlign=middle;" value="&lt;b&gt;Marketing&lt;/b&gt;&lt;br&gt;Trends&lt;br&gt;Topic Summary&lt;br&gt;Emerging Topics" vertex="1">
+          <mxGeometry height="75" width="130" x="340" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="role-ec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=8;verticalAlign=middle;" value="&lt;b&gt;E-commerce&lt;/b&gt;&lt;br&gt;E-com Issues&lt;br&gt;Source Breakdown&lt;br&gt;Product Quality (Images)" vertex="1">
+          <mxGeometry height="75" width="130" x="485" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="role-ld" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=8;verticalAlign=middle;" value="&lt;b&gt;Leadership&lt;/b&gt;&lt;br&gt;Executive Summary&lt;br&gt;KPIs&lt;br&gt;Critical Alerts&lt;br&gt;Strategic Recs" vertex="1">
+          <mxGeometry height="75" width="130" x="630" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="e-syn-roles" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="1255" as="sourcePoint" />
+            <mxPoint x="380" y="1315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#424242;" value="REST API LAYER" vertex="1">
+          <mxGeometry height="20" width="120" x="850" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="api-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;dashed=0;" value="" vertex="1">
+          <mxGeometry height="1060" width="330" x="850" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#37474F;" value="&lt;b&gt;FastAPI v2.0.0&lt;/b&gt; — 30+ Endpoints" vertex="1">
+          <mxGeometry height="25" width="330" x="850" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="api-core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Core Pipeline&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;POST /api/ingest&lt;br&gt;POST /api/v1/analyze (sync+async)&lt;br&gt;GET /api/v1/analyze/status/{job_id}&lt;br&gt;POST /api/demo/run&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="300" x="865" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="api-dash" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Dashboards&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;GET /api/dashboard (full)&lt;br&gt;GET /api/v1/dashboard/{role} (5 roles)&lt;br&gt;GET /api/v1/dashboard/summary (KPIs)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="865" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="api-alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Alerts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;GET /api/v1/alerts (filterable)&lt;br&gt;GET|POST /api/v1/alerts/{id} (state machine)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="300" x="865" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="api-analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Analytics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;GET /api/v1/benchmark + drilldown/{category}&lt;br&gt;GET /api/v1/trends&lt;br&gt;GET /api/v1/root-causes + /{topic}&lt;br&gt;POST /api/v1/search (semantic)&lt;br&gt;GET /api/v1/similar/{feedback_id}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="865" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="api-data" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Data Management&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;GET /api/v1/feedbacks (paginated)&lt;br&gt;GET /api/v1/feedbacks/{id}&lt;br&gt;POST /api/v1/human-label + queue&lt;br&gt;GET|POST /api/v1/taxonomy + /emerging&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="300" x="865" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="api-meta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Monitoring&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;GET /health&lt;br&gt;GET /api/v1/agent-performance&lt;br&gt;WebSocket /api/v1/ws (real-time)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="300" x="865" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="runner-info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Pipeline Runners&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;&lt;b&gt;Primary:&lt;/b&gt; run_pipeline_with_graph()&lt;br&gt;→ LangGraph DAG (parallel fan-out/fan-in)&lt;br&gt;&lt;b&gt;Fallback:&lt;/b&gt; run_insight_pipeline()&lt;br&gt;→ Sequential execution (no LangGraph)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="65" width="300" x="865" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="tech-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#37474F;" value="&lt;b&gt;Technology Stack&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="865" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="tech-stack" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;font style=&quot;font-size:8px&quot;&gt;&lt;b&gt;LLM:&lt;/b&gt; DeepSeek V4 Flash (classification) + V4 Pro (reasoning)&lt;br&gt;&lt;b&gt;Embedding:&lt;/b&gt; sentence-transformers (MiniLM-L12-v2)&lt;br&gt;&lt;b&gt;Orchestration:&lt;/b&gt; LangGraph StateGraph DAG&lt;br&gt;&lt;b&gt;API:&lt;/b&gt; FastAPI + Pydantic v2 + WebSocket&lt;br&gt;&lt;b&gt;Statistical:&lt;/b&gt; NumPy, SciPy, Welch&#39;s t-test, Cohen&#39;s d&lt;br&gt;&lt;b&gt;Fallback:&lt;/b&gt; TF-IDF + Cosine Similarity (no GPU)&lt;br&gt;&lt;b&gt;Storage:&lt;/b&gt; pgvector (prod) / NumPy in-memory (dev)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="300" x="865" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-summary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=9;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Data Flow Summary&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;1. Raw feedbacks → Data Quality (dedup + normalize)&lt;br&gt;2. Fan-out: 5 parallel analyses (sentiment, topic, ...)&lt;br&gt;3. Fan-in: Aggregation joins all enriched data&lt;br&gt;4. Trend detection on time-series data&lt;br&gt;5. Fan-out: Root cause + Benchmark (parallel)&lt;br&gt;6. Fan-in: Multi-rule Alert Engine&lt;br&gt;7. Fan-out: Competitive Intel + Response Suggester&lt;br&gt;8. Fan-in: Synthesis → Dashboard + 5 Role Views&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="300" x="865" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="version" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=9;fontStyle=2;fontColor=#999999;" value="Pipeline v2.0.0 | All 5x call sites → run_pipeline_with_graph() | Z-score thresholds | Competitor detection" vertex="1">
+          <mxGeometry height="20" width="300" x="865" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="e-emb-cross" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9E9E9E;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="410" />
+              <mxPoint x="830" y="1218" />
+              <mxPoint x="630" y="1218" />
+            </Array>
+            <mxPoint x="805" y="410" as="sourcePoint" />
+            <mxPoint x="630" y="1218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-emb-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=7;fontColor=#9E9E9E;fontStyle=2;" value="cross_source_groups" vertex="1">
+          <mxGeometry height="14" width="80" x="810" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e-conv-cross" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9E9E9E;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="465" y="470" />
+              <mxPoint x="820" y="470" />
+              <mxPoint x="820" y="1180" />
+              <mxPoint x="500" y="1180" />
+            </Array>
+            <mxPoint x="465" y="435" as="sourcePoint" />
+            <mxPoint x="500" y="1180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FTc4C0wfBUutnU4KHMDa-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="80" width="120" x="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FTc4C0wfBUutnU4KHMDa-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="80" width="120" x="130" y="235" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

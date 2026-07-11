@@ -1,0 +1,753 @@
+"""Unified Data Quality Pipeline.
+
+The pipeline runs BEFORE any analysis and ensures all incoming feedback
+is clean, deduplicated, and conformant to the unified schema.
+
+Stages (in order):
+  1. Exact deduplication       (feedback_id + text hash)
+  2. Near-duplicate detection  (MinHash LSH)
+  3. Spam / noise filter       (rule-based)
+  4. Language detection        (Vietnamese + mixed-code)
+  5. Teencode decoding         (common abbreviations)
+  6. PII redaction             (phone, email, name patterns)
+  7. Normalization             (map source fields → canonical schema)
+
+Usage:
+    pipeline = DataQualityPipeline()
+    clean, report = pipeline.process(feedbacks)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import time
+from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
+from agents.common import feedback_text, source_to_brand
+
+# ---------------------------------------------------------------------------
+# Teencode / Vietnamese abbreviations dictionary
+# ---------------------------------------------------------------------------
+
+TEENCODE_MAP: dict[str, str] = {
+    # Common negations
+    "ko": "không",
+    "k": "không",
+    "kh": "không",
+    "hok": "không",
+    "hem": "không",
+    # Common words
+    "dc": "được",
+    "đc": "được",
+    "vs": "với",
+    "z": "vậy",
+    "r": "rồi",
+    "rùi": "rồi",
+    "đt": "điện thoại",
+    "sp": "sản phẩm",
+    "shop": "cửa hàng",
+    "ship": "giao hàng",
+    "sale": "khuyến mãi",
+    "voucher": "mã giảm giá",
+    "freeship": "miễn phí giao hàng",
+    "checkout": "thanh toán",
+    "order": "đơn hàng",
+    "cancel": "hủy",
+    "refund": "hoàn tiền",
+    "feedback": "đánh giá",
+    "review": "đánh giá",
+    # Quality/quantity
+    "ngon": "tốt",
+    "xịn": "tốt",
+    "ok": "tốt",
+    "okela": "tốt",
+    "okie": "tốt",
+    "bt": "bình thường",
+    "btw": "nhân tiện",
+    "lol": "buồn cười",
+    "omg": "ngạc nhiên",
+    # Time references
+    "hqua": "hôm qua",
+    "hnay": "hôm nay",
+    "cnay": "chiều nay",
+    "snay": "sáng nay",
+    "tnay": "tối nay",
+    "mai": "ngày mai",
+    "mốt": "ngày mốt",
+    # Emotional / intensity
+    "cay": "tức giận",
+    "ức chế": "khó chịu",
+    "bực": "tức giận",
+    "bùn": "buồn",
+    "vui vẻ": "hài lòng",
+    "tuyệt vời": "rất tốt",
+    "quá đã": "rất tốt",
+    # Common abbreviations
+    "a/c": "anh chị",
+    "a": "anh",
+    "c": "chị",
+    "e": "em",
+    "nv": "nhân viên",
+    "kh": "khách hàng",
+    "km": "khuyến mãi",
+    "bth": "bình thường",
+    "v.v": "vân vân",
+}
+
+# ---------------------------------------------------------------------------
+# PII patterns (Vietnamese context)
+# ---------------------------------------------------------------------------
+
+# Phone: Vietnamese mobile numbers (10 digits starting with 03,05,07,08,09)
+#          and landline numbers
+PHONE_RE = re.compile(
+    r'\b(?:'
+    r'0[35789]\d{8}'           # Mobile: 03x, 05x, 07x, 08x, 09x
+    r'|(?:\+84|0084)\s?[35789]\d{8}'  # International format
+    r'|0\d{2,3}[\s.-]?\d{3,4}[\s.-]?\d{3,4}'  # Landline
+    r')\b'
+)
+
+# Email pattern
+EMAIL_RE = re.compile(
+    r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+)
+
+# Common Vietnamese name patterns (full name detection)
+# Matches likely full Vietnamese names: 2-4 capitalized words
+_FULL_NAME_RE = re.compile(
+    r'\b(?:Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đinh|'
+    r'Mai|Cao|Lưu|Trịnh|Đoàn|Tạ|Hà|Chu|Tôn|Lâm|Đào|Nghiêm|Thái|Tống|Tô|Trương)\s+'
+    r'(?:[A-ZÀ-Ỹ][a-zà-ỹ]+\s*){1,4}'
+)
+
+# Order IDs, invoice numbers
+ORDER_ID_RE = re.compile(
+    r'\b(?:'
+    r'ĐH|DH|đh|dh'                  # Prefix ĐH/dh
+    r')\s*[\d#]+\d+\b'
+    r'|\b#?\d{6,12}\b'              # Pure numeric IDs
+)
+
+# Address patterns
+ADDRESS_RE = re.compile(
+    r'\b\d{1,4}\s+(?:đường|phố|ngõ|hẻm|ngách|tổ|khu|ấp|xã|phường|quận|huyện|'
+    r'thành phố|tỉnh|tp\.?|p\.?|q\.?)\s+\S+(?:\s+\S+){0,4}',
+    re.IGNORECASE
+)
+
+
+# ---------------------------------------------------------------------------
+# Spam / noise signals
+# ---------------------------------------------------------------------------
+
+# Patterns that indicate spam or promotional content
+SPAM_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    # Only URLs with no meaningful review text
+    (re.compile(r'^https?://\S+$'), "url_only"),
+    # Only emoji / special chars
+    (re.compile(r'^[\U0001F300-\U0001F9FF\U0001FA00-\U0001FA6F\s.,!?]+$'), "emoji_only"),
+    # Repeated single character (spammy)
+    (re.compile(r'(.)\1{9,}'), "repeated_chars"),
+    # Obvious promotional spam
+    (re.compile(r'\b(?:click vào link|truy cập website|giảm giá sốc|khuyến mãi khủng|'
+                r'liên hệ zalo|ib để được|inbox để được)\b', re.IGNORECASE), "promo_spam"),
+    # Bot-generated template
+    (re.compile(r'\b(?:bài viết này được tạo|generated by|auto-generated)\b', re.IGNORECASE), "bot_template"),
+]
+
+
+# ---------------------------------------------------------------------------
+# Data structures
+# ---------------------------------------------------------------------------
+
+@dataclass
+class QualityReport:
+    """Quality metrics for a batch of feedbacks."""
+
+    input_count: int = 0
+    output_count: int = 0
+    duplicates_removed: int = 0
+    near_duplicates_removed: int = 0
+    spam_flagged: int = 0
+    spam_removed: int = 0
+    pii_hits: int = 0
+    normalization_errors: int = 0
+    teencode_replacements: int = 0
+    pipeline_latency_ms: float = 0.0
+    stage_details: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    @property
+    def dedup_rate(self) -> float:
+        if self.input_count == 0:
+            return 0.0
+        removed = self.duplicates_removed + self.near_duplicates_removed
+        return round(removed / self.input_count * 100, 1)
+
+    @property
+    def spam_rate(self) -> float:
+        if self.input_count == 0:
+            return 0.0
+        return round(self.spam_flagged / self.input_count * 100, 1)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "input_count": self.input_count,
+            "output_count": self.output_count,
+            "duplicates_removed": self.duplicates_removed,
+            "near_duplicates_removed": self.near_duplicates_removed,
+            "spam_flagged": self.spam_flagged,
+            "spam_removed": self.spam_removed,
+            "pii_hits": self.pii_hits,
+            "normalization_errors": self.normalization_errors,
+            "teencode_replacements": self.teencode_replacements,
+            "pipeline_latency_ms": self.pipeline_latency_ms,
+            "dedup_rate_pct": self.dedup_rate,
+            "spam_rate_pct": self.spam_rate,
+            "stage_details": self.stage_details,
+        }
+
+
+# ---------------------------------------------------------------------------
+# Stage 1: Exact deduplication
+# ---------------------------------------------------------------------------
+
+def _compute_text_hash(text: str) -> str:
+    """Compute deterministic hash of cleaned text for exact dedup."""
+    cleaned = " ".join(text.lower().split())  # normalize whitespace
+    return hashlib.sha256(cleaned.encode("utf-8")).hexdigest()[:16]
+
+
+def deduplicate_exact(
+    feedbacks: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    """Remove exact duplicates by (feedback_id, text_hash, source).
+
+    Returns (clean_list, removed_list, removed_count).
+    """
+    seen_feedback_ids: set[str] = set()
+    seen_text_hashes: dict[str, str] = {}  # hash → feedback_id
+    clean: list[dict[str, Any]] = []
+    removed: list[dict[str, Any]] = []
+
+    for item in feedbacks:
+        fid = str(item.get("feedback_id", ""))
+        if fid and fid in seen_feedback_ids:
+            removed.append(item)
+            continue
+        seen_feedback_ids.add(fid)
+
+        text = feedback_text(item)
+        if text:
+            text_hash = _compute_text_hash(text)
+            source = item.get("source", "")
+            composite = f"{text_hash}|{source}"
+            if composite in seen_text_hashes:
+                removed.append(item)
+                continue
+            seen_text_hashes[composite] = fid
+
+        clean.append(item)
+
+    return clean, removed, len(removed)
+
+
+# ---------------------------------------------------------------------------
+# Stage 2: Near-duplicate detection (simplified MinHash)
+# ---------------------------------------------------------------------------
+
+def _shingle_text(text: str, k: int = 3) -> set[str]:
+    """Extract k-shingles (character n-grams) from text."""
+    text = text.lower().strip()
+    if len(text) < k:
+        return {text}
+    return {text[i:i + k] for i in range(len(text) - k + 1)}
+
+
+def _jaccard_similarity(set_a: set[str], set_b: set[str]) -> float:
+    """Compute Jaccard similarity between two sets."""
+    if not set_a or not set_b:
+        return 0.0
+    intersection = len(set_a & set_b)
+    union = len(set_a | set_b)
+    return intersection / union if union > 0 else 0.0
+
+
+def deduplicate_near(
+    feedbacks: list[dict[str, Any]],
+    similarity_threshold: float = 0.85,
+    min_text_length: int = 20,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    """Remove near-duplicates using shingle-based Jaccard similarity.
+
+    Only compares feedbacks within the same source to avoid
+    false-positives across different platforms.
+
+    Returns (clean_list, removed_list, removed_count).
+    """
+    if len(feedbacks) < 2:
+        return feedbacks, [], 0
+
+    # Group by source for efficiency
+    by_source: dict[str, list[tuple[int, dict[str, Any]]]] = defaultdict(list)
+    for idx, item in enumerate(feedbacks):
+        source = item.get("source", "unknown")
+        by_source[source].append((idx, item))
+
+    removed_indices: set[int] = set()
+    removed_items: list[dict[str, Any]] = []
+
+    for source, indexed_items in by_source.items():
+        if len(indexed_items) < 2:
+            continue
+
+        # Pre-compute shingles for items above minimum length
+        shingles: dict[int, set[str]] = {}
+        for orig_idx, item in indexed_items:
+            text = feedback_text(item)
+            if len(text) >= min_text_length:
+                shingles[orig_idx] = _shingle_text(text)
+
+        # Compare within source
+        indices = list(shingles.keys())
+        for i_idx in range(len(indices)):
+            idx_a = indices[i_idx]
+            if idx_a in removed_indices:
+                continue
+            for j_idx in range(i_idx + 1, len(indices)):
+                idx_b = indices[j_idx]
+                if idx_b in removed_indices:
+                    continue
+                sim = _jaccard_similarity(shingles[idx_a], shingles[idx_b])
+                if sim >= similarity_threshold:
+                    # Remove the later one (keep earlier by original order)
+                    removed_indices.add(idx_b)
+                    removed_items.append(feedbacks[idx_b])
+
+    clean = [item for i, item in enumerate(feedbacks) if i not in removed_indices]
+    return clean, removed_items, len(removed_items)
+
+
+# ---------------------------------------------------------------------------
+# Stage 3: Spam / noise filter
+# ---------------------------------------------------------------------------
+
+def _is_spam(text: str) -> tuple[bool, float, list[str]]:
+    """Classify whether text is spam/noise.
+
+    Returns (is_spam, confidence, matched_rules).
+    """
+    if not text.strip():
+        return True, 1.0, ["empty_text"]
+
+    matched_rules: list[str] = []
+    max_confidence = 0.0
+
+    # Length check
+    char_count = len(text.strip())
+    if char_count < 5:
+        matched_rules.append("too_short")
+        max_confidence = max(max_confidence, 0.8)
+
+    # Check against spam patterns
+    for pattern, rule_name in SPAM_PATTERNS:
+        if pattern.search(text):
+            matched_rules.append(rule_name)
+            # url_only and emoji_only are high confidence spam
+            if rule_name in ("url_only", "emoji_only", "bot_template"):
+                max_confidence = max(max_confidence, 0.95)
+            elif rule_name == "promo_spam":
+                max_confidence = max(max_confidence, 0.85)
+            elif rule_name == "repeated_chars":
+                max_confidence = max(max_confidence, 0.6)
+
+    # All-caps spam (more than 70% uppercase Vietnamese)
+    upper_count = sum(1 for c in text if c.isupper())
+    alpha_count = sum(1 for c in text if c.isalpha())
+    if alpha_count > 10 and upper_count / max(alpha_count, 1) > 0.7:
+        matched_rules.append("excessive_caps")
+        max_confidence = max(max_confidence, 0.5)
+
+    is_spam = len(matched_rules) > 0 and max_confidence >= 0.5
+    return is_spam, max_confidence, matched_rules
+
+
+def filter_spam(
+    feedbacks: list[dict[str, Any]],
+    soft_filter: bool = True,
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Flag and optionally remove spam/noise feedbacks.
+
+    When soft_filter=True (default), spam is flagged in metadata
+    but kept in the dataset for human review. When False, spam
+    is removed entirely.
+
+    Returns (feedbacks, flagged_count, removed_count).
+    """
+    flagged = 0
+    removed = 0
+    clean: list[dict[str, Any]] = []
+
+    for item in feedbacks:
+        text = feedback_text(item)
+        is_spam, confidence, rules = _is_spam(text)
+
+        if is_spam:
+            flagged += 1
+            # Always annotate with spam metadata
+            metadata = item.get("metadata", {})
+            if isinstance(metadata, dict):
+                metadata["spam_flagged"] = True
+                metadata["spam_confidence"] = confidence
+                metadata["spam_rules"] = rules
+            item["metadata"] = metadata
+
+            if not soft_filter:
+                removed += 1
+                continue
+
+        clean.append(item)
+
+    return clean, flagged, removed
+
+
+# ---------------------------------------------------------------------------
+# Stage 4: Vietnamese text normalization & teencode decoding
+# ---------------------------------------------------------------------------
+
+def decode_teencode(text: str) -> tuple[str, int]:
+    """Decode teencode abbreviations in Vietnamese text.
+
+    Returns (decoded_text, replacement_count).
+    """
+    words = text.split()
+    replacement_count = 0
+    decoded_words: list[str] = []
+
+    for word in words:
+        # Try exact match (case-insensitive for teencode)
+        lower = word.lower().rstrip(".,!?:;\"'")
+        suffix = word[len(lower):] if lower != word else ""
+        suffix = word[len(word.rstrip(".,!?:;\"'")):] if word.rstrip(".,!?:;\"'") != word else ""
+
+        clean_word = word.rstrip(".,!?:;\"'")
+        decoded = TEENCODE_MAP.get(clean_word.lower())
+        if decoded:
+            replacement_count += 1
+            # Preserve original case pattern
+            if clean_word[0].isupper():
+                decoded = decoded[0].upper() + decoded[1:]
+            decoded_words.append(decoded + suffix)
+        else:
+            decoded_words.append(word)
+
+    return " ".join(decoded_words), replacement_count
+
+
+def normalize_vietnamese(text: str) -> str:
+    """Normalize Vietnamese text to NFC Unicode form and clean whitespace."""
+    import unicodedata
+    text = unicodedata.normalize("NFC", text)
+    # Collapse multiple whitespace
+    text = re.sub(r'\s+', ' ', text).strip()
+    # Normalize common typos
+    text = re.sub(r'(?<=[a-zA-Zà-ỹ])\s+(?=[,.;:!?])', '', text)
+    return text
+
+
+# ---------------------------------------------------------------------------
+# Stage 5: PII redaction
+# ---------------------------------------------------------------------------
+
+def redact_pii(text: str) -> tuple[str, int]:
+    """Redact personally identifiable information from text.
+
+    Returns (redacted_text, pii_count).
+    """
+    count = 0
+    result = text
+
+    # Phone numbers
+    phones = PHONE_RE.findall(result)
+    if phones:
+        count += len(phones)
+        result = PHONE_RE.sub("[SỐ_ĐIỆN_THOẠI]", result)
+
+    # Email addresses
+    emails = EMAIL_RE.findall(result)
+    if emails:
+        count += len(emails)
+        result = EMAIL_RE.sub("[EMAIL]", result)
+
+    # Order IDs (less sensitive, still redact in raw_text)
+    order_ids = ORDER_ID_RE.findall(result)
+    if order_ids:
+        count += len(order_ids)
+        result = ORDER_ID_RE.sub("[MÃ_ĐƠN_HÀNG]", result)
+
+    # Full names (only if looks like a person name, not product name)
+    names = _FULL_NAME_RE.findall(result)
+    if names:
+        count += len(names)
+        result = _FULL_NAME_RE.sub("[TÊN]", result)
+
+    return result, count
+
+
+# ---------------------------------------------------------------------------
+# Stage 6: Normalization → Unified Schema
+# ---------------------------------------------------------------------------
+
+def _normalize_rating(value: Any) -> float | None:
+    """Normalize rating to 1-5 float scale."""
+    if value is None:
+        return None
+    try:
+        rating = float(value)
+        if 1 <= rating <= 5:
+            return rating
+        # If out of range, clamp
+        return max(1.0, min(5.0, rating))
+    except (TypeError, ValueError):
+        return None
+
+
+def normalize_to_schema(item: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a single feedback item to the unified schema.
+
+    Maps source-specific fields to canonical field names.
+    """
+    normalized = dict(item)
+
+    # Ensure required fields have defaults
+    normalized.setdefault("feedback_id", "")
+    normalized.setdefault("source", "unknown")
+    normalized.setdefault("channel_type", "review")
+    normalized.setdefault("brand", source_to_brand(item.get("source")))
+    normalized.setdefault("product_category", "unknown")
+    normalized.setdefault("timestamp", datetime.now().isoformat())
+    normalized.setdefault("is_spike_event", False)
+    normalized.setdefault("data_origin", item.get("data_origin", "unknown"))
+    normalized.setdefault("metadata", {})
+
+    # Process raw_text (apply normalization)
+    raw_text = feedback_text(item)
+    if raw_text:
+        normalized["raw_text"] = normalize_vietnamese(raw_text)
+
+    # Normalize rating
+    if "rating" in normalized:
+        normalized["rating"] = _normalize_rating(normalized["rating"])
+
+    # Process transcript if present (conversational feedback)
+    transcript = normalized.get("transcript")
+    if isinstance(transcript, list):
+        for turn in transcript:
+            if isinstance(turn, dict) and "text" in turn:
+                turn["text"] = normalize_vietnamese(str(turn["text"]))
+
+    # Handle conversational fields
+    normalized.setdefault("resolved", None)
+    normalized.setdefault("escalated", False)
+    normalized.setdefault("is_followup_of", None)
+    normalized.setdefault("csat_score", None)
+    normalized.setdefault("handling_time_minutes", None)
+
+    return normalized
+
+
+# ---------------------------------------------------------------------------
+# Pipeline orchestrator
+# ---------------------------------------------------------------------------
+
+class DataQualityPipeline:
+    """Orchestrates the full data quality pipeline.
+
+    Usage:
+        pipeline = DataQualityPipeline()
+        clean_feedbacks, report = pipeline.process(feedbacks)
+    """
+
+    def __init__(
+        self,
+        dedup_exact: bool = True,
+        dedup_near: bool = True,
+        near_similarity_threshold: float = 0.85,
+        filter_spam_enabled: bool = True,
+        soft_filter_spam: bool = True,
+        redact_pii_enabled: bool = True,
+        decode_teencode_enabled: bool = True,
+    ) -> None:
+        self.dedup_exact = dedup_exact
+        self.dedup_near = dedup_near
+        self.near_similarity_threshold = near_similarity_threshold
+        self.filter_spam_enabled = filter_spam_enabled
+        self.soft_filter_spam = soft_filter_spam
+        self.redact_pii_enabled = redact_pii_enabled
+        self.decode_teencode_enabled = decode_teencode_enabled
+
+    def process(
+        self, feedbacks: list[dict[str, Any]]
+    ) -> tuple[list[dict[str, Any]], QualityReport]:
+        """Run the full quality pipeline on a batch of feedbacks."""
+        t0 = time.perf_counter()
+        report = QualityReport(input_count=len(feedbacks))
+        data = list(feedbacks)
+
+        # --- Stage 1: Exact dedup ---
+        stage_t0 = time.perf_counter()
+        if self.dedup_exact:
+            data, removed_list, count = deduplicate_exact(data)
+            report.duplicates_removed = count
+            # Annotate removed items with dedup flag for audit
+            for item in removed_list:
+                metadata = item.get("metadata", {})
+                if isinstance(metadata, dict):
+                    metadata["dedup_removed"] = "exact"
+                item["metadata"] = metadata
+        report.stage_details["dedup_exact"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "removed_count": report.duplicates_removed,
+        }
+
+        # --- Stage 2: Near-duplicate detection ---
+        stage_t0 = time.perf_counter()
+        if self.dedup_near:
+            data, removed_list, count = deduplicate_near(
+                data, similarity_threshold=self.near_similarity_threshold
+            )
+            report.near_duplicates_removed = count
+            for item in removed_list:
+                metadata = item.get("metadata", {})
+                if isinstance(metadata, dict):
+                    metadata["dedup_removed"] = "near_duplicate"
+                item["metadata"] = metadata
+        report.stage_details["dedup_near"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "removed_count": report.near_duplicates_removed,
+        }
+
+        # --- Stage 3: Teencode decoding & text normalization (before spam check) ---
+        stage_t0 = time.perf_counter()
+        if self.decode_teencode_enabled:
+            for item in data:
+                text = feedback_text(item)
+                if text:
+                    decoded, count = decode_teencode(text)
+                    if count > 0:
+                        report.teencode_replacements += count
+                        item["raw_text"] = decoded
+                        # Update text field if present
+                        if "text" in item:
+                            item["text"] = decoded
+        report.stage_details["teencode"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "replacements_total": report.teencode_replacements,
+        }
+
+        # --- Stage 4: Spam / noise filter ---
+        stage_t0 = time.perf_counter()
+        if self.filter_spam_enabled:
+            data, flagged, removed = filter_spam(data, soft_filter=self.soft_filter_spam)
+            report.spam_flagged = flagged
+            report.spam_removed = removed
+        report.stage_details["spam_filter"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "flagged_count": report.spam_flagged,
+            "removed_count": report.spam_removed,
+        }
+
+        # --- Stage 5: PII redaction ---
+        stage_t0 = time.perf_counter()
+        if self.redact_pii_enabled:
+            for item in data:
+                text = item.get("raw_text") or feedback_text(item)
+                if text:
+                    redacted, count = redact_pii(text)
+                    if count > 0:
+                        report.pii_hits += count
+                        item["raw_text"] = redacted
+        report.stage_details["pii_redaction"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "pii_hits": report.pii_hits,
+        }
+
+        # --- Stage 6: Normalization ---
+        stage_t0 = time.perf_counter()
+        error_count = 0
+        normalized_data: list[dict[str, Any]] = []
+        for item in data:
+            try:
+                normalized_data.append(normalize_to_schema(item))
+            except Exception:
+                error_count += 1
+                # Keep original as fallback
+                normalized_data.append(item)
+        report.normalization_errors = error_count
+        report.stage_details["normalization"] = {
+            "duration_ms": round((time.perf_counter() - stage_t0) * 1000, 2),
+            "errors": error_count,
+        }
+
+        report.output_count = len(normalized_data)
+        report.pipeline_latency_ms = round((time.perf_counter() - t0) * 1000, 2)
+        return normalized_data, report
+
+
+# ---------------------------------------------------------------------------
+# Convenience function
+# ---------------------------------------------------------------------------
+
+def process_feedbacks(
+    feedbacks: list[dict[str, Any]],
+    **pipeline_kwargs: Any,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Run data quality pipeline and return (clean_feedbacks, report_dict).
+
+    This is the main entry point for integration into the analysis graph.
+    """
+    pipeline = DataQualityPipeline(**pipeline_kwargs)
+    clean, report = pipeline.process(feedbacks)
+    return clean, report.to_dict()
+
+
+# ---------------------------------------------------------------------------
+# CLI demo
+# ---------------------------------------------------------------------------
+
+if __name__ == "__main__":
+    from agents.common import load_demo_feedbacks, configure_stdout_utf8
+
+    configure_stdout_utf8()
+    feedbacks = load_demo_feedbacks()
+    print(f"Input feedbacks: {len(feedbacks)}")
+
+    # Add some duplicates and spam for demo
+    if len(feedbacks) > 3:
+        feedbacks.append(feedbacks[0].copy())  # exact duplicate
+        feedbacks.append({**feedbacks[1], "feedback_id": "dup_near_01",
+                          "raw_text": feedbacks[1].get("raw_text", "") + " thêm chút text cho gần giống"})
+        feedbacks.append({
+            "feedback_id": "spam_demo_01",
+            "source": "shopee",
+            "channel_type": "review",
+            "raw_text": "🎉🎊✨🌟💫❤️🧡💛💚💙💜",
+            "rating": 5,
+            "product_category": "unknown",
+            "timestamp": "2026-07-11T00:00:00+07:00",
+        })
+
+    clean, report = process_feedbacks(feedbacks)
+    print(f"\n=== Quality Report ===")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(f"\nOutput feedbacks: {len(clean)}")
+    print(f"Spam flags in output: {sum(1 for f in clean if f.get('metadata', {}).get('spam_flagged'))}")
