@@ -433,6 +433,8 @@ def analyze_root_causes(
 
         # --- LLM hypothesis ---
         hypothesis = None
+        confidence_reasoning = None
+        suggested_investigation = None
         if use_llm:
             llm_result = client.complete_json(
                 "Bạn là Root Cause Agent cho nền tảng VoC. Phân tích nguyên nhân gốc bằng tiếng Việt. "
@@ -453,9 +455,15 @@ def analyze_root_causes(
             )
             if llm_result:
                 hypothesis = llm_result.get("hypothesis") or llm_result.get("root_cause_hypothesis")
+                confidence_reasoning = llm_result.get("confidence_reasoning")
+                suggested_investigation = llm_result.get("suggested_investigation")
 
         if not hypothesis:
             hypothesis = _heuristic_hypothesis(topic, items, source_counts, correlations)
+            confidence_reasoning = (
+                f"Hypothesis generated heuristically (LLM unavailable or returned empty). "
+                f"Based on {len(items)} evidence items across {len(source_counts)} sources."
+            )
 
         # --- Causal chain ---
         causal_chain = _build_causal_chain(topic, correlations, items)
@@ -515,6 +523,9 @@ def analyze_root_causes(
             "root_cause_hypothesis": hypothesis,
             "confidence": confidence,
             "followup_count": followup_count,
+            # LLM reasoning — preserved for dashboard / audit trail
+            "confidence_reasoning": confidence_reasoning,
+            "suggested_investigation": suggested_investigation,
         }
 
         results.append(result)

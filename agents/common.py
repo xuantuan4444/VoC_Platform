@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -185,21 +186,35 @@ def extract_json_object(text: str) -> dict[str, Any] | None:
 
 
 class DeepSeekClient:
-    """Small OpenAI-compatible DeepSeek client.
+    """Small OpenAI-compatible LLM client (supports DeepSeek & Qwen).
 
-    LLM calls are disabled unless DEEPSEEK_API_KEY exists and VOC_USE_LLM=true.
-    This prevents accidental cost/latency during local batch processing.
+    Provider is selected via VOC_LLM_PROVIDER env var:
+      - "deepseek" (default) → DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL / DEEPSEEK_MODEL
+      - "qwen"              → QWEN_API_KEY   / QWEN_BASE_URL   / QWEN_MODEL
+
+    LLM calls are disabled unless VOC_USE_LLM=true and the chosen provider's
+    API key is set.
     """
 
     def __init__(self, model: str, temperature: float = 0.0) -> None:
         load_env()
-        self.api_key = os.getenv("DEEPSEEK_API_KEY", "")
-        self.base_url = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
-        self.model = os.getenv("DEEPSEEK_MODEL", model)
+        provider = os.getenv("VOC_LLM_PROVIDER", "deepseek").strip().lower()
+
+        if provider == "qwen":
+            self.api_key = os.getenv("QWEN_API_KEY", "")
+            self.base_url = os.getenv("QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").rstrip("/")
+            self.model = os.getenv("QWEN_MODEL", model)
+        else:
+            self.api_key = os.getenv("DEEPSEEK_API_KEY", "")
+            self.base_url = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+            self.model = os.getenv("DEEPSEEK_MODEL", model)
+
         self.temperature = temperature
         self.enabled = bool(self.api_key) and os.getenv("VOC_USE_LLM", "").lower() in {"1", "true", "yes"}
 
-    def complete_json(self, system_prompt: str, user_prompt: str, timeout_sec: int = 30) -> dict[str, Any] | None:
+    def complete_json(self, system_prompt: str, user_prompt: str, timeout_sec: int | None = None) -> dict[str, Any] | None:
+        if timeout_sec is None:
+            timeout_sec = int(os.getenv("VOC_LLM_TIMEOUT", "60"))
         if not self.enabled:
             return None
 
@@ -221,10 +236,32 @@ class DeepSeekClient:
             },
             method="POST",
         )
+        debug = os.getenv("VOC_DEBUG", "").lower() in {"1", "true", "yes", "on"}
+        t0 = time.perf_counter()
+        if debug:
+            print(
+                f"[DEBUG {time.strftime('%H:%M:%S')}] LLM START model={self.model} "
+                f"timeout={timeout_sec}s system_chars={len(system_prompt)} user_chars={len(user_prompt)}",
+                file=sys.stderr,
+                flush=True,
+            )
         try:
             with urllib.request.urlopen(request, timeout=timeout_sec) as response:
                 body = json.loads(response.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            if debug:
+                print(
+                    f"[DEBUG {time.strftime('%H:%M:%S')}] LLM HTTP OK elapsed={time.perf_counter() - t0:.3f}s",
+                    file=sys.stderr,
+                    flush=True,
+                )
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            if debug:
+                print(
+                    f"[DEBUG {time.strftime('%H:%M:%S')}] LLM FALLBACK elapsed={time.perf_counter() - t0:.3f}s "
+                    f"type={type(exc).__name__} error={exc}",
+                    file=sys.stderr,
+                    flush=True,
+                )
             return None
 
         content = (
@@ -232,4 +269,12 @@ class DeepSeekClient:
             .get("message", {})
             .get("content", "")
         )
-        return extract_json_object(content)
+        parsed = extract_json_object(content)
+        if debug:
+            print(
+                f"[DEBUG {time.strftime('%H:%M:%S')}] LLM PARSE "
+                f"status={'ok' if parsed is not None else 'none'} content_chars={len(content)}",
+                file=sys.stderr,
+                flush=True,
+            )
+        return parsed

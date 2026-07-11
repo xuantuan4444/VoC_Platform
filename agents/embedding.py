@@ -253,6 +253,28 @@ class SemanticIndex:
         if not self._use_transformer:
             self.vectors, self._vectorizer = _build_fallback_vectors(feedbacks)
 
+    def load_precomputed(
+        self,
+        feedbacks: list[dict[str, Any]],
+        vectors: np.ndarray,
+        use_transformer: bool = True,
+    ) -> None:
+        """Rebuild index from pre-computed vectors (e.g. loaded from DB).
+
+        Parameters
+        ----------
+        feedbacks : list[dict]
+            Feedback records matching the vectors row-by-row.
+        vectors : np.ndarray, shape (n_feedbacks, dim)
+            Pre-computed embedding vectors aligned with feedbacks.
+        use_transformer : bool
+            Whether the vectors came from a transformer model.
+        """
+        self.feedbacks = list(feedbacks)
+        self.vectors = np.asarray(vectors, dtype=np.float32)
+        self._use_transformer = use_transformer
+        self._vectorizer = None
+
     def _embed_query(self, query: str) -> np.ndarray:
         """Embed a search query."""
         if self._use_transformer:

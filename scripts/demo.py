@@ -66,6 +66,20 @@ def run_demo(limit: int | None = None, quick: bool = False) -> None:
     feedback_count = len(state.get("feedbacks", []))
     print(f"  Feedbacks processed: {feedback_count}")
 
+    # Show per-agent errors/timings for debugging
+    errors = state.get("errors", [])
+    if errors:
+        print(f"\n  ⚠ Agent errors:")
+        for e in errors:
+            node = e.get("node", "?")
+            msg = str(e.get("error", ""))[:200]
+            print(f"    [{node}] {msg}")
+    timings = state.get("timings", {})
+    if timings:
+        print(f"\n  ⏱ Per-agent timings:")
+        for k, v in sorted(timings.items()):
+            print(f"    {k}: {v:.1f}s")
+
     # 2. Data Quality
     quality = state.get("quality_report", {})
     if quality:

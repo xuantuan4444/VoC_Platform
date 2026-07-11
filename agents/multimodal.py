@@ -62,11 +62,19 @@ class MultimodalClient:
     """
 
     def __init__(self) -> None:
-        self.api_key = os.getenv("DEEPSEEK_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
-        base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+        provider = os.getenv("VOC_LLM_PROVIDER", "deepseek").strip().lower()
+        if provider == "qwen":
+            key = os.getenv("QWEN_API_KEY", "")
+            base = os.getenv("QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").rstrip("/")
+            model_env = os.getenv("VOC_VISION_MODEL")
+            self.model = model_env or os.getenv("QWEN_MODEL", "qwen3.7-plus")
+        else:
+            key = os.getenv("DEEPSEEK_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
+            base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+            model_env = os.getenv("VOC_VISION_MODEL")
+            self.model = model_env or os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
+        self.api_key = key
         self.base_url = os.getenv("VOC_VISION_BASE_URL", f"{base}/chat/completions") if "/chat/completions" not in base else base
-        model_env = os.getenv("VOC_VISION_MODEL")
-        self.model = model_env or os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
         self.enabled = bool(self.api_key) and os.getenv("VOC_USE_LLM", "").lower() in {"1", "true", "yes"}
 
     def analyze_image(self, image_url: str, context_text: str = "", timeout_sec: int = 30) -> dict[str, Any] | None:
