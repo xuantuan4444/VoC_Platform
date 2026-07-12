@@ -65,6 +65,8 @@ class Feedback:
     brand: str = "Guardian"
     channel_type: str = "review"
     product_category: str = "unknown"
+    product_name: str | None = None
+    campaign: str | None = None
     rating: float | None = None
     is_spike_event: bool = False
     data_origin: str = "unknown"
@@ -84,6 +86,8 @@ class Feedback:
             "channel_type": self.channel_type,
             "brand": self.brand,
             "product_category": self.product_category,
+            "product_name": self.product_name,
+            "campaign": self.campaign,
             "raw_text": self.raw_text,
             "rating": self.rating,
             "timestamp": self.timestamp,
@@ -110,6 +114,8 @@ class Feedback:
             brand=d.get("brand", "Guardian"),
             channel_type=d.get("channel_type", "review"),
             product_category=d.get("product_category", "unknown"),
+            product_name=d.get("product_name"),
+            campaign=d.get("campaign"),
             rating=d.get("rating"),
             is_spike_event=bool(d.get("is_spike_event", 0)),
             data_origin=d.get("data_origin", "unknown"),

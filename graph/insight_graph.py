@@ -742,6 +742,8 @@ def _persist_pipeline_state(state: InsightState, db: Any) -> str:
                 channel_type=fb.get("channel_type", "review"),
                 brand=fb.get("brand", "Guardian"),
                 product_category=fb.get("product_category", "unknown"),
+                product_name=fb.get("product_name"),
+                campaign=fb.get("campaign"),
                 raw_text=fb.get("raw_text", fb.get("text", "")),
                 rating=fb.get("rating"),
                 timestamp=fb.get("timestamp", ""),
@@ -751,7 +753,7 @@ def _persist_pipeline_state(state: InsightState, db: Any) -> str:
                 is_followup_of=fb.get("is_followup_of", ""),
                 csat_score=fb.get("csat_score"),
                 handling_time_minutes=fb.get("handling_time_minutes"),
-                metadata=json.dumps(fb.get("metadata", {}), ensure_ascii=False),
+                metadata=fb.get("metadata", {}),
                 pipeline_run_id=pipeline_run_id,
             ))
         if fb_models:

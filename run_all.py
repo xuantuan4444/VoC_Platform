@@ -29,6 +29,85 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+DEMO_PLATFORM_SEED_COUNTS = {
+    "shopee": 8,
+    "tiktokshop": 8,
+    "guardian_ecom": 7,
+    "chat": 7,
+    "competitor": 7,
+    "threads": 7,
+}
+DEMO_LANDING_SEED_COUNTS = {
+    "shopee": 2,
+    "tiktokshop": 2,
+    "guardian_ecom": 1,
+    "chat": 1,
+    "competitor": 1,
+    "threads": 1,
+}
+
+
+def bootstrap_demo_initial_state() -> None:
+    """Seed a clean simulation to start with 44 platform records and 36 backlog.
+
+    The monitor computes:
+        Current backlog = platform_records - landing_records
+    Therefore seed 44 platform records and 8 landing records.
+    Existing runtime data is never overwritten; this only runs on an empty reset.
+    """
+    from simulation.config import get_source
+    from simulation.producers.engine import external_id, read_csv_rows
+    from simulation.storage import LandingStore, PlatformStore, SimulationStateStore, utc_now
+
+    landing = LandingStore()
+    state = SimulationStateStore()
+    platform_total = 0
+    for source in DEMO_PLATFORM_SEED_COUNTS:
+        platform_total += int(PlatformStore(source).metadata().get("stored_records", 0))
+    landing_total = int(landing.totals().get("records", 0))
+    if platform_total or landing_total:
+        print(f"Demo bootstrap skipped: platform_records={platform_total}, landing_records={landing_total}")
+        return
+
+    seeded_platform = 0
+    seeded_landing = 0
+    for source, platform_count in DEMO_PLATFORM_SEED_COUNTS.items():
+        config = get_source(source)
+        rows = read_csv_rows(config.csv_path)
+        selected = rows[:platform_count]
+        events = []
+        for index, row in enumerate(selected):
+            events.append({
+                "external_id": external_id(config, row, index),
+                "source_created_at": row.get(config.timestamp_column) if config.timestamp_column else utc_now(),
+                "raw_payload": row,
+            })
+        store = PlatformStore(source)
+        if events:
+            store.ingest(events)
+            seeded_platform += len(events)
+
+        landing_count = min(DEMO_LANDING_SEED_COUNTS.get(source, 0), len(events))
+        if landing_count:
+            page = store.page(after_cursor=0, limit=landing_count)
+            landing.save_page(source, list(page.get("items") or []), int(page.get("next_cursor", 0)))
+            seeded_landing += landing_count
+
+        state.update_producer(
+            source,
+            row_index=len(events),
+            emitted_count=len(events),
+            total_rows=len(rows),
+            status="running" if len(events) < len(rows) else "completed",
+            interval_seconds=config.producer_interval_seconds,
+            last_emit_at=utc_now() if events else None,
+            last_error=None,
+        )
+        state.set_control(source, producer_interval_seconds=config.producer_interval_seconds, crawler_poll_seconds=config.crawler_poll_seconds)
+
+    print(f"Demo bootstrap seeded: platform_records={seeded_platform}, landing_records={seeded_landing}, current_backlog={seeded_platform - seeded_landing}")
+
+
 def _stream_output(proc: subprocess.Popen, name: str) -> None:
     """Forward a subprocess' stdout without blocking the main supervisor loop."""
     if proc.stdout is None:
@@ -127,7 +206,28 @@ def write_status(payload):
 
 read_interval()
 set_crawler_pause(False, 'scheduler_starting')
-write_status({{'status': 'starting', 'next_run_at': iso(now())}})
+initial_next_run = now() + timedelta(seconds=interval)
+initial_status = {{
+    'status': 'sleeping',
+    'crawler_paused': False,
+    'last_started_at': None,
+    'last_finished_at': None,
+    'last_duration_seconds': None,
+    'next_run_at': iso(initial_next_run),
+    'last_result': None,
+}}
+write_status(initial_status)
+while True:
+    current_interval = read_interval()
+    target = initial_next_run
+    initial_status['interval_seconds'] = current_interval
+    initial_status['next_run_at'] = iso(target)
+    write_status(initial_status)
+    remaining = (target - now()).total_seconds()
+    if remaining <= 0:
+        break
+    time.sleep(min(1.0, remaining))
+
 while True:
     started_wall = now()
     started_perf = time.monotonic()
@@ -204,6 +304,8 @@ def main() -> None:
     # records into landing.db. The scheduler runs process_all_sources() on its
     # own cadence after the previous processing run has completed.
     os.environ["VOC_BRIDGE_ENABLED"] = "false"
+    os.environ.setdefault("SIMULATION_PRODUCER_INITIAL_DELAY", "true")
+    os.environ.setdefault("SIMULATION_CRAWLER_INITIAL_DELAY", "true")
 
     sources = [
         ("shopee", 8101),
@@ -215,6 +317,8 @@ def main() -> None:
     ]
 
     processes: list[subprocess.Popen] = []
+
+    bootstrap_demo_initial_state()
 
     print("=" * 60)
     print("Starting 6 platform mock servers...")

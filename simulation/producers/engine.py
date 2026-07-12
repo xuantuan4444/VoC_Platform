@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -87,10 +88,12 @@ class CsvProducer:
             return {"status": "error", "emitted": 0, "error": message}
 
         new_index = row_index + len(events)
+        inserted = int(response.get("inserted", 0) or 0)
+        emitted_count = int(status.get("emitted_count", 0) or 0) + inserted
         self.state.update_producer(
             config.name,
             row_index=new_index,
-            emitted_count=new_index,
+            emitted_count=emitted_count,
             total_rows=len(rows),
             status="running" if new_index < len(rows) else "completed",
             last_emit_at=utc_now(),
@@ -106,6 +109,11 @@ class CsvProducer:
         return {"status": "emitted", "emitted": len(events), "row_index": new_index, "total_rows": len(rows)}
 
     def run(self, once: bool = False) -> None:
+        if not once and os.getenv("SIMULATION_PRODUCER_INITIAL_DELAY", "").lower() in {"1", "true", "yes"}:
+            control = self.state.get_control(self.config.name)
+            speed = max(0.1, float(control["speed_multiplier"]))
+            configured_interval = control.get("producer_interval_seconds") or self.config.producer_interval_seconds
+            time.sleep(max(0.05, float(configured_interval) / speed))
         while True:
             result = self.emit_once()
             print(json.dumps({"source": self.config.name, **result}, ensure_ascii=False), flush=True)

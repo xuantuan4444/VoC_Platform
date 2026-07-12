@@ -30,6 +30,8 @@ CREATE TABLE IF NOT EXISTS feedbacks (
     channel_type        TEXT    NOT NULL DEFAULT 'review', -- 'review', 'social', 'chat', 'survey'
     brand               TEXT    NOT NULL DEFAULT 'Guardian',
     product_category    TEXT    NOT NULL DEFAULT 'unknown',
+    product_name        TEXT,                              -- canonical product display name
+    campaign            TEXT,                              -- canonical campaign/policy display name
     raw_text            TEXT    NOT NULL,
     rating              REAL,                              -- 1.0–5.0
     timestamp           TEXT    NOT NULL,                  -- ISO 8601

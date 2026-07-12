@@ -1,370 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoC Intelligence Platform - Guardian</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardian VoC Decision Center</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
-.header{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:2px solid #334155;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-.header h1{font-size:20px;font-weight:700;background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header .meta{font-size:12px;color:#64748b}
-.tabs{display:flex;gap:2px;background:#1e293b;border-bottom:1px solid #334155;padding:0 24px;overflow-x:auto}
-.tab{padding:12px 20px;cursor:pointer;font-size:13px;font-weight:500;color:#94a3b8;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
-.tab:hover{color:#e2e8f0}
-.tab.active{color:#38bdf8;border-bottom-color:#38bdf8}
-.content{padding:24px;max-width:1400px;margin:0 auto}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
-.kpi-card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px}
-.kpi-card .label{font-size:11px;text-transform:uppercase;color:#64748b;margin-bottom:8px;letter-spacing:.5px}
-.kpi-card .value{font-size:32px;font-weight:700;color:#f1f5f9}
-.kpi-card .sub{font-size:12px;color:#94a3b8;margin-top:4px}
-.kpi-card.warn{border-left:3px solid #f59e0b}
-.kpi-card.danger{border-left:3px solid #ef4444}
-.kpi-card.good{border-left:3px solid #22c55e}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-bottom:16px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;overflow:hidden}
-.card h3{font-size:14px;font-weight:600;color:#94a3b8;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
-.full{grid-column:1/-1}
-.alert-item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:8px;margin-bottom:8px;background:#0f172a;border-left:3px solid #475569}
-.alert-item.critical{border-left-color:#ef4444}
-.alert-item.high{border-left-color:#f59e0b}
-.alert-item.medium{border-left-color:#3b82f6}
-.alert-severity{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:4px;white-space:nowrap}
-.alert-severity.critical{background:#7f1d1d;color:#fca5a5}
-.alert-severity.high{background:#78350f;color:#fcd34d}
-.alert-severity.medium{background:#1e3a5f;color:#93c5fd}
-.alert-body{flex:1;min-width:0}
-.alert-body .topic{font-weight:600;font-size:13px}
-.alert-body .detail{font-size:11px;color:#94a3b8;margin-top:2px}
-.exec-summary{font-size:14px;line-height:1.7;color:#cbd5e1;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:24px;font-style:italic}
-.summary-table{width:100%;border-collapse:collapse;font-size:13px}
-.summary-table th{text-align:left;padding:8px 12px;background:#0f172a;color:#94a3b8;font-weight:600;border-bottom:1px solid #334155}
-.summary-table td{padding:8px 12px;border-bottom:1px solid #1e293b}
-.summary-table tr:hover{background:#1e293b}
-.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
-.tag.neg{background:#7f1d1d;color:#fca5a5}
-.tag.pos{background:#14532d;color:#86efac}
-.tag.neu{background:#334155;color:#94a3b8}
-.resp-card{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:14px;margin-bottom:10px}
-.resp-card .reply{font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:8px}
-.resp-card .steps{font-size:11px;color:#64748b}
-.chart-wrap{position:relative;height:250px}
-.chart-wrap.tall{height:320px}
-.empty{text-align:center;padding:40px;color:#64748b}
-.loading{display:flex;justify-content:center;align-items:center;height:200px;color:#64748b}
-.spinner{width:32px;height:32px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin .8s linear infinite;margin-right:12px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.error{background:#7f1d1d;color:#fca5a5;padding:16px;border-radius:8px;margin-bottom:16px}
-.refresh{font-size:11px;color:#64748b;text-align:center;margin-top:16px}
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#11243a;--line:#20364f;--text:#e8f0f8;--muted:#86a0ba;--cyan:#22d3d0;--blue:#4f8cff;--green:#28d391;--amber:#ffb547;--red:#ff5c70;--violet:#9b87f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 92% 0,#12365e 0,transparent 34rem),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}.header{height:92px;padding:0 3vw;display:flex;align-items:center;gap:17px;border-bottom:1px solid var(--line);background:#07111fe8;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101b;font-size:28px;font-weight:900}.brand small{color:var(--cyan);font-size:10px;letter-spacing:2px}.brand h1{font-size:22px;margin:4px 0 0}.status{margin-left:auto;text-align:right}.status b{display:block;color:var(--green);font-size:13px}.status span{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:6px;padding:12px 3vw;background:#0a1726;border-bottom:1px solid var(--line);overflow:auto;position:sticky;top:92px;z-index:15}.tab{border:0;background:transparent;color:var(--muted);padding:11px 18px;border-radius:9px;cursor:pointer;white-space:nowrap;font-size:14px}.tab.active{background:#16314d;color:var(--cyan)}
+.filters{display:grid;grid-template-columns:1.2fr repeat(6,1fr) auto;gap:10px;padding:15px 3vw;background:#091522;border-bottom:1px solid var(--line)}.filter-title{align-self:center}.filter-title b{display:block;font-size:13px}.filter-title span{color:var(--muted);font-size:11px}.filter label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:5px}.filter select{width:100%;background:#102338;border:1px solid var(--line);color:var(--text);padding:9px;border-radius:8px;font-size:13px}.reset{align-self:end;border:1px solid var(--line);background:#102338;color:var(--text);padding:9px 13px;border-radius:8px;cursor:pointer;font-size:12px}
+main{max-width:1680px;margin:auto;padding:23px 3vw 65px}.context{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;margin-bottom:16px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:17px}.kpi{background:linear-gradient(145deg,var(--panel2),#0a1828);border:1px solid var(--line);border-radius:14px;padding:19px;min-height:125px}.kpi label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.kpi strong{display:block;font-size:30px;margin:15px 0 6px}.kpi small{color:var(--muted);font-size:11px;line-height:1.4}.kpi.danger{border-top:4px solid var(--red)}.kpi.warn{border-top:4px solid var(--amber)}.kpi.good{border-top:4px solid var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:16px;overflow:hidden}.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:#a7bbcf;margin:0 0 17px}.card h3{font-size:14px;margin:0 0 10px}.full{grid-column:1/-1}.muted{color:var(--muted)}.empty{padding:32px;text-align:center;color:var(--muted);background:#091625;border-radius:10px;font-size:13px}.loading{padding:120px;text-align:center;color:var(--muted);font-size:16px}
+.summary{display:grid;gap:11px}.summary-row{display:grid;grid-template-columns:165px 1fr;gap:15px;padding:14px;border-radius:10px;background:#091625}.summary-row b{color:var(--cyan);font-size:11px;text-transform:uppercase}.summary-row span{line-height:1.6;font-size:14px}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:15px;padding:15px;margin-bottom:10px;background:#091625;border-left:5px solid var(--blue);border-radius:10px;cursor:pointer}.alert:hover{background:#10243a}.alert.critical{border-color:var(--red)}.alert.high{border-color:var(--amber)}.sev{align-self:start;padding:4px 9px;border-radius:6px;font-size:10px;font-weight:800;text-transform:uppercase;background:#20344c}.critical .sev{background:#541827;color:#ff9baa}.high .sev{background:#4a3010;color:#ffd17d}.alert .topic{font-weight:700;font-size:15px}.alert .meta{color:var(--muted);font-size:11px;margin-top:6px;line-height:1.4}.alert .owner{text-align:right;font-size:11px;color:var(--cyan);line-height:1.5}
+.table-wrap{overflow:auto;max-height:510px}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px;background:#102238;position:sticky;top:0}th,td{padding:12px 11px;border-bottom:1px solid #172b40;vertical-align:top;line-height:1.45}tr:hover td{background:#0e2135}.pill{display:inline-block;padding:4px 8px;border-radius:6px;background:#17304a;color:#b7c9da;font-size:10px}.pill.critical{background:#541827;color:#ff9baa}.pill.high{background:#4a3010;color:#ffd17d}.score{font-size:17px;font-weight:800;color:var(--cyan)}
+.chart{height:305px}.chart.tall{height:375px}.insight{margin-top:13px;padding:13px;border-left:4px solid var(--cyan);background:#091625;color:#a9c0d5;font-size:12px;line-height:1.6}.feed{display:grid;gap:10px;max-height:500px;overflow:auto}.post{background:#091625;border-radius:10px;padding:15px}.post p{margin:7px 0;line-height:1.6;font-size:14px}.post small{color:var(--muted);font-size:11px}
+.funnel{display:flex;align-items:stretch;gap:8px;overflow:auto}.step{min-width:155px;flex:1;background:#091625;border:1px solid var(--line);border-radius:10px;padding:15px;position:relative}.step:not(:last-child):after{content:'›';position:absolute;right:-10px;top:35%;color:var(--cyan);font-size:22px;z-index:2}.step b{display:block;color:var(--cyan);font-size:12px}.step strong{display:block;font-size:25px;margin:11px 0}.step small{color:var(--muted);font-size:11px}
+.drawer-bg{position:fixed;inset:0;background:#02060dbb;z-index:50;display:none}.drawer-bg.open{display:block}.drawer{position:absolute;right:0;top:0;width:min(690px,96vw);height:100%;overflow:auto;background:#0b1929;border-left:1px solid var(--line);padding:30px;font-size:14px}.drawer-head{display:flex;justify-content:space-between;gap:18px}.drawer-head button{border:0;background:transparent;color:var(--text);font-size:30px;cursor:pointer}.drawer h2{margin:5px 0 0;font-size:24px}.evidence{padding:14px;margin:10px 0;background:#07131f;border-radius:10px}.evidence p{margin:7px 0;line-height:1.6}.evidence small{color:var(--muted);font-size:11px}.drawer-section{margin-top:24px}.drawer-section h3{color:var(--cyan);font-size:12px;text-transform:uppercase}
+.error{padding:25px;border:1px solid #652334;background:#2e111a;color:#ffafba;border-radius:10px}
+@media(max-width:1100px){.filters{grid-template-columns:repeat(4,1fr)}.filter-title{grid-column:1/-1}.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:650px){.header{padding:0 15px}.tabs,.filters{padding-left:15px;padding-right:15px}.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.context{flex-direction:column}.summary-row{grid-template-columns:1fr}.alert{grid-template-columns:auto 1fr}.alert .owner{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
-<div class="header">
-  <div><h1>VoC Intelligence Platform</h1><div class="meta">Guardian Retail &mdash; Demo Hackathon</div></div>
-  <div class="meta" id="status">Loading...</div>
-</div>
-<div class="tabs" id="tabs">
-  <div class="tab active" data-role="leadership">Leadership</div>
-  <div class="tab" data-role="customer_service">Customer Service</div>
-  <div class="tab" data-role="commercial">Commercial</div>
-  <div class="tab" data-role="marketing">Marketing</div>
-  <div class="tab" data-role="ecommerce">E-commerce</div>
-</div>
-<div class="content" id="content"><div class="loading"><div class="spinner"></div>Loading data...</div></div>
-<div class="refresh">Auto-refresh every 30s &middot; <span id="lastRefresh">--</span></div>
-
+<header class="header"><div class="logo">G</div><div class="brand"><small>GUARDIAN · VOICE OF CUSTOMER</small><h1>Decision Intelligence Center</h1></div><div class="status"><b id="status">CONNECTING</b><span id="lastRefresh">—</span></div></header>
+<nav class="tabs" id="tabs"><button class="tab active" data-role="leadership">Business Leadership</button><button class="tab" data-role="customer_service">Customer Service</button><button class="tab" data-role="commercial">Commercial</button><button class="tab" data-role="marketing">Marketing</button><button class="tab" data-role="ecommerce">E-commerce</button></nav>
+<section class="filters"><div class="filter-title"><b>Global filters</b><span id="filterCount">All available evidence</span></div><div class="filter"><label>Date range</label><select id="fDate"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="filter"><label>Source</label><select id="fSource"></select></div><div class="filter"><label>Brand</label><select id="fBrand"></select></div><div class="filter"><label>Category</label><select id="fCategory"></select></div><div class="filter"><label>Sentiment</label><select id="fSentiment"></select></div><div class="filter"><label>Topic</label><select id="fTopic"></select></div><div class="filter"><label>Severity</label><select id="fSeverity"></select></div><button class="reset" id="resetFilters">Reset</button></section>
+<main><div class="context"><span id="roleQuestion"></span><span>Decision-support view · evidence-backed recommendations</span></div><div id="content" class="loading">Analyzing demo feedback…</div></main>
+<div class="drawer-bg" id="drawerBg"><aside class="drawer"><div class="drawer-head"><div><span class="pill" id="drawerSeverity"></span><h2 id="drawerTitle"></h2></div><button id="closeDrawer">×</button></div><div id="drawerContent"></div></aside></div>
 <script>
-var API = '/api/dashboard';
-var currentRole = 'leadership';
-var charts = {};
-
-function destroyCharts() {
-  for (var key in charts) {
-    if (charts[key]) charts[key].destroy();
-  }
-  charts = {};
-}
-
-function fmtPct(v) { return ((v || 0)).toFixed(1) + '%'; }
-function fmtNum(v) { return (v || 0).toLocaleString(); }
-function sevClass(s) { return ['critical','high','medium','low'].indexOf(s) >= 0 ? s : 'medium'; }
-function nvl(v, d) { return (v != null) ? v : d; }
-function safestr(v) { return (v != null) ? String(v) : ''; }
-
-function renderKPIs(kpis) {
-  var negClass = (kpis.negative_pct > 50) ? 'danger' : 'warn';
-  var alertClass = (kpis.open_alerts > 0) ? 'danger' : 'good';
-  return '<div class="kpi-row">' +
-    '<div class="kpi-card"><div class="label">Total Feedback</div><div class="value">' + fmtNum(kpis.total_feedback) + '</div><div class="sub">current window</div></div>' +
-    '<div class="kpi-card ' + negClass + '"><div class="label">Negative</div><div class="value">' + fmtPct(kpis.negative_pct) + '</div><div class="sub">sentiment ratio</div></div>' +
-    '<div class="kpi-card warn"><div class="label">Top Issue</div><div class="value" style="font-size:18px">' + safestr(kpis.top_issue) + '</div><div class="sub">most mentioned topic</div></div>' +
-    '<div class="kpi-card ' + alertClass + '"><div class="label">Open Alerts</div><div class="value">' + (kpis.open_alerts || 0) + '</div><div class="sub">unresolved alerts</div></div>' +
-    '</div>';
-}
-
-function renderAlerts(alerts) {
-  if (!alerts || !alerts.length) return '<div class="card full"><h3>Alerts</h3><div class="empty">No active alerts</div></div>';
-  var html = '<div class="card full"><h3>Alerts (' + alerts.length + ')</h3>';
-  for (var i = 0; i < Math.min(alerts.length, 8); i++) {
-    var a = alerts[i];
-    var cls = sevClass(a.severity);
-    var z = a.metadata ? (a.metadata.z_score || 0).toFixed(1) : '0.0';
-    html += '<div class="alert-item ' + cls + '">' +
-      '<span class="alert-severity ' + cls + '">' + safestr(a.severity) + '</span>' +
-      '<div class="alert-body">' +
-        '<div class="topic">' + safestr(a.topic) + ' <span style="color:#64748b;font-weight:400">→ ' + safestr(a.route) + '</span></div>' +
-        '<div class="detail">' + safestr(a.message) + ' Z-score: ' + z + '</div>' +
-      '</div></div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-function renderSummaryTable(dd, roleView) {
-  if (!roleView) return '';
-  var rows = '';
-  var headers = '';
-  if (roleView.action_queue && roleView.action_queue.length) {
-    headers = '<tr><th>ID</th><th>Topic</th><th>Sentiment</th><th>Priority</th><th>Preview</th></tr>';
-    for (var i = 0; i < Math.min(roleView.action_queue.length, 8); i++) {
-      var q = roleView.action_queue[i];
-      var tagCls = q.sentiment === 'negative' ? 'neg' : (q.sentiment === 'positive' ? 'pos' : 'neu');
-      rows += '<tr><td>' + safestr(q.feedback_id) + '</td><td>' + safestr(q.topic) + '</td><td><span class="tag ' + tagCls + '">' + safestr(q.sentiment) + '</span></td><td>' + (q.priority || '') + '</td><td>' + safestr(q.text).substring(0, 60) + '</td></tr>';
-    }
-  }
-  if (!rows && roleView.benchmark && roleView.benchmark.length) {
-    headers = '<tr><th>Category</th><th>Guardian</th><th>Hasaki</th><th>Watsons</th><th>Weak at</th></tr>';
-    for (var j = 0; j < Math.min(roleView.benchmark.length, 8); j++) {
-      var b = roleView.benchmark[j];
-      rows += '<tr><td>' + safestr(b.category) + '</td><td>' + nvl(b.guardian_score, '--') + '</td><td>' + nvl(b.hasaki_score, '--') + '</td><td>' + nvl(b.watsons_score, '--') + '</td><td>' + safestr((b.guardian_weaker_at || []).slice(0, 2).join(', ')) + '</td></tr>';
-    }
-  }
-  if (!rows) return '';
-  return '<div class="card full"><h3>Detail Data</h3><table class="summary-table">' + headers + rows + '</table></div>';
-}
-
-function renderResponseTemplates(responses) {
-  if (!responses || !responses.length) return '';
-  var html = '<div class="card full"><h3>CS Response Templates</h3>';
-  for (var i = 0; i < Math.min(responses.length, 3); i++) {
-    var r = responses[i];
-    var steps = (r.resolution_steps || []).map(function(s) { return s.action; }).join(' → ');
-    html += '<div class="resp-card"><div class="reply">' + safestr(r.suggested_reply).substring(0, 250) + '...</div><div class="steps">Steps: ' + steps + '</div></div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-function renderConversation(conv) {
-  if (!conv || !conv.total_conversations) return '';
-  return '<div class="card"><h3>Conversation Analytics</h3>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">' +
-    '<div>Total: <b>' + (conv.total_conversations || 0) + '</b></div><div>Resolution: <b>' + fmtPct(conv.resolution_rate) + '</b></div>' +
-    '<div>Escalation: <b>' + fmtPct(conv.escalation_rate) + '</b></div><div>Agent Score: <b>' + (conv.avg_agent_score || 0) + '/10</b></div>' +
-    '</div></div>';
-}
-
-function renderCompetitiveIntel(comp) {
-  if (!comp || !comp.executive_narrative) return '';
-  var html = '<div class="card full"><h3>Competitive Intelligence</h3><div style="font-size:13px;line-height:1.7;color:#cbd5e1;margin-bottom:12px">' + safestr(comp.executive_narrative) + '</div>';
-  var threats = comp.threats || [];
-  for (var i = 0; i < Math.min(threats.length, 5); i++) {
-    var t = threats[i];
-    html += '<div class="alert-item ' + sevClass(t.severity) + '"><span class="alert-severity ' + sevClass(t.severity) + '">' + safestr(t.severity) + '</span><div class="alert-body"><div class="topic">' + safestr(t.threat) + '</div><div class="detail">' + safestr(t.competitor) + ': ' + safestr(t.evidence) + '</div></div></div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-function renderExecutiveSummary(summary) {
-  if (!summary) return '';
-  return '<div class="card full"><h3>Executive Summary</h3><div class="exec-summary">' + summary + '</div></div>';
-}
-
-function initCharts(dd) {
-  var sentiment = dd.sentiment_summary || {};
-  var topics = dd.topic_summary || [];
-  var trends = dd.trend_analysis || [];
-  var benchmarks = dd.benchmark || [];
-
-  // Sentiment doughnut
-  var ctxS = document.getElementById('chartSentiment');
-  if (ctxS) {
-    charts.sentiment = new Chart(ctxS, {
-      type: 'doughnut',
-      data: {
-        labels: ['Positive', 'Neutral', 'Negative'],
-        datasets: [{
-          data: [sentiment.positive || 0, sentiment.neutral || 0, sentiment.negative || 0],
-          backgroundColor: ['#22c55e', '#64748b', '#ef4444'],
-          borderWidth: 0
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
-    });
-  }
-
-  // Topics bar
-  var ctxT = document.getElementById('chartTopics');
-  if (ctxT) {
-    var guardianTopics = [];
-    for (var i = 0; i < topics.length; i++) {
-      if (topics[i].brand === 'Guardian') guardianTopics.push(topics[i]);
-    }
-    guardianTopics = guardianTopics.slice(0, 8);
-    charts.topics = new Chart(ctxT, {
-      type: 'bar',
-      data: {
-        labels: guardianTopics.map(function(t) { return t.topic; }),
-        datasets: [{ label: 'Mentions', data: guardianTopics.map(function(t) { return t.count; }), backgroundColor: '#38bdf8', borderRadius: 4 }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-        plugins: { legend: { display: false } },
-        scales: { x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } }, y: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } } }
-      }
-    });
-  }
-
-  // Trends bar
-  var ctxTr = document.getElementById('chartTrends');
-  if (ctxTr) {
-    var guardianTrends = [];
-    for (var j = 0; j < trends.length; j++) {
-      if (trends[j].brand === 'Guardian') guardianTrends.push(trends[j]);
-    }
-    guardianTrends = guardianTrends.slice(0, 6);
-    charts.trends = new Chart(ctxTr, {
-      type: 'bar',
-      data: {
-        labels: guardianTrends.map(function(t) { return t.topic; }),
-        datasets: [
-          { label: 'Current', data: guardianTrends.map(function(t) { return t.current_count; }), backgroundColor: '#38bdf8', borderRadius: 4 },
-          { label: 'Baseline Avg', data: guardianTrends.map(function(t) { return t.baseline_mean; }), backgroundColor: '#475569', borderRadius: 4 },
-          { label: '7d Forecast', data: guardianTrends.map(function(t) { var fc = t.forecast_7d; return fc ? fc.mid : 0; }), backgroundColor: '#818cf8', borderRadius: 4 }
-        ]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
-    });
-  }
-
-  // Benchmark radar
-  var ctxB = document.getElementById('chartBench');
-  if (ctxB && benchmarks.length) {
-    charts.bench = new Chart(ctxB, {
-      type: 'radar',
-      data: {
-        labels: benchmarks.map(function(b) { return b.category; }),
-        datasets: [
-          { label: 'Guardian', data: benchmarks.map(function(b) { return b.guardian_score || 0; }), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)' },
-          { label: 'Hasaki', data: benchmarks.map(function(b) { return b.hasaki_score || 0; }), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)' },
-          { label: 'Watsons', data: benchmarks.map(function(b) { return b.watsons_score || 0; }), borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } },
-        scales: { r: { grid: { color: '#334155' }, ticks: { color: '#94a3b8', backdropColor: 'transparent' }, pointLabels: { color: '#94a3b8', font: { size: 11 } } } }
-      }
-    });
-  }
-}
-
-function renderMultimodal(mm) {
-  if (!mm || !mm.total_images) return '';
-  return '<div class="card full"><h3>Product Image Analysis</h3>' +
-    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px">' +
-    '<div>Total Images: <b>' + (mm.total_images || 0) + '</b></div><div>Defect Rate: <b>' + fmtPct(mm.defect_rate) + '</b></div>' +
-    '<div>Expiry Concern: <b>' + fmtPct(mm.expiry_concern_rate) + '</b></div><div>Damaged Package: <b>' + fmtPct(mm.damaged_package_rate) + '</b></div>' +
-    '</div></div>';
-}
-
-function loadDashboard() {
-  var content = document.getElementById('content');
-  var statusEl = document.getElementById('status');
-  var lastRef = document.getElementById('lastRefresh');
-
-  try {
-    fetch(API).then(function(res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function(data) {
-      var dd = (data.dashboard_data || data);
-      var kpis = dd.kpis || {};
-      var rv = dd.role_views || {};
-      var roleView = rv[currentRole] || {};
-      var alerts = dd.alerts || [];
-      var execSummary = data.executive_summary || '';
-      var compIntel = dd.competitive_intelligence;
-
-      statusEl.textContent = 'OK · ' + fmtNum(kpis.total_feedback || 0) + ' feedbacks';
-      lastRef.textContent = new Date().toLocaleTimeString('vi-VN');
-      destroyCharts();
-
-      var html = renderKPIs(kpis);
-
-      if (currentRole === 'leadership') {
-        html += renderExecutiveSummary(execSummary);
-        html += renderAlerts(alerts.filter(function(a) { return a.severity === 'critical'; }));
-        html += '<div class="grid-2"><div class="card"><h3>Sentiment Distribution</h3><div class="chart-wrap"><canvas id="chartSentiment"></canvas></div></div><div class="card"><h3>Top Topics (Guardian)</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div></div>';
-        var trendHTML = '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
-        html += (dd.trend_analysis && dd.trend_analysis.length) ? trendHTML : '';
-        if (compIntel) html += renderCompetitiveIntel(compIntel);
-      } else if (currentRole === 'customer_service') {
-        html += renderExecutiveSummary(execSummary);
-        html += renderAlerts(alerts.filter(function(a) { return a.route === 'customer_service'; }));
-        html += renderSummaryTable(dd, roleView);
-        if (dd.response_suggestions) html += renderResponseTemplates(dd.response_suggestions);
-        if (dd.conversation_analytics) html += renderConversation(dd.conversation_analytics);
-      } else if (currentRole === 'commercial') {
-        if (dd.benchmark && dd.benchmark.length) {
-          html += '<div class="card full"><h3>Benchmark Comparison</h3><div class="chart-wrap tall"><canvas id="chartBench"></canvas></div></div>';
-        }
-        html += '<div class="card full"><h3>Top Topics</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div>';
-        html += renderSummaryTable(dd, roleView);
-        if (compIntel) html += renderCompetitiveIntel(compIntel);
-      } else if (currentRole === 'marketing') {
-        if (dd.trend_analysis && dd.trend_analysis.length) {
-          html += '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
-        }
-        html += '<div class="grid-2"><div class="card"><h3>Sentiment Distribution</h3><div class="chart-wrap"><canvas id="chartSentiment"></canvas></div></div><div class="card"><h3>Top Topics</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div></div>';
-        html += renderSummaryTable(dd, roleView);
-      } else if (currentRole === 'ecommerce') {
-        html += renderAlerts(alerts.filter(function(a) { return a.route === 'operations'; }));
-        if (dd.trend_analysis && dd.trend_analysis.length) {
-          html += '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
-        }
-        if (dd.multimodal_analysis) html += renderMultimodal(dd.multimodal_analysis);
-        html += renderSummaryTable(dd, roleView);
-      }
-
-      content.innerHTML = html;
-      setTimeout(function() { initCharts(dd); }, 100);
-    }).catch(function(e) {
-      content.innerHTML = '<div class="error">Error: ' + e.message + '<br><small>Make sure the API server is running (uvicorn api.ingest:app)</small></div>';
-      statusEl.textContent = 'Connection Error';
-    });
-  } catch(e) {
-    content.innerHTML = '<div class="error">' + e.message + '</div>';
-  }
-}
-
-document.getElementById('tabs').addEventListener('click', function(e) {
-  var tab = e.target.closest('.tab');
-  if (!tab) return;
-  var tabs = document.querySelectorAll('.tab');
-  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-  tab.classList.add('active');
-  currentRole = tab.dataset.role;
-  document.getElementById('content').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
-  loadDashboard();
-});
-
-loadDashboard();
-setInterval(loadDashboard, 30000);
+const API='/api/dashboard';const REFRESH_MS=5000;let raw=null,currentRole='leadership',charts={},filtersReady=false;
+const questions={leadership:'Vấn đề nào nghiêm trọng nhất, ai sở hữu và cần làm gì trước?',customer_service:'Case nào cần xử lý trước, trả lời thế nào và chuyển cho team nào?',commercial:'Danh mục/sản phẩm nào đang rủi ro và Guardian yếu hơn đối thủ ở đâu?',marketing:'Campaign/thông điệp nào gây phản ứng tiêu cực và cần cải thiện gì?',ecommerce:'Kênh online nào có vấn đề, lỗi nằm ở bước nào trong funnel?'};
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=v=>Number(v||0).toLocaleString('vi-VN');const pct=v=>`${Number(v||0).toFixed(1)}%`;
+function destroyCharts(){Object.values(charts).forEach(c=>c&&c.destroy());charts={}}
+function empty(msg='Chưa có dữ liệu phù hợp với bộ lọc hiện tại.'){return `<div class="empty">${esc(msg)}</div>`}
+function kpi(label,value,hint,cls=''){return `<div class="kpi ${cls}"><label>${esc(label)}</label><strong>${esc(value)}</strong><small>${esc(hint)}</small></div>`}
+function table(headers,rows){if(!rows.length)return empty();return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function selectOptions(id,values,label){const el=document.getElementById(id);el.innerHTML=`<option value="all">All ${label}</option>`+(values||[]).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
+function hasPath(obj,path){return path.split('.').every(k=>{if(obj&&Object.prototype.hasOwnProperty.call(obj,k)){obj=obj[k];return true}return false})}
+function validateDashboardContract(payload){const dd=payload.dashboard_data||payload,required=['kpis','alerts','decision_support','decision_support.filter_options','decision_support.evidence_catalog','decision_support.leadership','decision_support.leadership.business_kpis','decision_support.leadership.structured_summary','decision_support.leadership.decision_panel','decision_support.customer_service','decision_support.customer_service.priority_queue','decision_support.customer_service.complaint_breakdown','decision_support.customer_service.escalation_routes','decision_support.commercial','decision_support.commercial.category_benchmark','decision_support.commercial.product_risks','decision_support.commercial.competitor_opportunity','decision_support.marketing','decision_support.marketing.campaign_sentiment','decision_support.marketing.social_listening_feed','decision_support.marketing.message_recommendations','decision_support.ecommerce','decision_support.ecommerce.channel_comparison','decision_support.ecommerce.funnel_issues','decision_support.ecommerce.marketplace_operations'];const missing=required.filter(p=>!hasPath(dd,p));if(missing.length)throw new Error('Missing required dashboard payload fields: '+missing.join(', '));return dd}
+function schemaNotice(dd){const missing=(dd.schema_report&&dd.schema_report.missing_source_fields)||[];if(!missing.length)return '';return `<div class="error" style="margin-bottom:14px"><b>Missing source fields reported by backend</b><br>${missing.map(esc).join('<br>')}</div>`}
+function initFilters(ds){if(filtersReady)return;const o=ds.filter_options||{};selectOptions('fSource',o.source,'sources');selectOptions('fBrand',o.brand,'brands');selectOptions('fCategory',o.category,'categories');selectOptions('fSentiment',o.sentiment,'sentiments');selectOptions('fTopic',o.topic,'topics');selectOptions('fSeverity',o.severity,'severity');['fDate','fSource','fBrand','fCategory','fSentiment','fTopic','fSeverity'].forEach(id=>document.getElementById(id).addEventListener('change',render));document.getElementById('resetFilters').onclick=()=>{['fDate','fSource','fBrand','fCategory','fSentiment','fTopic','fSeverity'].forEach(id=>document.getElementById(id).value='all');render()};filtersReady=true}
+function activeFilters(){return {days:document.getElementById('fDate').value,source:document.getElementById('fSource').value,brand:document.getElementById('fBrand').value,category:document.getElementById('fCategory').value,sentiment:document.getElementById('fSentiment').value,topic:document.getElementById('fTopic').value,severity:document.getElementById('fSeverity').value}}
+function filteredRecords(ds){const f=activeFilters(),all=ds.evidence_catalog||[];let maxDate=0;all.forEach(r=>{const t=Date.parse(r.timestamp);if(t>maxDate)maxDate=t});return all.filter(r=>{if(f.source!=='all'&&r.source!==f.source)return false;if(f.brand!=='all'&&r.brand!==f.brand)return false;if(f.category!=='all'&&r.product_category!==f.category)return false;if(f.sentiment!=='all'&&r.sentiment!==f.sentiment)return false;if(f.topic!=='all'&&!(r.topics||[]).includes(f.topic))return false;if(f.days!=='all'&&maxDate-Date.parse(r.timestamp)>Number(f.days)*86400000)return false;return true})}
+function filteredAlerts(dd){const f=activeFilters();return (dd.alerts||[]).filter(a=>{if(f.severity!=='all'&&a.severity!==f.severity)return false;if(f.topic!=='all'&&a.topic!==f.topic)return false;if(f.source!=='all'&&!Object.keys(a.source_distribution||{}).includes(f.source))return false;return true})}
+function sentimentFrom(records){const out={positive:0,neutral:0,negative:0};records.forEach(r=>out[r.sentiment]=(out[r.sentiment]||0)+1);return out}
+function topicFrom(records){const c={};records.forEach(r=>(r.topics||[]).forEach(t=>c[t]=(c[t]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function renderKpis(items){return `<div class="kpis">${items.join('')}</div>`}
+function renderAlerts(alerts,title='Priority alerts'){if(!alerts.length)return `<section class="card"><h2>${title}</h2>${empty()}</section>`;return `<section class="card"><h2>${title}</h2>${alerts.map(a=>`<article class="alert ${esc(a.severity)}" data-alert="${esc(a.alert_id)}"><span class="sev">${esc(a.severity)}</span><div><div class="topic">${esc(a.topic_label_vi||a.topic)}</div><div class="meta">${esc(a.message)} · Evidence ${num(a.evidence_count)}</div></div><div class="owner"><b>${esc(a.owner)}</b><br>${esc(a.sla)}</div></article>`).join('')}</section>`}
+function soWhat(text){return `<div class="insight"><b>So what?</b> ${esc(text)}</div>`}
+function chartCanvas(id,tall=false){return `<div class="chart ${tall?'tall':''}"><canvas id="${id}"></canvas></div>`}
+function makeChart(id,config){if(typeof Chart==='undefined'||!document.getElementById(id))return;charts[id]=new Chart(document.getElementById(id),config)}
+function chartSentiment(records){const s=sentimentFrom(records);makeChart('sentimentChart',{type:'doughnut',data:{labels:['Positive','Neutral','Negative'],datasets:[{data:[s.positive,s.neutral,s.negative],backgroundColor:['#28d391','#71869e','#ff5c70'],borderWidth:0}]},options:{maintainAspectRatio:false,plugins:{legend:{labels:{color:'#b8c9da'}}}}})}
+function chartTopics(records,id='topicChart'){const t=topicFrom(records).slice(0,8);makeChart(id,{type:'bar',data:{labels:t.map(x=>x[0]),datasets:[{label:'Mentions',data:t.map(x=>x[1]),backgroundColor:'#22d3d0'}]},options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{ticks:{color:'#8ba1b8'},grid:{color:'#1d334b'}},y:{ticks:{color:'#b8c9da'},grid:{display:false}}},plugins:{legend:{display:false}}}})}
+function renderLeadership(dd,ds,records,alerts){const x=ds.leadership||{},b=x.business_kpis||{},s=x.structured_summary||{},risk=b.competitor_risk;let html=renderKpis([kpi('Total VoC',num(dd.kpis.total_feedback),'Demo volume — source integration later'),kpi('Negative sentiment',pct(dd.kpis.negative_pct),'Customer experience risk','warn'),kpi('Critical issues',num(b.critical_issues),'Require executive attention','danger'),kpi('Emerging spike',b.emerging_spike||'—','Fastest-rising issue','warn'),kpi('Competitor risk',risk?`${risk.category} (${risk.gap})`:'No material gap','Guardian vs strongest competitor')]);html+=`<div class="grid2"><section class="card"><h2>Executive decision brief</h2><div class="summary"><div class="summary-row"><b>Top issue</b><span>${esc(s.top_issue)}</span></div><div class="summary-row"><b>Business impact</b><span>${esc(s.business_impact)}</span></div><div class="summary-row"><b>Likely root cause</b><span>${esc(s.likely_root_cause)}</span></div><div class="summary-row"><b>Recommended action</b><span>${esc(s.recommended_action)}</span></div></div></section><section class="card"><h2>Sentiment distribution</h2>${chartCanvas('sentimentChart')}${soWhat(`Negative feedback is ${pct(dd.kpis.negative_pct)}; prioritize issues with critical evidence and cross-channel impact.`)}</section></div>`;html+=renderAlerts(alerts,'Executive alerts — click for evidence');const rows=(x.decision_panel||[]).filter(a=>alerts.some(v=>v.alert_id===a.alert_id)).map(a=>`<tr><td><span class="pill ${esc(a.severity)}">${esc(a.severity)}</span></td><td>${esc(a.topic_label_vi||a.topic)}</td><td>${esc(a.owner)}</td><td>${esc(a.action)}</td><td>${esc(a.sla)}</td><td><button class="reset" data-alert="${esc(a.alert_id)}">Evidence</button></td></tr>`);html+=`<section class="card"><h2>Decision panel</h2>${table(['Priority','Issue','Owner','Recommended action','Deadline',''],rows)}</section>`;return html}
+function renderCS(dd,ds,records,alerts){const x=ds.customer_service||{},queue=(x.priority_queue||[]).filter(r=>recordVisible(r,records));const breakdown=x.complaint_breakdown||[];const urgent=queue.filter(r=>r.urgency).length;let html=renderKpis([kpi('Priority cases',num(queue.length),'Sorted by urgency'),kpi('Critical cases',num(queue.filter(r=>r.priority_label==='Critical').length),'Shortest SLA','danger'),kpi('Urgent signals',num(urgent),'Needs human review','warn'),kpi('Top complaint',breakdown[0]?.topic_label_vi||'—',breakdown[0]?`${breakdown[0].count} negative mentions`:'No complaint'),kpi('Escalation routes',num((x.escalation_routes||[]).length),'Owner mapping available')]);html+=renderAlerts(alerts.filter(a=>a.route==='customer_service'||a.owner?.includes('CS')),'CS alerts — click for evidence');const qRows=queue.map(r=>`<tr><td><span class="pill ${r.priority_label==='Critical'?'critical':'high'}">${esc(r.priority_label)}</span></td><td>${esc(r.topic_label_vi)}</td><td>${esc(r.source)}</td><td>${esc((r.text||'').slice(0,120))}</td><td>${esc(r.sla)}</td><td>${esc(r.owner)}</td><td><button class="reset" data-case="${esc(r.feedback_id)}">Response</button></td></tr>`);html+=`<section class="card"><h2>Ticket priority queue</h2>${table(['Priority','Case type','Source','Example','SLA','Escalate to',''],qRows)}</section><div class="grid2"><section class="card"><h2>Complaint type breakdown</h2>${chartCanvas('complaintChart')}${soWhat(`${breakdown[0]?.topic_label_vi||'No complaint'} is the largest complaint cluster; align staffing and macros to this queue.`)}</section><section class="card"><h2>Escalation routing</h2>${table(['Issue','Route to','SLA'],(x.escalation_routes||[]).map(r=>`<tr><td>${esc(r.topic_label_vi)}</td><td>${esc(r.owner)}</td><td>${esc(r.sla)}</td></tr>`))}</section></div>`;return html}
+function renderCommercial(dd,ds,records){const x=ds.commercial||{},bench=x.category_benchmark||[],risks=x.product_risks||[],opp=x.competitor_opportunity||{},largest=(opp.risks||[])[0];let html=renderKpis([kpi('Categories benchmarked',num(bench.length),'Guardian / Hasaki / Watsons'),kpi('Risk products',num(risks.length),'Negative clusters'),kpi('Largest competitor gap',largest?largest.gap:'—',largest?.category||'No material gap','danger'),kpi('Guardian top score',Math.max(0,...bench.map(r=>Number(r.guardian_score||0))).toFixed(2),'Across compared categories'),kpi('Evidence-linked rows',num(bench.reduce((n,r)=>n+(r.evidence_ids||[]).length,0)),'Drilldown available')]);const bRows=bench.map(r=>`<tr><td>${esc(r.category)}</td><td class="score">${esc(r.guardian_score)}</td><td>${esc(r.hasaki_score)}</td><td>${esc(r.watsons_score)}</td><td>${esc((r.guardian_weakness||[]).join(', '))}</td><td>${esc(Object.values(r.sample_size||{}).join(' / '))}</td></tr>`);html+=`<div class="grid2"><section class="card"><h2>Category benchmark</h2>${table(['Category','Guardian','Hasaki','Watsons','Guardian weakness','Sample G/H/W'],bRows)}</section><section class="card"><h2>Benchmark comparison</h2>${chartCanvas('benchmarkChart')}${soWhat(largest?`Guardian's largest measured gap is ${largest.gap} in ${largest.category}; validate sample size before commercial action.`:'No material competitor gap detected in the current sample.')}</section></div>`;const pRows=risks.map((r,i)=>`<tr><td>${esc(r.product)}</td><td>${esc(r.category)}</td><td>${esc(r.topic_label_vi||r.issue)}</td><td>${num(r.negative_count)}</td><td>${esc(r.suggested_action)}</td><td><button class="reset" data-risk="${i}">View evidence</button></td></tr>`);html+=`<section class="card"><h2>Product risk list · click evidence to inspect customer feedback</h2>${pRows.length?table(['Product','Category','Issue','Negative count','Suggested action','Evidence'],pRows):empty('No product-level negative feedback is available in the current data.')}</section><section class="card"><h2>Competitor opportunity</h2><div class="summary-row"><b>Narrative</b><span>${esc(opp.narrative||'Chưa đủ dữ liệu competitor để tạo narrative.')}</span></div>${(opp.recommendations||[]).length?`<div class="feed">${opp.recommendations.map(r=>`<div class="post"><p>${esc(typeof r==='string'?r:(r.recommendation||r.action||JSON.stringify(r)))}</p></div>`).join('')}</div>`:''}</section>`;return html}
+function renderMarketing(dd,ds,records){const x=ds.marketing||{},campaigns=x.campaign_sentiment||[],social=(x.social_listening_feed||[]).filter(r=>recordMatches(r));const negative=social.filter(r=>r.sentiment==='negative').length;let html=renderKpis([kpi('Campaigns tracked',num(campaigns.length),'Named campaign/policy'),kpi('Social mentions',num(social.length),'Representative feed'),kpi('Negative social',social.length?pct(negative/social.length*100):'0.0%','Message risk','warn'),kpi('Top message issue',(x.message_recommendations||[])[0]?.problem||'—','Needs clarification'),kpi('Recommendations',num((x.message_recommendations||[]).length),'Ready for marketing')]);const cRows=campaigns.map(r=>`<tr><td>${esc(r.campaign)}</td><td>${num(r.positive)}</td><td>${num(r.neutral)}</td><td>${num(r.negative)}</td><td>${esc(r.main_complaint)}</td></tr>`);html+=`<section class="card"><h2>Campaign sentiment</h2>${cRows.length?table(['Campaign / policy','Positive','Neutral','Negative','Main complaint'],cRows):empty('No campaign/policy information is available in the current feedback data.')}</section><div class="grid2"><section class="card"><h2>Social listening feed</h2>${social.length?`<div class="feed">${social.map(r=>`<article class="post"><small>${esc(r.source)} · ${esc(r.sentiment)} · ${esc(r.primary_topic)}</small><p>“${esc(r.text)}”</p><small>Suggested action: ${esc(r.suggested_action)}</small></article>`).join('')}</div>`:empty()}</section><section class="card"><h2>Message improvement recommendations</h2>${table(['Customer confusion','Marketing action'],(x.message_recommendations||[]).map(r=>`<tr><td>${esc(r.problem)}</td><td>${esc(r.action)}</td></tr>`))}</section></div><section class="card"><h2>Conversation topics</h2>${chartCanvas('topicChart')}${soWhat(`${topicFrom(records)[0]?.[0]||'No topic'} has the highest filtered mention volume; use evidence feed to refine the customer message.`)}</section>`;return html}
+function renderEcommerce(dd,ds,records,alerts){const x=ds.ecommerce||{},channels=x.channel_comparison||[],ops=x.marketplace_operations||[],worst=[...channels].sort((a,b)=>b.negative_pct-a.negative_pct)[0];let html=renderKpis([kpi('Online feedback',num(channels.reduce((n,r)=>n+r.feedback_count,0)),'Across active channels'),kpi('Highest-risk channel',worst?.channel||'—',worst?`${pct(worst.negative_pct)} negative`:'No channel'),kpi('Operations issues',num(ops.length),'Ranked issue/channel pairs'),kpi('Funnel steps affected',num((x.funnel_issues||[]).filter(r=>r.issue_count).length),'Search to delivery','warn'),kpi('Ops alerts',num(alerts.filter(a=>a.route==='operations').length),'Requires channel action','danger')]);html+=renderAlerts(alerts.filter(a=>a.route==='operations'||a.owner?.includes('E-commerce')),'E-commerce alerts — click for evidence');const chRows=channels.map(r=>`<tr><td>${esc(r.channel)}</td><td>${num(r.feedback_count)}</td><td>${pct(r.negative_pct)}</td><td>${esc(r.top_issue)}</td></tr>`);html+=`<div class="grid2"><section class="card"><h2>Channel comparison</h2>${table(['Channel','Feedback','Negative %','Top issue'],chRows)}</section><section class="card"><h2>Channel risk</h2>${chartCanvas('channelChart')}${soWhat(worst?`${worst.channel} has the highest negative share (${pct(worst.negative_pct)}); prioritize its top issue: ${worst.top_issue}.`:'No channel comparison available.')}</section></div><section class="card"><h2>Funnel issue map</h2><div class="funnel">${(x.funnel_issues||[]).map(r=>`<div class="step"><b>${esc(r.step)}</b><strong>${num(r.issue_count)}</strong><small>${esc(r.main_issue||'No signal')}</small></div>`).join('')}</div></section>`;const opRows=ops.map(r=>`<tr><td>${esc(r.issue)}</td><td>${esc(r.channel)}</td><td>${num(r.count)}</td><td>${esc(r.recommended_action)}</td></tr>`);html+=`<section class="card"><h2>Marketplace operations</h2>${table(['Issue','Channel','Count','Recommended action'],opRows)}</section>`;return html}
+function recordMatches(r){const f=activeFilters();if(f.source!=='all'&&r.source!==f.source)return false;if(f.brand!=='all'&&r.brand!==f.brand)return false;if(f.category!=='all'&&r.product_category!==f.category)return false;if(f.sentiment!=='all'&&r.sentiment!==f.sentiment)return false;if(f.topic!=='all'&&!(r.topics||[]).includes(f.topic)&&r.primary_topic!==f.topic)return false;return true}
+function recordVisible(row,records){return records.some(r=>String(r.feedback_id)===String(row.feedback_id))}
+function bindDetails(dd,ds){document.querySelectorAll('[data-alert]').forEach(el=>el.onclick=()=>openAlert((dd.alerts||[]).find(a=>a.alert_id===el.dataset.alert)));document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>openCase((ds.customer_service?.priority_queue||[]).find(r=>String(r.feedback_id)===el.dataset.case)));document.querySelectorAll('[data-risk]').forEach(el=>el.onclick=()=>openProductRisk((ds.commercial?.product_risks||[])[Number(el.dataset.risk)]))}
+function openDrawer(title,severity,html){document.getElementById('drawerTitle').textContent=title;const s=document.getElementById('drawerSeverity');s.textContent=severity||'Evidence';s.className=`pill ${severity||''}`;document.getElementById('drawerContent').innerHTML=html;document.getElementById('drawerBg').classList.add('open')}
+function openAlert(a){if(!a)return;const samples=(a.sample_feedback||[]).map((r,i)=>`<div class="evidence"><small>#${i+1} · ${esc(r.source)} · ${esc(r.sentiment)} · ${esc(r.feedback_id)}</small><p>“${esc(r.text)}”</p></div>`).join('');openDrawer(a.topic_label_vi||a.topic,a.severity,`<div class="drawer-section"><h3>Why this alert</h3><p>${esc(a.message)}</p><p class="muted">${num(a.evidence_count)} evidence IDs · Sources: ${esc(Object.entries(a.source_distribution||{}).map(([k,v])=>`${k} ${v}`).join(', '))}</p></div><div class="drawer-section"><h3>Likely root cause</h3><p>${esc(a.likely_root_cause)}</p></div><div class="drawer-section"><h3>Owner & action</h3><p><b>${esc(a.owner)}</b> · SLA ${esc(a.sla)}</p><p>${esc(a.action)}</p></div><div class="drawer-section"><h3>Sample evidence</h3>${samples||empty('Không có sample text trong payload hiện tại.')}</div>`)}
+function openProductRisk(r){if(!r)return;const samples=(r.sample_feedback||[]).map((item,i)=>`<div class="evidence"><small>#${i+1} · ${esc(item.source)} · ${esc(item.sentiment)} · ${esc(item.feedback_id)}</small><p>“${esc(item.text)}”</p><small>${esc(item.product_name||item.product_category)} · ${esc(item.timestamp)}</small></div>`).join('');openDrawer(r.product,'high',`<div class="drawer-section"><h3>Product risk</h3><p><b>${esc(r.topic_label_vi||r.issue)}</b> · ${num(r.negative_count)} negative feedbacks</p><p class="muted">Category: ${esc(r.category)} · Evidence IDs: ${esc((r.evidence_ids||[]).join(', '))}</p></div><div class="drawer-section"><h3>Owner & recommended action</h3><p><b>${esc(r.owner)}</b> · SLA ${esc(r.sla)}</p><p>${esc(r.suggested_action)}</p></div><div class="drawer-section"><h3>Customer evidence</h3>${samples||empty('Không có sample feedback trong payload hiện tại.')}</div>`)}
+function openCase(c){if(!c)return;openDrawer(c.topic_label_vi||c.topic,c.priority_label?.toLowerCase(),`<div class="drawer-section"><h3>Customer feedback</h3><div class="evidence"><small>${esc(c.source)} · ${esc(c.feedback_id)}</small><p>“${esc(c.text)}”</p></div></div><div class="drawer-section"><h3>Suggested response</h3><p style="white-space:pre-line">${esc(c.suggested_reply||'Chưa có response template phù hợp; cần CS review thủ công.')}</p></div><div class="drawer-section"><h3>Escalation</h3><p><b>${esc(c.owner)}</b> · SLA ${esc(c.sla)}</p><p>${esc(c.action)}</p></div>`)}
+function render(){if(!raw)return;destroyCharts();const dd=validateDashboardContract(raw),ds=dd.decision_support,records=filteredRecords(ds),alerts=filteredAlerts(dd);document.getElementById('filterCount').textContent=`${num(records.length)} evidence records match`;document.getElementById('roleQuestion').textContent=questions[currentRole];let html='';if(currentRole==='leadership')html=renderLeadership(dd,ds,records,alerts);if(currentRole==='customer_service')html=renderCS(dd,ds,records,alerts);if(currentRole==='commercial')html=renderCommercial(dd,ds,records);if(currentRole==='marketing')html=renderMarketing(dd,ds,records);if(currentRole==='ecommerce')html=renderEcommerce(dd,ds,records,alerts);document.getElementById('content').className='';document.getElementById('content').innerHTML=schemaNotice(dd)+html;bindDetails(dd,ds);setTimeout(()=>{if(currentRole==='leadership')chartSentiment(records);if(currentRole==='customer_service'){const b=ds.customer_service?.complaint_breakdown||[];makeChart('complaintChart',{type:'bar',data:{labels:b.map(r=>r.topic_label_vi),datasets:[{data:b.map(r=>r.count),backgroundColor:'#4f8cff'}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8ba1b8'},grid:{color:'#1d334b'}},y:{ticks:{color:'#b8c9da'},grid:{display:false}}}}})}if(currentRole==='commercial'){const b=ds.commercial?.category_benchmark||[];makeChart('benchmarkChart',{type:'radar',data:{labels:b.map(r=>r.category),datasets:[{label:'Guardian',data:b.map(r=>r.guardian_score),borderColor:'#22d3d0',backgroundColor:'#22d3d022'},{label:'Hasaki',data:b.map(r=>r.hasaki_score),borderColor:'#ff5c70',backgroundColor:'#ff5c7014'},{label:'Watsons',data:b.map(r=>r.watsons_score),borderColor:'#9b87f5',backgroundColor:'#9b87f514'}]},options:{maintainAspectRatio:false,scales:{r:{min:1,max:5,ticks:{display:false},grid:{color:'#29415b'},pointLabels:{color:'#aabdd0'}}},plugins:{legend:{labels:{color:'#b8c9da'}}}}})}if(currentRole==='marketing')chartTopics(records);if(currentRole==='ecommerce'){const c=ds.ecommerce?.channel_comparison||[];makeChart('channelChart',{type:'bar',data:{labels:c.map(r=>r.channel),datasets:[{label:'Negative %',data:c.map(r=>r.negative_pct),backgroundColor:'#ff5c70'}]},options:{maintainAspectRatio:false,scales:{x:{ticks:{color:'#b8c9da'},grid:{display:false}},y:{max:100,ticks:{color:'#8ba1b8'},grid:{color:'#1d334b'}}},plugins:{legend:{display:false}}}})}},30)}
+async function loadDashboard(){try{const res=await fetch(`${API}?_=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);raw=await res.json();const dd=validateDashboardContract(raw),ds=dd.decision_support;initFilters(ds);document.getElementById('status').textContent='LIVE · DEMO DATA';document.getElementById('lastRefresh').textContent=`Refreshed ${new Date().toLocaleTimeString('vi-VN')}`;render()}catch(e){document.getElementById('status').textContent='CONNECTION ERROR';document.getElementById('content').className='';document.getElementById('content').innerHTML=`<div class="error"><b>Dashboard cannot load</b><br>${esc(e.message)}<br><small>Restart with: python -m uvicorn api.ingest:app --reload</small></div>`}}
+document.getElementById('tabs').onclick=e=>{const tab=e.target.closest('.tab');if(!tab)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));tab.classList.add('active');currentRole=tab.dataset.role;render()};document.getElementById('closeDrawer').onclick=()=>document.getElementById('drawerBg').classList.remove('open');document.getElementById('drawerBg').onclick=e=>{if(e.target.id==='drawerBg')e.currentTarget.classList.remove('open')};
+loadDashboard();setInterval(loadDashboard,REFRESH_MS);
 </script>
 </body>
 </html>

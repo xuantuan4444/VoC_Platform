@@ -75,6 +75,92 @@ def _pick_text(csv_row: dict[str, Any], *keys: str) -> str:
     return ""
 
 
+_MISSING_VALUES = {"", "N/A", "NA", "None", "none", "null", "NULL", "nan", "NaN"}
+
+PRODUCT_NAME_KEYS = ("product_name", "product", "item_name", "sku_name", "product_title")
+CAMPAIGN_KEYS = (
+    "campaign",
+    "campaign_name",
+    "promotion_name",
+    "policy",
+    "policy_name",
+    # Threads source uses this field for the same business concept.
+    "campaign_or_policy_mentioned",
+)
+AUDIT_KEYS = PRODUCT_NAME_KEYS + CAMPAIGN_KEYS + ("product_id", "metadata_json")
+
+
+def _clean_value(value: Any) -> str | None:
+    """Return a displayable string value, or None for empty placeholders."""
+    if value is None:
+        return None
+    if isinstance(value, (dict, list, tuple, set)):
+        return None
+    text = str(value).strip()
+    return None if text in _MISSING_VALUES else text
+
+
+def _parse_metadata(raw: dict[str, Any]) -> dict[str, Any]:
+    """Merge metadata and metadata_json into a dictionary without raising."""
+    metadata: dict[str, Any] = {}
+    raw_metadata = raw.get("metadata")
+    if isinstance(raw_metadata, dict):
+        metadata.update(raw_metadata)
+
+    raw_metadata_json = raw.get("metadata_json")
+    if isinstance(raw_metadata_json, dict):
+        metadata.update(raw_metadata_json)
+    elif isinstance(raw_metadata_json, str) and raw_metadata_json.strip():
+        try:
+            parsed = json.loads(raw_metadata_json)
+            if isinstance(parsed, dict):
+                metadata.update(parsed)
+        except (json.JSONDecodeError, TypeError, ValueError):
+            metadata["metadata_json_parse_error"] = True
+            metadata["metadata_json_raw"] = raw_metadata_json
+    return metadata
+
+
+def _first_from(mapping: dict[str, Any], keys: tuple[str, ...]) -> str | None:
+    for key in keys:
+        value = _clean_value(mapping.get(key))
+        if value:
+            return value
+    return None
+
+
+def _canonical_product_name(raw: dict[str, Any], metadata: dict[str, Any]) -> str | None:
+    return _first_from(metadata, PRODUCT_NAME_KEYS) or _first_from(raw, PRODUCT_NAME_KEYS)
+
+
+def _canonical_campaign(raw: dict[str, Any], metadata: dict[str, Any]) -> str | None:
+    return _first_from(metadata, CAMPAIGN_KEYS) or _first_from(raw, CAMPAIGN_KEYS)
+
+
+def _enrich_metadata(raw: dict[str, Any], metadata: dict[str, Any]) -> dict[str, Any]:
+    """Preserve source-specific audit fields and parsed metadata_json."""
+    enriched = dict(_parse_metadata(raw))
+    enriched.update(metadata)
+    for key in AUDIT_KEYS:
+        value = raw.get(key)
+        if key not in enriched and _clean_value(value):
+            enriched[key] = value
+    return enriched
+
+
+def _finalize_feedback(
+    raw: dict[str, Any],
+    feedback: dict[str, Any],
+    metadata: dict[str, Any],
+) -> dict[str, Any]:
+    """Attach canonical source fields required by downstream dashboard models."""
+    enriched_metadata = _enrich_metadata(raw, metadata)
+    feedback["metadata"] = enriched_metadata
+    feedback["product_name"] = _canonical_product_name(raw, enriched_metadata)
+    feedback["campaign"] = _canonical_campaign(raw, enriched_metadata)
+    return feedback
+
+
 # ── per-platform normalizers ─────────────────────────────────────────────────
 
 def normalize_shopee(raw: dict[str, Any]) -> dict[str, Any]:
@@ -99,7 +185,7 @@ def normalize_shopee(raw: dict[str, Any]) -> dict[str, Any]:
         v = _bool(raw.get("review_text_present"))
         metadata["review_text_present"] = v
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("feedback_id", "")),
         "source": "shopee",
         "channel_type": "review",
@@ -112,7 +198,7 @@ def normalize_shopee(raw: dict[str, Any]) -> dict[str, Any]:
         "is_spike_event": _bool(raw.get("is_spike_event", False)),
         "data_origin": "simulation",
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 def normalize_tiktokshop(raw: dict[str, Any]) -> dict[str, Any]:
@@ -139,7 +225,7 @@ def normalize_tiktokshop(raw: dict[str, Any]) -> dict[str, Any]:
     if raw.get("review_text_present"):
         metadata["review_text_present"] = _bool(raw.get("review_text_present"))
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("feedback_id", "")),
         "source": "tiktokshop",
         "channel_type": "review",
@@ -152,7 +238,7 @@ def normalize_tiktokshop(raw: dict[str, Any]) -> dict[str, Any]:
         "is_spike_event": _bool(raw.get("is_spike_event", False)),
         "data_origin": "simulation",
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 def normalize_guardian_ecom(raw: dict[str, Any]) -> dict[str, Any]:
@@ -181,7 +267,7 @@ def normalize_guardian_ecom(raw: dict[str, Any]) -> dict[str, Any]:
         "product_line": raw.get("product_line", ""),
     }
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("feedback_id", "")),
         "source": "guardian_ecom",
         "channel_type": "website_review",
@@ -194,7 +280,7 @@ def normalize_guardian_ecom(raw: dict[str, Any]) -> dict[str, Any]:
         "is_spike_event": _bool(raw.get("is_spike_event", False)),
         "data_origin": "simulation",
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 def normalize_chat(raw: dict[str, Any]) -> dict[str, Any]:
@@ -229,7 +315,7 @@ def normalize_chat(raw: dict[str, Any]) -> dict[str, Any]:
         "product_line": raw.get("product_line", ""),
     }
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("interaction_id", "")),
         "source": "chat",
         "channel_type": "chat",
@@ -246,7 +332,7 @@ def normalize_chat(raw: dict[str, Any]) -> dict[str, Any]:
         "is_escalated": _bool(raw.get("escalated", False)),
         "is_followup_of": str(raw.get("is_followup_of", "")) if str(raw.get("is_followup_of", "")) not in ("", "N/A") else None,
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 def normalize_competitor(raw: dict[str, Any]) -> dict[str, Any]:
@@ -273,7 +359,7 @@ def normalize_competitor(raw: dict[str, Any]) -> dict[str, Any]:
         "product_line": raw.get("product_line", ""),
     }
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("feedback_id", "")),
         "source": "competitor",
         "channel_type": "review",
@@ -286,7 +372,7 @@ def normalize_competitor(raw: dict[str, Any]) -> dict[str, Any]:
         "is_spike_event": _bool(raw.get("is_spike_event", False)),
         "data_origin": "simulation",
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 def normalize_threads(raw: dict[str, Any]) -> dict[str, Any]:
@@ -323,7 +409,7 @@ def normalize_threads(raw: dict[str, Any]) -> dict[str, Any]:
         "product_line": raw.get("product_line", ""),
     }
 
-    return {
+    return _finalize_feedback(raw, {
         "feedback_id": str(raw.get("feedback_id", "")),
         "source": "threads",
         "channel_type": "social",
@@ -336,7 +422,7 @@ def normalize_threads(raw: dict[str, Any]) -> dict[str, Any]:
         "is_spike_event": _bool(raw.get("is_spike_event", False)),
         "data_origin": "simulation",
         "metadata": metadata,
-    }
+    }, metadata)
 
 
 # ── dispatcher ───────────────────────────────────────────────────────────────

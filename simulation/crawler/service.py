@@ -155,6 +155,9 @@ class SourceCrawler:
         total_duplicates = 0
         started_at = utc_now()
         try:
+            # Fetch every page currently available on the platform. The demo
+            # remains low-volume after reset because producers emit gradually;
+            # crawler should drain the current platform backlog at each poll.
             while True:
                 response = self._fetch_page(cursor)
                 if response.get("source") != source:
@@ -209,6 +212,10 @@ class SourceCrawler:
             return {"source": source, "status": "failed", "cursor_before": cursor_before, "cursor_after": cursor, "error": message}
 
     def run_forever(self, stop_event: threading.Event) -> None:
+        if os.getenv("SIMULATION_CRAWLER_INITIAL_DELAY", "").lower() in {"1", "true", "yes"}:
+            control = self.state.get_control(self.config.name)
+            interval = float(control.get("crawler_poll_seconds") or self.config.crawler_poll_seconds)
+            stop_event.wait(max(0.0, interval))
         while not stop_event.is_set():
             result = self.poll_once()
             print(json.dumps(result, ensure_ascii=False), flush=True)

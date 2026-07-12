@@ -211,6 +211,12 @@ class FeedbackItem(BaseModel):
     rating: float | None = None
     timestamp: str | None = None
     product_category: str | None = None
+    product_name: str | None = None
+    campaign: str | None = None
+    campaign_name: str | None = None
+    promotion_name: str | None = None
+    policy: str | None = None
+    policy_name: str | None = None
     metadata: dict[str, Any] | None = Field(default_factory=dict)
 
 
@@ -486,7 +492,9 @@ def _ensure_pipeline_run(db: Any = None) -> dict[str, Any]:
     global LATEST_RESULT, LATEST_PIPELINE_STATE, SEMANTIC_INDEX
 
     # Always prefer DB state over in-memory cache so deleting/resetting the DB
-    # is reflected after API restart and on the next dashboard request.
+    # and external PipelineBridge runs are reflected on the next dashboard request.
+    if db is None:
+        db = get_db()
     if db is not None:
         try:
             with db.connect() as conn:

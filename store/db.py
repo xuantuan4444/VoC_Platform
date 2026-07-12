@@ -76,9 +76,21 @@ def init_db(db_path: str | Path | None = None) -> Path:
 
     with sqlite3.connect(str(resolved)) as conn:
         conn.executescript(schema_sql)
+        _ensure_feedback_source_columns(conn)
 
     _ensure_sources(resolved)
     return resolved
+
+
+def _ensure_feedback_source_columns(conn: sqlite3.Connection) -> None:
+    """Backfill canonical source-field columns for existing SQLite DBs."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(feedbacks)").fetchall()}
+    if "product_name" not in columns:
+        conn.execute("ALTER TABLE feedbacks ADD COLUMN product_name TEXT")
+    if "campaign" not in columns:
+        conn.execute("ALTER TABLE feedbacks ADD COLUMN campaign TEXT")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_feedbacks_product_name ON feedbacks(product_name, timestamp)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_feedbacks_campaign ON feedbacks(campaign, timestamp)")
 
 
 def _ensure_sources(db_path: Path) -> None:

@@ -203,7 +203,15 @@ def _source_status(config: SourceConfig, health: dict[str, Any]) -> dict[str, An
     crawler = landing_store.source_status(config.name)
     stored = int(platform["stored_records"])
     collected = int(crawler["landing_records"])
-    backlog = max(0, stored - collected)
+    # Current backlog means records that are already available on the mock
+    # platform API but have not been pulled by the crawler yet. The crawler
+    # uses cursor checkpoints, so the monitor must use the same cursor-based
+    # logic instead of subtracting landing row counts. Landing can contain
+    # seeded rows, duplicates, or rows from previous checkpoints, which makes
+    # stored - landing_records an unreliable backlog signal.
+    latest_cursor = int(platform.get("latest_cursor") or stored)
+    crawler_cursor = int(crawler.get("cursor") or 0)
+    backlog = max(0, latest_cursor - crawler_cursor)
     control = producer.get("control", {})
     effective_producer_interval = float(control.get("producer_interval_seconds") or config.producer_interval_seconds)
     effective_crawler_interval = float(control.get("crawler_poll_seconds") or config.crawler_poll_seconds)
@@ -250,10 +258,14 @@ def build_status() -> dict[str, Any]:
             "last_processed_at": watermark.get("last_processed_at"),
             "unprocessed_records": _unprocessed_landing_count(row["name"], last_landing_id),
         }
-    emitted = sum(int(row["producer"].get("emitted_count", 0)) for row in rows)
     platform_records = sum(int(row["platform"]["stored_records"]) for row in rows)
+    # For the demo UI, "Emitted" means records that successfully reached the
+    # mock platform APIs. This keeps it aligned with "On platforms" and avoids
+    # counting duplicate producer attempts after partial resets.
+    emitted = platform_records
     collected = sum(int(row["landing"]["stored_records"]) for row in rows)
     unprocessed = sum(int(row["processing"]["unprocessed_records"]) for row in rows)
+    backlog = sum(int(row.get("backlog") or 0) for row in rows)
     totals = landing_store.totals()
     return {
         "generated_at": utc_now(),
@@ -262,7 +274,7 @@ def build_status() -> dict[str, Any]:
             "platform_records": platform_records,
             "collected": collected,
             "unprocessed": unprocessed,
-            "backlog": max(0, platform_records - collected),
+            "backlog": backlog,
             "online_sources": sum(1 for row in rows if row["platform"]["online"]),
             "total_sources": len(rows),
             "duplicates_prevented": totals["duplicates"],

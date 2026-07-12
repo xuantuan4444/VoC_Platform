@@ -181,6 +181,368 @@ def _role_views(
     }
 
 
+
+def _as_list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _owner_for_route(route: str | None) -> str:
+    return {
+        "customer_service": "CS Lead",
+        "operations": "E-commerce Ops",
+        "marketing": "Marketing Lead",
+        "management": "Business Leadership",
+    }.get(route or "", "VoC Owner")
+
+
+def _sla_for_severity(severity: str | None) -> str:
+    return {
+        "critical": "4h",
+        "high": "24h",
+        "medium": "72h",
+        "low": "7d",
+    }.get(severity or "", "72h")
+
+
+def _priority_label(priority: int | float | None, urgent: bool = False) -> str:
+    if urgent or (priority or 0) >= 5:
+        return "Critical"
+    if (priority or 0) >= 3:
+        return "High"
+    if (priority or 0) >= 2:
+        return "Medium"
+    return "Low"
+
+
+def _evidence_catalog(annotated: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def first_value(mapping: dict[str, Any], keys: tuple[str, ...]) -> Any:
+        for key in keys:
+            value = mapping.get(key)
+            if value not in (None, "", "N/A", "NA", "None", "null"):
+                return value
+        return None
+
+    records: list[dict[str, Any]] = []
+    for item in annotated:
+        metadata = item.get("metadata") if isinstance(item.get("metadata"), dict) else {}
+        product_name = first_value(metadata, ("product_name", "product", "item_name")) or first_value(
+            item, ("product_name", "product", "item_name", "sku_name", "product_title")
+        )
+        campaign = first_value(
+            metadata,
+            ("campaign", "campaign_name", "promotion_name", "policy", "policy_name", "campaign_or_policy_mentioned"),
+        ) or first_value(
+            item,
+            ("campaign", "campaign_name", "promotion_name", "policy", "policy_name", "campaign_or_policy_mentioned"),
+        )
+        records.append({
+            "feedback_id": item.get("feedback_id"),
+            "source": item.get("source"),
+            "brand": item.get("brand", "Guardian"),
+            "product_category": item.get("product_category"),
+            "product_name": product_name,
+            "campaign": campaign,
+            "sentiment": item.get("sentiment"),
+            "topics": _as_list(item.get("topics")),
+            "primary_topic": item.get("primary_topic"),
+            "intent": item.get("intent"),
+            "text": item.get("text"),
+            "timestamp": item.get("timestamp"),
+            "rating": item.get("rating"),
+            "metadata": metadata,
+            "urgency": item.get("urgency", {}).get("is_urgent", False) if isinstance(item.get("urgency"), dict) else False,
+        })
+    return records
+
+
+def _filter_options(evidence: list[dict[str, Any]], alerts: list[dict[str, Any]]) -> dict[str, list[str]]:
+    def uniq(values: list[Any]) -> list[str]:
+        return sorted({str(v) for v in values if v not in (None, "")})
+    topics: list[Any] = []
+    for item in evidence:
+        topics.extend(item.get("topics") or [])
+    return {
+        "source": uniq([r.get("source") for r in evidence]),
+        "brand": uniq([r.get("brand") for r in evidence]),
+        "category": uniq([r.get("product_category") for r in evidence]),
+        "sentiment": uniq([r.get("sentiment") for r in evidence]),
+        "topic": uniq(topics + [a.get("topic") for a in alerts]),
+        "severity": uniq([a.get("severity") for a in alerts]),
+    }
+
+
+def _sample_feedback(ids: list[Any], evidence_by_id: dict[str, dict[str, Any]], limit: int = 5) -> list[dict[str, Any]]:
+    samples = []
+    for fid in ids:
+        row = evidence_by_id.get(str(fid))
+        if row:
+            samples.append(row)
+        if len(samples) >= limit:
+            break
+    return samples
+
+
+def _enrich_alerts(alerts: list[dict[str, Any]], evidence_by_id: dict[str, dict[str, Any]], root_causes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    enriched = []
+    rc_by_topic = {str(rc.get("topic", "")).lower(): rc for rc in root_causes if rc.get("topic")}
+    for i, alert in enumerate(alerts):
+        item = dict(alert)
+        item.setdefault("alert_id", f"alert_{i+1:03d}")
+        item.setdefault("topic_label_vi", item.get("topic"))
+        ids = [str(x) for x in _as_list(item.get("evidence_ids"))]
+        samples = _sample_feedback(ids, evidence_by_id, limit=5)
+        source_distribution = Counter(sample.get("source") for sample in samples if sample.get("source"))
+        item["evidence_count"] = len(ids)
+        item["sample_feedback"] = samples
+        item["source_distribution"] = dict(source_distribution)
+        item["owner"] = item.get("owner") or item.get("assigned_to") or _owner_for_route(item.get("route"))
+        item["sla"] = item.get("sla") or _sla_for_severity(item.get("severity"))
+        item["action"] = item.get("action") or f"Review evidence and resolve {item.get('topic')} with owner {item['owner']}"
+        rc = rc_by_topic.get(str(item.get("topic", "")).lower())
+        item["likely_root_cause"] = item.get("likely_root_cause") or (rc.get("summary") if rc else None) or (rc.get("hypothesis") if rc else None)
+        enriched.append(item)
+    return enriched
+
+
+def _topic_counts(records: list[dict[str, Any]], sentiment: str | None = None) -> Counter[str]:
+    counter: Counter[str] = Counter()
+    for row in records:
+        if sentiment and row.get("sentiment") != sentiment:
+            continue
+        for topic in row.get("topics") or []:
+            counter[str(topic)] += 1
+    return counter
+
+
+def _decision_support(
+    aggregated: dict[str, Any],
+    alerts: list[dict[str, Any]],
+    trends: list[dict[str, Any]],
+    benchmarks: list[dict[str, Any]],
+    root_causes: list[dict[str, Any]],
+    executive_summary: str,
+    kpis: dict[str, Any],
+    competitive_intel: dict[str, Any] | None,
+    response_suggestions: list[dict[str, Any]] | None,
+) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
+    annotated = _as_list(aggregated.get("annotated_feedbacks"))
+    evidence = _evidence_catalog(annotated)
+    evidence_by_id = {str(row.get("feedback_id")): row for row in evidence if row.get("feedback_id") is not None}
+    enriched_alerts = _enrich_alerts(alerts, evidence_by_id, root_causes)
+    guardian_records = [r for r in evidence if r.get("brand") == "Guardian"]
+    negative_records = [r for r in guardian_records if r.get("sentiment") == "negative"]
+    negative_topics = _topic_counts(guardian_records, sentiment="negative")
+    all_topics = _topic_counts(guardian_records)
+    critical_alerts = [a for a in enriched_alerts if a.get("severity") == "critical"]
+    top_alert_topic = enriched_alerts[0].get("topic") if enriched_alerts else kpis.get("top_issue")
+
+    competitor_risk = None
+    benchmark_rows = []
+    for b in benchmarks:
+        sample_size = b.get("sample_size", {}) if isinstance(b.get("sample_size"), dict) else {}
+        row = {
+            "category": b.get("category"),
+            "guardian_score": b.get("guardian_score"),
+            "hasaki_score": b.get("hasaki_score"),
+            "watsons_score": b.get("watsons_score"),
+            "guardian_weakness": b.get("guardian_weaker_at", []),
+            "sample_size": sample_size,
+            "evidence_ids": b.get("evidence_ids", []),
+        }
+        benchmark_rows.append(row)
+        gaps = []
+        if b.get("guardian_score") is not None and b.get("hasaki_score") is not None:
+            gaps.append(("Hasaki", round(float(b["hasaki_score"]) - float(b["guardian_score"]), 2)))
+        if b.get("guardian_score") is not None and b.get("watsons_score") is not None:
+            gaps.append(("Watsons", round(float(b["watsons_score"]) - float(b["guardian_score"]), 2)))
+        positive_gaps = [(brand, gap) for brand, gap in gaps if gap > 0]
+        if positive_gaps:
+            brand, gap = max(positive_gaps, key=lambda x: x[1])
+            candidate = {"category": b.get("category"), "competitor": brand, "gap": gap}
+            if competitor_risk is None or candidate["gap"] > competitor_risk["gap"]:
+                competitor_risk = candidate
+
+    response_by_id = {str(r.get("feedback_id")): r for r in (response_suggestions or []) if r.get("feedback_id") is not None}
+    priority_queue = []
+    for q in _as_list(aggregated.get("action_queue")):
+        fid = str(q.get("feedback_id"))
+        evidence_row = evidence_by_id.get(fid, {})
+        response = response_by_id.get(fid, {})
+        topic = q.get("topic") or evidence_row.get("primary_topic")
+        urgent = bool(q.get("urgency"))
+        priority_queue.append({
+            "feedback_id": q.get("feedback_id"),
+            "priority_label": _priority_label(q.get("priority"), urgent=urgent),
+            "topic": topic,
+            "topic_label_vi": topic,
+            "source": q.get("source") or evidence_row.get("source"),
+            "text": q.get("text") or evidence_row.get("text"),
+            "sla": "4h" if urgent else "24h" if q.get("priority", 0) >= 3 else "72h",
+            "owner": _owner_for_route("customer_service"),
+            "urgency": urgent,
+            "suggested_reply": response.get("suggested_reply"),
+            "action": response.get("escalation_guidance") or "Review customer issue and respond using approved CS macro",
+        })
+
+    complaint_breakdown = [
+        {"topic": topic, "topic_label_vi": topic, "count": count}
+        for topic, count in negative_topics.most_common(8)
+    ]
+    escalation_routes = [
+        {"topic": row["topic"], "topic_label_vi": row["topic_label_vi"], "owner": _owner_for_route("customer_service"), "sla": "24h"}
+        for row in complaint_breakdown[:6]
+    ]
+
+    def product_sample(row: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "feedback_id": row.get("feedback_id"),
+            "source": row.get("source"),
+            "timestamp": row.get("timestamp"),
+            "sentiment": row.get("sentiment"),
+            "product_name": row.get("product_name"),
+            "product_category": row.get("product_category"),
+            "campaign": row.get("campaign"),
+            "topics": _as_list(row.get("topics")),
+            "primary_topic": row.get("primary_topic"),
+            "text": row.get("text"),
+        }
+
+    product_groups: dict[tuple[str, str | None], list[dict[str, Any]]] = {}
+    for row in negative_records:
+        product = row.get("product_name")
+        if not product:
+            continue
+        category = row.get("product_category")
+        product_groups.setdefault((str(product), str(category) if category else None), []).append(row)
+    product_risks = []
+    for (product, category), rows in sorted(product_groups.items(), key=lambda x: len(x[1]), reverse=True)[:10]:
+        top_issue = _topic_counts(rows, sentiment="negative").most_common(1)
+        issue = top_issue[0][0] if top_issue else None
+        product_risks.append({
+            "product": product,
+            "category": category,
+            "issue": issue,
+            "topic_label_vi": issue,
+            "negative_count": len(rows),
+            "suggested_action": f"Investigate {issue} for {product}" if issue else f"Investigate negative feedback for {product}",
+            "owner": "Commercial Owner",
+            "sla": "72h",
+            "evidence_ids": [str(r.get("feedback_id")) for r in rows if r.get("feedback_id") is not None],
+            "sample_feedback": [product_sample(r) for r in rows[:5]],
+        })
+
+    source_groups: dict[str, list[dict[str, Any]]] = {}
+    for row in guardian_records:
+        source_groups.setdefault(str(row.get("source") or "unknown"), []).append(row)
+    channel_comparison = []
+    for source, rows in source_groups.items():
+        neg = [r for r in rows if r.get("sentiment") == "negative"]
+        top_issue = _topic_counts(rows, sentiment="negative").most_common(1)
+        channel_comparison.append({
+            "channel": source,
+            "feedback_count": len(rows),
+            "negative_pct": round(len(neg) / len(rows) * 100, 1) if rows else 0.0,
+            "top_issue": top_issue[0][0] if top_issue else None,
+        })
+
+    social_sources = {"threads", "tiktokshop", "tiktok", "facebook", "instagram"}
+    social_feed = [
+        {**row, "suggested_action": f"Clarify message around {row.get('primary_topic')}"}
+        for row in guardian_records
+        if str(row.get("source") or "").lower() in social_sources
+    ][:30]
+    campaign_sentiment = []
+    campaign_groups: dict[str, list[dict[str, Any]]] = {}
+    for row in guardian_records:
+        campaign = row.get("campaign")
+        if campaign:
+            campaign_groups.setdefault(str(campaign), []).append(row)
+    for campaign, rows in sorted(campaign_groups.items(), key=lambda x: len(x[1]), reverse=True):
+        counts = sentiment_counts(rows)
+        top_complaint = _topic_counts(rows, sentiment="negative").most_common(1)
+        campaign_sentiment.append({
+            "campaign": campaign,
+            "positive": counts.get("positive", 0),
+            "neutral": counts.get("neutral", 0),
+            "negative": counts.get("negative", 0),
+            "total": len(rows),
+            "main_complaint": top_complaint[0][0] if top_complaint else None,
+        })
+
+    missing_source_fields = []
+    if not campaign_sentiment:
+        missing_source_fields.append("campaign/policy field is absent in current evidence rows; marketing.campaign_sentiment is intentionally empty.")
+    if not any(row.get("product_name") for row in evidence):
+        missing_source_fields.append("product_name is absent for current evidence rows; commercial.product_risks is intentionally empty instead of grouping by category.")
+
+    competitor_risks = []
+    if competitor_risk:
+        competitor_risks.append(competitor_risk)
+
+    decision_support = {
+        "filter_options": _filter_options(evidence, enriched_alerts),
+        "evidence_catalog": evidence,
+        "leadership": {
+            "business_kpis": {
+                "critical_issues": len(critical_alerts),
+                "emerging_spike": top_alert_topic,
+                "competitor_risk": competitor_risk,
+            },
+            "structured_summary": {
+                "top_issue": kpis.get("top_issue"),
+                "business_impact": executive_summary,
+                "likely_root_cause": root_causes[0].get("summary") if root_causes else None,
+                "recommended_action": (root_causes[0].get("resolution", {}).get("recommended_actions", [{}])[0].get("action") if root_causes and isinstance(root_causes[0].get("resolution"), dict) and root_causes[0].get("resolution", {}).get("recommended_actions") else None),
+            },
+            "decision_panel": enriched_alerts,
+        },
+        "customer_service": {
+            "priority_queue": priority_queue,
+            "complaint_breakdown": complaint_breakdown,
+            "escalation_routes": escalation_routes,
+        },
+        "commercial": {
+            "category_benchmark": benchmark_rows,
+            "product_risks": product_risks,
+            "competitor_opportunity": {
+                "narrative": (competitive_intel or {}).get("executive_narrative"),
+                "risks": competitor_risks,
+                "recommendations": (competitive_intel or {}).get("strategic_recommendations", []),
+            },
+        },
+        "marketing": {
+            "campaign_sentiment": campaign_sentiment,
+            "social_listening_feed": social_feed,
+            "message_recommendations": [
+                {"problem": topic, "action": f"Clarify communication and FAQ for {topic}"}
+                for topic, _ in negative_topics.most_common(5)
+            ],
+        },
+        "ecommerce": {
+            "channel_comparison": channel_comparison,
+            "funnel_issues": [
+                {"step": "Discovery", "issue_count": 0, "main_issue": None},
+                {"step": "Product detail", "issue_count": len([r for r in negative_records if r.get("primary_topic") in {"sản phẩm lỗi/hết hạn", "chất lượng sản phẩm"}]), "main_issue": "Product information / quality"},
+                {"step": "Checkout", "issue_count": len([r for r in negative_records if r.get("primary_topic") in {"website/app lỗi", "thanh toán"}]), "main_issue": "App or payment friction"},
+                {"step": "Delivery", "issue_count": len([r for r in negative_records if r.get("primary_topic") in {"giao hàng trễ", "đóng gói"}]), "main_issue": "Fulfillment"},
+                {"step": "Post-purchase", "issue_count": len([r for r in negative_records if r.get("primary_topic") in {"quy trình đổi trả", "xử lý khiếu nại"}]), "main_issue": "Returns / complaint handling"},
+            ],
+            "marketplace_operations": [
+                {"issue": topic, "channel": source, "count": count, "recommended_action": f"Resolve {topic} on {source}"}
+                for (source, topic), count in sorted(
+                    Counter((r.get("source"), r.get("primary_topic")) for r in negative_records).items(),
+                    key=lambda x: x[1],
+                    reverse=True,
+                )[:10]
+            ],
+        },
+    }
+    schema_report = {
+        "missing_source_fields": missing_source_fields,
+        "generated_from": ["aggregated.annotated_feedbacks", "alerting_results.alerts", "benchmarks", "root_causes", "competitive_intel", "response_suggestions"],
+    }
+    return decision_support, schema_report, enriched_alerts
+
 def _executive_summary(
     kpis: dict[str, Any],
     trends: list[dict[str, Any]],
@@ -328,9 +690,20 @@ def synthesize_insights(
         "open_alerts": open_alerts,
     }
     executive_summary = _executive_summary(kpis, trends, root_causes, benchmarks)
+    decision_support, schema_report, enriched_alerts = _decision_support(
+        aggregated=aggregated,
+        alerts=alerts,
+        trends=trends,
+        benchmarks=benchmarks,
+        root_causes=root_causes,
+        executive_summary=executive_summary,
+        kpis=kpis,
+        competitive_intel=competitive_intel,
+        response_suggestions=response_suggestions,
+    )
     dashboard_data = {
-        "kpis": kpis,
-        "alerts": alerts,
+        "kpis": {**kpis, "open_alerts": len(enriched_alerts)},
+        "alerts": enriched_alerts,
         "alert_summary": alert_summary,
         "sentiment_summary": sentiment_breakdown,
         "topic_summary": aggregated.get("summary", {}).get("by_topic", []),
@@ -338,6 +711,8 @@ def synthesize_insights(
         "root_causes": root_causes,
         "benchmark": benchmarks,
         "role_views": _role_views(aggregated, trends, benchmarks, root_causes, executive_summary, kpis, alerting_results, embedding_results, competitive_intel, conversation_results, multimodal_results),
+        "decision_support": decision_support,
+        "schema_report": schema_report,
     }
 
     if embedding_results is not None:

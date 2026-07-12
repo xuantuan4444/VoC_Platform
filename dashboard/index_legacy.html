@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoC Intelligence Platform - Guardian</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.header{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:2px solid #334155;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:20px;font-weight:700;background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .meta{font-size:12px;color:#64748b}
+.tabs{display:flex;gap:2px;background:#1e293b;border-bottom:1px solid #334155;padding:0 24px;overflow-x:auto}
+.tab{padding:12px 20px;cursor:pointer;font-size:13px;font-weight:500;color:#94a3b8;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.tab:hover{color:#e2e8f0}
+.tab.active{color:#38bdf8;border-bottom-color:#38bdf8}
+.content{padding:24px;max-width:1400px;margin:0 auto}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.kpi-card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px}
+.kpi-card .label{font-size:11px;text-transform:uppercase;color:#64748b;margin-bottom:8px;letter-spacing:.5px}
+.kpi-card .value{font-size:32px;font-weight:700;color:#f1f5f9}
+.kpi-card .sub{font-size:12px;color:#94a3b8;margin-top:4px}
+.kpi-card.warn{border-left:3px solid #f59e0b}
+.kpi-card.danger{border-left:3px solid #ef4444}
+.kpi-card.good{border-left:3px solid #22c55e}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-bottom:16px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;overflow:hidden}
+.card h3{font-size:14px;font-weight:600;color:#94a3b8;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.full{grid-column:1/-1}
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:8px;margin-bottom:8px;background:#0f172a;border-left:3px solid #475569}
+.alert-item.critical{border-left-color:#ef4444}
+.alert-item.high{border-left-color:#f59e0b}
+.alert-item.medium{border-left-color:#3b82f6}
+.alert-severity{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.alert-severity.critical{background:#7f1d1d;color:#fca5a5}
+.alert-severity.high{background:#78350f;color:#fcd34d}
+.alert-severity.medium{background:#1e3a5f;color:#93c5fd}
+.alert-body{flex:1;min-width:0}
+.alert-body .topic{font-weight:600;font-size:13px}
+.alert-body .detail{font-size:11px;color:#94a3b8;margin-top:2px}
+.exec-summary{font-size:14px;line-height:1.7;color:#cbd5e1;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:24px;font-style:italic}
+.summary-table{width:100%;border-collapse:collapse;font-size:13px}
+.summary-table th{text-align:left;padding:8px 12px;background:#0f172a;color:#94a3b8;font-weight:600;border-bottom:1px solid #334155}
+.summary-table td{padding:8px 12px;border-bottom:1px solid #1e293b}
+.summary-table tr:hover{background:#1e293b}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.tag.neg{background:#7f1d1d;color:#fca5a5}
+.tag.pos{background:#14532d;color:#86efac}
+.tag.neu{background:#334155;color:#94a3b8}
+.resp-card{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:14px;margin-bottom:10px}
+.resp-card .reply{font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:8px}
+.resp-card .steps{font-size:11px;color:#64748b}
+.chart-wrap{position:relative;height:250px}
+.chart-wrap.tall{height:320px}
+.empty{text-align:center;padding:40px;color:#64748b}
+.loading{display:flex;justify-content:center;align-items:center;height:200px;color:#64748b}
+.spinner{width:32px;height:32px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin .8s linear infinite;margin-right:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{background:#7f1d1d;color:#fca5a5;padding:16px;border-radius:8px;margin-bottom:16px}
+.refresh{font-size:11px;color:#64748b;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div><h1>VoC Intelligence Platform</h1><div class="meta">Guardian Retail &mdash; Demo Hackathon</div></div>
+  <div class="meta" id="status">Loading...</div>
+</div>
+<div class="tabs" id="tabs">
+  <div class="tab active" data-role="leadership">Leadership</div>
+  <div class="tab" data-role="customer_service">Customer Service</div>
+  <div class="tab" data-role="commercial">Commercial</div>
+  <div class="tab" data-role="marketing">Marketing</div>
+  <div class="tab" data-role="ecommerce">E-commerce</div>
+</div>
+<div class="content" id="content"><div class="loading"><div class="spinner"></div>Loading data...</div></div>
+<div class="refresh">Auto-refresh every 30s &middot; <span id="lastRefresh">--</span></div>
+
+<script>
+var API = '/api/dashboard';
+var currentRole = 'leadership';
+var charts = {};
+
+function destroyCharts() {
+  for (var key in charts) {
+    if (charts[key]) charts[key].destroy();
+  }
+  charts = {};
+}
+
+function fmtPct(v) { return ((v || 0)).toFixed(1) + '%'; }
+function fmtNum(v) { return (v || 0).toLocaleString(); }
+function sevClass(s) { return ['critical','high','medium','low'].indexOf(s) >= 0 ? s : 'medium'; }
+function nvl(v, d) { return (v != null) ? v : d; }
+function safestr(v) { return (v != null) ? String(v) : ''; }
+
+function renderKPIs(kpis) {
+  var negClass = (kpis.negative_pct > 50) ? 'danger' : 'warn';
+  var alertClass = (kpis.open_alerts > 0) ? 'danger' : 'good';
+  return '<div class="kpi-row">' +
+    '<div class="kpi-card"><div class="label">Total Feedback</div><div class="value">' + fmtNum(kpis.total_feedback) + '</div><div class="sub">current window</div></div>' +
+    '<div class="kpi-card ' + negClass + '"><div class="label">Negative</div><div class="value">' + fmtPct(kpis.negative_pct) + '</div><div class="sub">sentiment ratio</div></div>' +
+    '<div class="kpi-card warn"><div class="label">Top Issue</div><div class="value" style="font-size:18px">' + safestr(kpis.top_issue) + '</div><div class="sub">most mentioned topic</div></div>' +
+    '<div class="kpi-card ' + alertClass + '"><div class="label">Open Alerts</div><div class="value">' + (kpis.open_alerts || 0) + '</div><div class="sub">unresolved alerts</div></div>' +
+    '</div>';
+}
+
+function renderAlerts(alerts) {
+  if (!alerts || !alerts.length) return '<div class="card full"><h3>Alerts</h3><div class="empty">No active alerts</div></div>';
+  var html = '<div class="card full"><h3>Alerts (' + alerts.length + ')</h3>';
+  for (var i = 0; i < Math.min(alerts.length, 8); i++) {
+    var a = alerts[i];
+    var cls = sevClass(a.severity);
+    var z = a.metadata ? (a.metadata.z_score || 0).toFixed(1) : '0.0';
+    html += '<div class="alert-item ' + cls + '">' +
+      '<span class="alert-severity ' + cls + '">' + safestr(a.severity) + '</span>' +
+      '<div class="alert-body">' +
+        '<div class="topic">' + safestr(a.topic) + ' <span style="color:#64748b;font-weight:400">→ ' + safestr(a.route) + '</span></div>' +
+        '<div class="detail">' + safestr(a.message) + ' Z-score: ' + z + '</div>' +
+      '</div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderSummaryTable(dd, roleView) {
+  if (!roleView) return '';
+  var rows = '';
+  var headers = '';
+  if (roleView.action_queue && roleView.action_queue.length) {
+    headers = '<tr><th>ID</th><th>Topic</th><th>Sentiment</th><th>Priority</th><th>Preview</th></tr>';
+    for (var i = 0; i < Math.min(roleView.action_queue.length, 8); i++) {
+      var q = roleView.action_queue[i];
+      var tagCls = q.sentiment === 'negative' ? 'neg' : (q.sentiment === 'positive' ? 'pos' : 'neu');
+      rows += '<tr><td>' + safestr(q.feedback_id) + '</td><td>' + safestr(q.topic) + '</td><td><span class="tag ' + tagCls + '">' + safestr(q.sentiment) + '</span></td><td>' + (q.priority || '') + '</td><td>' + safestr(q.text).substring(0, 60) + '</td></tr>';
+    }
+  }
+  if (!rows && roleView.benchmark && roleView.benchmark.length) {
+    headers = '<tr><th>Category</th><th>Guardian</th><th>Hasaki</th><th>Watsons</th><th>Weak at</th></tr>';
+    for (var j = 0; j < Math.min(roleView.benchmark.length, 8); j++) {
+      var b = roleView.benchmark[j];
+      rows += '<tr><td>' + safestr(b.category) + '</td><td>' + nvl(b.guardian_score, '--') + '</td><td>' + nvl(b.hasaki_score, '--') + '</td><td>' + nvl(b.watsons_score, '--') + '</td><td>' + safestr((b.guardian_weaker_at || []).slice(0, 2).join(', ')) + '</td></tr>';
+    }
+  }
+  if (!rows) return '';
+  return '<div class="card full"><h3>Detail Data</h3><table class="summary-table">' + headers + rows + '</table></div>';
+}
+
+function renderResponseTemplates(responses) {
+  if (!responses || !responses.length) return '';
+  var html = '<div class="card full"><h3>CS Response Templates</h3>';
+  for (var i = 0; i < Math.min(responses.length, 3); i++) {
+    var r = responses[i];
+    var steps = (r.resolution_steps || []).map(function(s) { return s.action; }).join(' → ');
+    html += '<div class="resp-card"><div class="reply">' + safestr(r.suggested_reply).substring(0, 250) + '...</div><div class="steps">Steps: ' + steps + '</div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderConversation(conv) {
+  if (!conv || !conv.total_conversations) return '';
+  return '<div class="card"><h3>Conversation Analytics</h3>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">' +
+    '<div>Total: <b>' + (conv.total_conversations || 0) + '</b></div><div>Resolution: <b>' + fmtPct(conv.resolution_rate) + '</b></div>' +
+    '<div>Escalation: <b>' + fmtPct(conv.escalation_rate) + '</b></div><div>Agent Score: <b>' + (conv.avg_agent_score || 0) + '/10</b></div>' +
+    '</div></div>';
+}
+
+function renderCompetitiveIntel(comp) {
+  if (!comp || !comp.executive_narrative) return '';
+  var html = '<div class="card full"><h3>Competitive Intelligence</h3><div style="font-size:13px;line-height:1.7;color:#cbd5e1;margin-bottom:12px">' + safestr(comp.executive_narrative) + '</div>';
+  var threats = comp.threats || [];
+  for (var i = 0; i < Math.min(threats.length, 5); i++) {
+    var t = threats[i];
+    html += '<div class="alert-item ' + sevClass(t.severity) + '"><span class="alert-severity ' + sevClass(t.severity) + '">' + safestr(t.severity) + '</span><div class="alert-body"><div class="topic">' + safestr(t.threat) + '</div><div class="detail">' + safestr(t.competitor) + ': ' + safestr(t.evidence) + '</div></div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderExecutiveSummary(summary) {
+  if (!summary) return '';
+  return '<div class="card full"><h3>Executive Summary</h3><div class="exec-summary">' + summary + '</div></div>';
+}
+
+function initCharts(dd) {
+  var sentiment = dd.sentiment_summary || {};
+  var topics = dd.topic_summary || [];
+  var trends = dd.trend_analysis || [];
+  var benchmarks = dd.benchmark || [];
+
+  // Sentiment doughnut
+  var ctxS = document.getElementById('chartSentiment');
+  if (ctxS) {
+    charts.sentiment = new Chart(ctxS, {
+      type: 'doughnut',
+      data: {
+        labels: ['Positive', 'Neutral', 'Negative'],
+        datasets: [{
+          data: [sentiment.positive || 0, sentiment.neutral || 0, sentiment.negative || 0],
+          backgroundColor: ['#22c55e', '#64748b', '#ef4444'],
+          borderWidth: 0
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+    });
+  }
+
+  // Topics bar
+  var ctxT = document.getElementById('chartTopics');
+  if (ctxT) {
+    var guardianTopics = [];
+    for (var i = 0; i < topics.length; i++) {
+      if (topics[i].brand === 'Guardian') guardianTopics.push(topics[i]);
+    }
+    guardianTopics = guardianTopics.slice(0, 8);
+    charts.topics = new Chart(ctxT, {
+      type: 'bar',
+      data: {
+        labels: guardianTopics.map(function(t) { return t.topic; }),
+        datasets: [{ label: 'Mentions', data: guardianTopics.map(function(t) { return t.count; }), backgroundColor: '#38bdf8', borderRadius: 4 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } }, y: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } } }
+      }
+    });
+  }
+
+  // Trends bar
+  var ctxTr = document.getElementById('chartTrends');
+  if (ctxTr) {
+    var guardianTrends = [];
+    for (var j = 0; j < trends.length; j++) {
+      if (trends[j].brand === 'Guardian') guardianTrends.push(trends[j]);
+    }
+    guardianTrends = guardianTrends.slice(0, 6);
+    charts.trends = new Chart(ctxTr, {
+      type: 'bar',
+      data: {
+        labels: guardianTrends.map(function(t) { return t.topic; }),
+        datasets: [
+          { label: 'Current', data: guardianTrends.map(function(t) { return t.current_count; }), backgroundColor: '#38bdf8', borderRadius: 4 },
+          { label: 'Baseline Avg', data: guardianTrends.map(function(t) { return t.baseline_mean; }), backgroundColor: '#475569', borderRadius: 4 },
+          { label: '7d Forecast', data: guardianTrends.map(function(t) { var fc = t.forecast_7d; return fc ? fc.mid : 0; }), backgroundColor: '#818cf8', borderRadius: 4 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+    });
+  }
+
+  // Benchmark radar
+  var ctxB = document.getElementById('chartBench');
+  if (ctxB && benchmarks.length) {
+    charts.bench = new Chart(ctxB, {
+      type: 'radar',
+      data: {
+        labels: benchmarks.map(function(b) { return b.category; }),
+        datasets: [
+          { label: 'Guardian', data: benchmarks.map(function(b) { return b.guardian_score || 0; }), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)' },
+          { label: 'Hasaki', data: benchmarks.map(function(b) { return b.hasaki_score || 0; }), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)' },
+          { label: 'Watsons', data: benchmarks.map(function(b) { return b.watsons_score || 0; }), borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } },
+        scales: { r: { grid: { color: '#334155' }, ticks: { color: '#94a3b8', backdropColor: 'transparent' }, pointLabels: { color: '#94a3b8', font: { size: 11 } } } }
+      }
+    });
+  }
+}
+
+function renderMultimodal(mm) {
+  if (!mm || !mm.total_images) return '';
+  return '<div class="card full"><h3>Product Image Analysis</h3>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px">' +
+    '<div>Total Images: <b>' + (mm.total_images || 0) + '</b></div><div>Defect Rate: <b>' + fmtPct(mm.defect_rate) + '</b></div>' +
+    '<div>Expiry Concern: <b>' + fmtPct(mm.expiry_concern_rate) + '</b></div><div>Damaged Package: <b>' + fmtPct(mm.damaged_package_rate) + '</b></div>' +
+    '</div></div>';
+}
+
+function loadDashboard() {
+  var content = document.getElementById('content');
+  var statusEl = document.getElementById('status');
+  var lastRef = document.getElementById('lastRefresh');
+
+  try {
+    fetch(API).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data) {
+      var dd = (data.dashboard_data || data);
+      var kpis = dd.kpis || {};
+      var rv = dd.role_views || {};
+      var roleView = rv[currentRole] || {};
+      var alerts = dd.alerts || [];
+      var execSummary = data.executive_summary || '';
+      var compIntel = dd.competitive_intelligence;
+
+      statusEl.textContent = 'OK · ' + fmtNum(kpis.total_feedback || 0) + ' feedbacks';
+      lastRef.textContent = new Date().toLocaleTimeString('vi-VN');
+      destroyCharts();
+
+      var html = renderKPIs(kpis);
+
+      if (currentRole === 'leadership') {
+        html += renderExecutiveSummary(execSummary);
+        html += renderAlerts(alerts.filter(function(a) { return a.severity === 'critical'; }));
+        html += '<div class="grid-2"><div class="card"><h3>Sentiment Distribution</h3><div class="chart-wrap"><canvas id="chartSentiment"></canvas></div></div><div class="card"><h3>Top Topics (Guardian)</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div></div>';
+        var trendHTML = '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
+        html += (dd.trend_analysis && dd.trend_analysis.length) ? trendHTML : '';
+        if (compIntel) html += renderCompetitiveIntel(compIntel);
+      } else if (currentRole === 'customer_service') {
+        html += renderExecutiveSummary(execSummary);
+        html += renderAlerts(alerts.filter(function(a) { return a.route === 'customer_service'; }));
+        html += renderSummaryTable(dd, roleView);
+        if (dd.response_suggestions) html += renderResponseTemplates(dd.response_suggestions);
+        if (dd.conversation_analytics) html += renderConversation(dd.conversation_analytics);
+      } else if (currentRole === 'commercial') {
+        if (dd.benchmark && dd.benchmark.length) {
+          html += '<div class="card full"><h3>Benchmark Comparison</h3><div class="chart-wrap tall"><canvas id="chartBench"></canvas></div></div>';
+        }
+        html += '<div class="card full"><h3>Top Topics</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div>';
+        html += renderSummaryTable(dd, roleView);
+        if (compIntel) html += renderCompetitiveIntel(compIntel);
+      } else if (currentRole === 'marketing') {
+        if (dd.trend_analysis && dd.trend_analysis.length) {
+          html += '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
+        }
+        html += '<div class="grid-2"><div class="card"><h3>Sentiment Distribution</h3><div class="chart-wrap"><canvas id="chartSentiment"></canvas></div></div><div class="card"><h3>Top Topics</h3><div class="chart-wrap"><canvas id="chartTopics"></canvas></div></div></div>';
+        html += renderSummaryTable(dd, roleView);
+      } else if (currentRole === 'ecommerce') {
+        html += renderAlerts(alerts.filter(function(a) { return a.route === 'operations'; }));
+        if (dd.trend_analysis && dd.trend_analysis.length) {
+          html += '<div class="card full"><h3>Trend Analysis</h3><div class="chart-wrap tall"><canvas id="chartTrends"></canvas></div></div>';
+        }
+        if (dd.multimodal_analysis) html += renderMultimodal(dd.multimodal_analysis);
+        html += renderSummaryTable(dd, roleView);
+      }
+
+      content.innerHTML = html;
+      setTimeout(function() { initCharts(dd); }, 100);
+    }).catch(function(e) {
+      content.innerHTML = '<div class="error">Error: ' + e.message + '<br><small>Make sure the API server is running (uvicorn api.ingest:app)</small></div>';
+      statusEl.textContent = 'Connection Error';
+    });
+  } catch(e) {
+    content.innerHTML = '<div class="error">' + e.message + '</div>';
+  }
+}
+
+document.getElementById('tabs').addEventListener('click', function(e) {
+  var tab = e.target.closest('.tab');
+  if (!tab) return;
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  tab.classList.add('active');
+  currentRole = tab.dataset.role;
+  document.getElementById('content').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
+  loadDashboard();
+});
+
+loadDashboard();
+setInterval(loadDashboard, 30000);
+</script>
+</body>
+</html>
